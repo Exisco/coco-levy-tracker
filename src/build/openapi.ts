@@ -76,12 +76,26 @@ const schemas: Record<string, Schema> = {
   }),
   Report: object({ id: text("Report id"), duty: text("What must be reported or done"), due: text("When"), requiredBy: sourceId, finding: text("What we found"), "source?": sourceId }),
   Question: object({ id: text("Question id"), question: text("What the figures answer"), unit: text("Unit"), claims: list(object({ value: number("The figure given"), when: text("Year or month it was given"), "qualifier?": { enum: ["about"] }, status, source: sourceId })) }),
+  Amount: object({ usd: number("US dollars, before freight and insurance"), tonnes: number("Metric tons, with packaging") }),
+  ExportMeta: object({ source: sourceId, sourceUpdated: text("When PSA last changed these figures"), status, units: { type: "object", additionalProperties: { type: "string" }, description: "Unit of each measure" }, notes: list({ type: "string" }, "Read before using the figures") }),
+  ExportsByYear: object({
+    products: list(object({ id: text("Product id, such as coconut-oil"), name: text("Product name"), inTotal: { type: "boolean", description: "Whether it counts toward the coconut total" }, about: text("What it is") }), "PSA's product groups"),
+    years: list(object({ year, total: ref("Amount"), shareOfAllExportsPercent: number("Share of everything the country exported. Our own calculation"), products: { type: "object", additionalProperties: ref("Amount"), description: "Product id, then its amount" } })),
+  }),
+  Destinations: object({
+    year, total: ref("Amount"),
+    destinations: list(object({ "code?": text("International three-digit country code"), name: text("Country"), "total?": ref("Amount"), "sharePercent?": number("Share of coconut exports by value. Our own calculation"), products: { type: "object", additionalProperties: ref("Amount"), description: "Product id, then its amount" } }), "Biggest first"),
+  }),
+  FarmPrice: object({ id: text("copra or mature-coconut"), name: text("What was sold"), about: text("What it is"), yearly: list(object({ year, price: number("Pesos a kilo") })), monthly: list(object({ month: text("Year and month, such as 2026-09"), price: number("Pesos a kilo") })) }),
+  PeopleFigure: object({ id: text("Figure id"), label: text("What it counts"), about: text("Read before using"), figure: ref("Figure") }),
+  CoconutPart: object({ id: text("Part of the coconut or tree"), name: text("Name to show"), about: text("What it is"), products: list(object({ name: text("Product"), use: text("What it is used for"), "exportGroup?": text("Matching product id in /v1/exports/yearly.json"), source: sourceId })) }),
   Note: object({ place: placeId, ...noteFields }),
   Source: object({ id: sourceId, title: text("Title of the page"), publisher: text("Who published it"), type: { enum: ["agency", "law", "ngo", "news"], description: "Sort of source" }, url: text("Address", { format: "uri" }), checked: text("Date we last checked it", { format: "date" }), "problem?": text("Why the page may not open") }),
 };
 
 export interface Endpoint { path: string; summary: string; group: string; example: string; schema: Schema }
 const plain = (schema: Schema) => object({ data: schema });
+const trade = (schema: Schema) => object({ meta: ref("ExportMeta"), data: schema });
 const coconut = (schema: Schema) => object({ meta: ref("CoconutMeta"), data: schema });
 
 export const ENDPOINTS: Endpoint[] = [
@@ -91,6 +105,13 @@ export const ENDPOINTS: Endpoint[] = [
   { group: "Coconuts", path: "/v1/coconut/{year}.json", summary: "All places for one year", example: "/v1/coconut/2020.json", schema: coconut(ref("YearOfCoconuts")) },
   { group: "Coconuts", path: "/v1/coconut/all.json", summary: "All places and years in one compact file", example: "/v1/coconut/all.json", schema: coconut(list(ref("CoconutRow"))) },
   { group: "Coconuts", path: "/v1/notes.json", summary: "Years that cannot be compared directly, and why", example: "/v1/notes.json", schema: plain(list(ref("Note"))) },
+  { group: "The industry", path: "/v1/exports/yearly.json", summary: "Coconut exports by product, for every year from 2000", example: "/v1/exports/yearly.json", schema: trade(ref("ExportsByYear")) },
+  { group: "The industry", path: "/v1/exports/latest.json", summary: "Where the exports went in the newest year", example: "/v1/exports/latest.json", schema: trade(ref("Destinations")) },
+  { group: "The industry", path: "/v1/exports/{year}.json", summary: "Where the exports went in one year", example: "/v1/exports/2020.json", schema: trade(ref("Destinations")) },
+  { group: "The industry", path: "/v1/exports/destinations.json", summary: "Where the exports went, every year in one file", example: "/v1/exports/destinations.json", schema: trade(list(ref("Destinations"))) },
+  { group: "The industry", path: "/v1/industry/prices.json", summary: "What farmers were paid for copra and coconuts, by month and year", example: "/v1/industry/prices.json", schema: trade(list(ref("FarmPrice"))) },
+  { group: "The industry", path: "/v1/industry/people.json", summary: "Farmers, livelihoods and poverty", example: "/v1/industry/people.json", schema: plain(list(ref("PeopleFigure"))) },
+  { group: "The industry", path: "/v1/industry/products.json", summary: "What is made from each part of the coconut", example: "/v1/industry/products.json", schema: plain(list(ref("CoconutPart"))) },
   { group: "Levy money", path: "/v1/levy/fund.json", summary: "Trust fund balance and yearly release", example: "/v1/levy/fund.json", schema: plain(ref("Fund")) },
   { group: "Levy money", path: "/v1/levy/programs.json", summary: "Each program's share and reported use", example: "/v1/levy/programs.json", schema: plain(list(ref("Program"))) },
   { group: "Levy money", path: "/v1/levy/yearly.json", summary: "Levy money by year. A missing amount means no figure was found", example: "/v1/levy/yearly.json", schema: plain(ref("Yearly")) },
@@ -101,17 +122,18 @@ export const ENDPOINTS: Endpoint[] = [
   { group: "Sources", path: "/v1/sources.json", summary: "Every source, by id", example: "/v1/sources.json", schema: plain(list(ref("Source"))) },
 ];
 
-export function openApi(placeIds: string[], years: number[]): Schema {
+export function openApi(placeIds: string[], years: number[], exportYears: number[]): Schema {
   const parameter: Record<string, Schema> = {
     id: { name: "id", in: "path", required: true, description: "Place id", schema: { enum: placeIds } },
     year: { name: "year", in: "path", required: true, description: "Year", schema: { enum: years } },
+    exportYear: { name: "year", in: "path", required: true, description: "Year", schema: { enum: exportYears } },
   };
   return {
     openapi: "3.1.0",
     info: { title: "Coco Levy Tracker API", version: "1.0.0", description: "Open data on Philippine coconuts and the coco levy trust fund, as static JSON files. No key and no sign-up. A project of BetterGov.ph." },
     servers: [{ url: "..", description: "The site this file is on" }],
     paths: Object.fromEntries(ENDPOINTS.map(({ path, summary, group, schema }) => [path, {
-      ...(/\{(\w+)\}/.test(path) ? { parameters: [parameter[/\{(\w+)\}/.exec(path)![1]!]] } : {}),
+      ...(/\{(\w+)\}/.test(path) ? { parameters: [parameter[path.includes("/exports/") ? "exportYear" : /\{(\w+)\}/.exec(path)![1]!]] } : {}),
       get: { summary, tags: [group], responses: { 200: { description: summary, content: { "application/json": { schema } } }, ...(path.includes("{") ? { 404: { description: "No such file" } } : {}) } },
     }])),
     components: { schemas },

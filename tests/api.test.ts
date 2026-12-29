@@ -6,7 +6,7 @@ import { loadAll } from "../src/build/load.ts";
 import { ENDPOINTS } from "../src/build/openapi.ts";
 
 const all = await loadAll();
-const files = buildApi(all.places, all.psa, all.curated);
+const files = buildApi(all.places, all.psa, all.curated, all.trade);
 const spec = files.get("v1/openapi.json") as any;
 const ajv = new Ajv2020({ strict: false, allErrors: true, validateFormats: false });
 ajv.addSchema(spec, "api");

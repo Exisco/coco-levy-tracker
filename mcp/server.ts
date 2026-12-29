@@ -3,7 +3,7 @@ import * as z from "zod";
 import { VIEW_MEASURES } from "../web/src/logic.ts";
 import type { ViewMeasure } from "../web/src/data.ts";
 import type { Data } from "./data.ts";
-import { AskAgain, coconutHistory, compareYears, findPlaces, levyMoney, rankPlaces, TOPICS } from "./tools.ts";
+import { AskAgain, coconutExports, coconutHistory, compareYears, EXPORT_IDS, findPlaces, industry, INDUSTRY_TOPICS, levyMoney, rankPlaces, TOPICS } from "./tools.ts";
 
 const INSTRUCTIONS = `Open data on Philippine coconuts and the coco levy trust fund, from the Coco Levy Tracker, a project of BetterGov.ph.
 
@@ -59,6 +59,18 @@ export function createServer(version: string, load: () => Promise<Data>): McpSer
     description: "The coco levy trust fund, with sources. Topics: fund (balance and minimum yearly release), programs (each program's share by law and how much agencies are reported to have used), by-year, regional-budget (planned money by region, one program only), facilities (processing plants the levy paid for, and where), reports-due (what the law says must be reported), conflicting-figures (such as how many farmers are registered).",
     inputSchema: z.object({ topic: z.enum(TOPICS), place: z.string().max(80).optional().describe("Only for regional-budget and facilities: a province or region") }),
   }, (input) => answer((data) => levyMoney(data, input)));
+
+  server.registerTool("get_coconut_exports", {
+    title: "Coconut exports", annotations,
+    description: "Philippine coconut exports from 2000: value, weight and price a kilo. Give a year to see which countries bought the most. Leave it out for every year. Can be narrowed to one product or one country.",
+    inputSchema: z.object({ year: yearNumber.optional(), product: z.enum(EXPORT_IDS).optional().describe("Leave out for all coconut products together"), country: z.string().max(80).optional().describe("A buyer, such as Netherlands"), limit: z.number().int().min(1).max(100).default(10).describe("How many countries") }),
+  }, (input) => answer((data) => coconutExports(data, input)));
+
+  server.registerTool("get_coconut_industry", {
+    title: "The coconut industry", annotations,
+    description: "Background on the industry. Topics: people (farmers, livelihoods and poverty), products (what is made from each part of the coconut), farm-prices (what farmers were paid for copra and whole coconuts, by year and month).",
+    inputSchema: z.object({ topic: z.enum(INDUSTRY_TOPICS) }),
+  }, (input) => answer((data) => industry(data, input)));
 
   return server;
 }

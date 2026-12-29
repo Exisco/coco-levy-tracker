@@ -65,6 +65,6 @@ export default defineConfig({
   build: {
     outDir: path("dist"),
     emptyOutDir: true,
-    rollupOptions: { input: { home: path("web/index.html"), explore: path("web/explore/index.html"), api: path("web/api/index.html"), missing: path("web/404.html") } },
+    rollupOptions: { input: { home: path("web/index.html"), industry: path("web/industry/index.html"), explore: path("web/explore/index.html"), api: path("web/api/index.html"), missing: path("web/404.html") } },
   },
 });

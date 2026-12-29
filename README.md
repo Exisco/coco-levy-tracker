@@ -22,8 +22,6 @@ npm run dev     # work on the data explorer, at /explore/
 npm run serve   # serve the finished site from dist/
 ```
 
-**Run `npm run sync` first.** The repo ships with 2025 only. The first sync fetches every year from 2010.
-
 Options: `npm run sync -- --dry-run`, `--force`, `--allow-removals`, `--summary file.md`.
 
 ## API
@@ -43,6 +41,12 @@ We publish PSA's figures exactly as they are, even when we doubt them, and say s
 ## Landing page
 
 The site's home page is `web/index.html`. Its text is plain HTML. The map, tables and farmer check are drawn from the JSON files, so new PSA figures show up without editing the page. The fund figures are written in the text, and a test fails if they stop matching `data/curated/fund.json`. `public/map.json` holds the simplified province shapes. Each has a `treeAt` position inside it, used for the coconut trees on the 10 biggest places. Zooming in fills a place with trees, packed by its trees per km² (`web/src/forest.ts`). A few are moved apart by hand where provinces are close together.
+
+## The industry page
+
+`/industry/` explains who depends on coconuts, what is made from them, who buys them, and what exports and farmers earn. Exports and farm prices come from PSA through `npm run sync` (`src/sync/exports.ts`). The sentences that compare years are worked out from the data, so they stay right when PSA adds a year.
+
+PSA uses its own country codes, not the international ones. `data/countries.json` turns each PSA country name into its everyday name and international code. A new country still shows in the table without it, but not on the map. `public/world.json` holds the country shapes, from Natural Earth.
 
 ## Data explorer
 
@@ -91,6 +95,8 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `budgets.json` | Planned money by region, for the programs where we found it |
 | `yearly.json` | Levy money by year. Leave an amount out until a source gives it |
 | `facilities.json` | Facilities the levy paid for, and where. Only ones a source confirms |
+| `people.json` | Farmers, livelihoods and poverty, for the industry page |
+| `products.json` | What is made from each part of the coconut |
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
 

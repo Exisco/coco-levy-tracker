@@ -53,7 +53,7 @@ export interface PsaTable { id: string; title: string; updated: string }
 /** What left the country, by product, year and destination. */
 export interface ExportsDataset {
   tables: PsaTable[];
-  /** Country code -> the name PSA uses. Codes are the UN's three-digit ones. */
+  /** Country code -> the name PSA uses. These are PSA's own codes, not the international ones, so always match on the name. */
   countries: Record<string, string>;
   /** Exports of every kind of goods, to work out coconuts' share. */
   allExportsUsdMillion: Record<string, number>;

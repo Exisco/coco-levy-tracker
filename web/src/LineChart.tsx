@@ -3,10 +3,9 @@ import { full, niceTicks, type Segment, short, spread } from "./logic.ts";
 
 export interface Series { id: string; name: string; slot: number; segments: Segment[] }
 
-const HEIGHT = 380;
 const PAD = { top: 16, bottom: 32, left: 58 };
 
-export function LineChart({ series, years, unit, label }: { series: Series[]; years: number[]; unit: string; label: string }) {
+export function LineChart({ series, years, unit, label, height: HEIGHT = 380, show = full }: { series: Series[]; years: number[]; unit: string; label: string; height?: number; show?: (value: number) => string }) {
   const box = useRef<HTMLDivElement>(null);
   const [width, setWidth] = useState(0);
   const [active, setActive] = useState<number | null>(null);
@@ -87,7 +86,7 @@ export function LineChart({ series, years, unit, label }: { series: Series[]; ye
             return (
               <div key={item.id} className="tip-row">
                 <span className={`key s${item.slot}`} />
-                <span><b>{point ? `${full(point.value)} ${unit}` : "No figure"}</b><br />{item.name}{point?.noted ? ", counted differently" : ""}</span>
+                <span><b>{point ? `${show(point.value)} ${unit}` : "No figure"}</b><br />{item.name}{point?.noted ? ", counted differently" : ""}</span>
               </div>
             );
           })}

@@ -44,6 +44,7 @@ function year(data: Data, wanted: number | undefined, otherwise: number): number
   return wanted;
 }
 
+const psaTrade = (data: Data, updated: string) => ({ source: { publisher: "Philippine Statistics Authority, OpenSTAT", url: data.sources.get("psa-openstat")!.url, updated: updated.slice(0, 10) } });
 const psa = (data: Data) => ({ source: { publisher: "Philippine Statistics Authority, OpenSTAT", url: data.sources.get("psa-openstat")!.url, updated: data.updated.slice(0, 10) } });
 const measureInfo = (measure: ViewMeasure) => ({ measure, unit: MEASURE_INFO[measure].unit, ...(measure === "harvestTonnes" ? { about: "Weighed with the husk" } : measure === "treesPerKm2" ? { about: "Our own calculation: bearing trees divided by land area" } : {}) });
 const notesFor = (data: Data, places: string[], measure: ViewMeasure, from: number, to: number) => data.notes
@@ -109,6 +110,53 @@ export function compareYears(data: Data, input: { measure: ViewMeasure; from: nu
   };
 }
 
+/** Every source named anywhere in an answer. */
+function sourcesOf(data: Data, content: unknown) {
+  const used = new Set<string>();
+  const collect = (value: unknown): void => {
+    if (value === null || typeof value !== "object") return;
+    for (const [key, child] of Object.entries(value)) { if (["source", "shareSource", "requiredBy"].includes(key) && typeof child === "string") used.add(child); collect(child); }
+  };
+  collect(content);
+  return Object.fromEntries([...used].map((id) => { const { title, publisher, url, problem } = data.sources.get(id)!; return [id, { title, publisher, url, ...(problem ? { problem } : {}) }]; }));
+}
+
+export const EXPORT_IDS = ["coconut-oil", "desiccated-coconut", "copra-meal", "other-coconut", "activated-carbon"] as const;
+const priced = ({ usd, tonnes }: { usd: number; tonnes: number }) => ({ usd, tonnes, usdPerKilo: round(usd / (tonnes * 1000), 2) });
+
+/** With a year: who bought. Without one: every year, for the country asked about or for all of them. */
+export function coconutExports(data: Data, input: { year?: number | undefined; product?: (typeof EXPORT_IDS)[number] | undefined; country?: string | undefined; limit: number }) {
+  const { products, years, destinations, updated } = data.exports;
+  const about = { product: input.product ? products.find((item) => item.id === input.product) : "All coconut products, without activated carbon", readThis: "US dollars before freight and insurance. usdPerKilo and shares are our own calculation. The country goods are sent to is not always where they are used.", ...psaTrade(data, updated) };
+  const all = [...destinations.values()].flat();
+  let country: string | undefined;
+  if (input.country) {
+    const names = [...new Set(all.map((item) => item.name))];
+    const wanted = plain(input.country);
+    const found = names.filter((name) => plain(name) === wanted);
+    const near = found.length ? found : names.filter((name) => plain(name).includes(wanted));
+    if (near.length !== 1) throw new AskAgain(near.length ? `"${input.country}" could mean ${near.slice(0, 6).join(", ")}.` : `PSA lists no coconut exports to "${input.country}" in any year. Check the spelling.`);
+    country = near[0];
+  }
+  const amountFor = (item: { total?: { usd: number; tonnes: number }; products: Record<string, { usd: number; tonnes: number }> } | undefined) => (input.product ? item?.products[input.product] : item?.total);
+  if (input.year === undefined) {
+    return { ...about, ...(country ? { country } : {}), years: years.flatMap((item) => { const amount = amountFor(country ? destinations.get(item.year)!.find((place) => place.name === country) : item); return amount ? [{ year: item.year, ...priced(amount), ...(country || input.product ? {} : { shareOfAllPhilippineExportsPercent: item.shareOfAllExportsPercent }) }] : []; }) };
+  }
+  const list = destinations.get(input.year);
+  if (!list) throw new AskAgain(`There are export figures for ${years[0]!.year} to ${years.at(-1)!.year}, not ${input.year}.`);
+  const sold = list.flatMap((item) => { const amount = amountFor(item); return amount?.usd ? [{ name: item.name, amount }] : []; }).sort((a, b) => b.amount.usd - a.amount.usd);
+  const total = sold.reduce((sum, item) => sum + item.amount.usd, 0);
+  const ranked = sold.map((item, i) => ({ rank: i + 1, country: item.name, ...priced(item.amount), sharePercent: round((item.amount.usd / total) * 100) }));
+  return { ...about, year: input.year, totalUsd: total, countries: sold.length, buyers: country ? ranked.filter((item) => item.country === country) : ranked.slice(0, input.limit) };
+}
+
+export const INDUSTRY_TOPICS = ["people", "products", "farm-prices"] as const;
+export function industry(data: Data, { topic }: { topic: (typeof INDUSTRY_TOPICS)[number] }) {
+  if (topic === "farm-prices") return { topic, unit: "pesos a kilo, paid to the farmer, national average", prices: data.prices.list.map((item) => ({ ...item, monthly: item.monthly.slice(-24) })), readThis: "Months cover the newest two years. The newest months may still change.", ...psaTrade(data, data.prices.updated) };
+  const content = topic === "people" ? data.people : data.parts;
+  return { topic, readThis: topic === "people" ? "Poverty figures cover all farmers, not only coconut farmers." : "Main products, not a full list.", data: content, sources: sourcesOf(data, content) };
+}
+
 export const TOPICS = ["fund", "programs", "by-year", "regional-budget", "facilities", "reports-due", "conflicting-figures"] as const;
 export type Topic = (typeof TOPICS)[number];
 
@@ -131,15 +179,9 @@ export function levyMoney(data: Data, { topic, place }: { topic: Topic; place?: 
     facilities: () => data.facilities.filter((facility) => inside(facility.place)),
     "regional-budget": () => data.budgets.map(({ areas, ...budget }) => ({ ...budget, areas: areas.filter((area) => area.places.some(inside)).map(({ places, ...area }) => ({ ...area, places: places.map((id) => data.places.get(id)!.name) })) })),
   }[topic]();
-  const used = new Set<string>();
-  const collect = (value: unknown): void => {
-    if (value === null || typeof value !== "object") return;
-    for (const [key, child] of Object.entries(value)) { if (["source", "shareSource", "requiredBy"].includes(key) && typeof child === "string") used.add(child); collect(child); }
-  };
-  collect(content);
   return {
     topic, readThis: CAVEATS[topic], ...(where ? { place: where.name } : {}), data: content,
-    sources: Object.fromEntries([...used].map((id) => { const { title, publisher, url, problem } = data.sources.get(id)!; return [id, { title, publisher, url, ...(problem ? { problem } : {}) }]; })),
+    sources: sourcesOf(data, content),
   };
 }
 

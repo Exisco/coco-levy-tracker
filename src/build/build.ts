@@ -1,6 +1,7 @@
 import { breaksFor } from "../lib/notes.ts";
+import { type CountryNames, exportFiles, priceFile } from "./exports.ts";
 import { ENDPOINTS, openApi } from "./openapi.ts";
-import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
+import { type ExportsDataset, type FarmPrices, MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
 
 export interface Curated {
   sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string; problem?: string }[];
@@ -14,11 +15,17 @@ export interface Curated {
   facilities: { id: string; program: string; place: string; cost?: { value: number } }[];
   /** Levy money by year. A missing amount means no figure was found. */
   yearly: { years: { year: number }[] };
+  /** Figures on the people in the industry. */
+  people: { id: string; figure: { value: number } }[];
+  /** What is made from each part of the tree. */
+  products: { id: string; products: { name: string; exportGroup?: string; source: string }[] }[];
   notes: SeriesNote[];
 }
+/** Exports, farm prices, and the everyday name of each country PSA lists. */
+export interface Trade { exports: ExportsDataset; prices: FarmPrices; countries: CountryNames }
 
 /** Everything the public API serves, as path -> contents. No clock, no network: same data in, same files out. */
-export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Map<string, unknown> {
+export function buildApi(places: Place[], psa: PsaDataset, curated: Curated, trade: Trade): Map<string, unknown> {
   const files = new Map<string, unknown>();
   const calculated = new Set(psa.calculated);
   const psaUpdated = psa.tables.map((table) => table.updated).sort().at(-1)!;
@@ -75,6 +82,12 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
   files.set("v1/levy/budgets.json", { data: curated.budgets });
   files.set("v1/levy/facilities.json", { data: curated.facilities });
   files.set("v1/levy/yearly.json", { data: curated.yearly });
+  files.set("v1/industry/people.json", { data: curated.people });
+  files.set("v1/industry/products.json", { data: curated.products });
+  files.set("v1/industry/prices.json", priceFile(trade.prices));
+  const exported = exportFiles(trade.exports, trade.countries);
+  for (const [name, contents] of exported) files.set(name, contents);
+  const exportYears = trade.exports.rows.reduce<number[]>((all, [, year]) => (all.includes(year) ? all : [...all, year]), []).sort((a, b) => a - b);
   files.set("v1/notes.json", { data: curated.notes });
   files.set("v1/sources.json", { data: curated.sources });
   files.set("v1/index.json", {
@@ -82,6 +95,7 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
     version: 1,
     coconutYears: years.map(Number),
     coconutUpdated: psaUpdated,
+    exportYears,
     statuses: {
       official: "From the responsible agency or the law.",
       reported: "From news or NGO reports. Not confirmed by the agency.",
@@ -90,7 +104,7 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
     description: "/v1/openapi.json",
     endpoints: Object.fromEntries(ENDPOINTS.map(({ path, summary }) => [path, summary])),
   });
-  files.set("v1/openapi.json", openApi(places.map((place) => place.id), years.map(Number)));
+  files.set("v1/openapi.json", openApi(places.map((place) => place.id), years.map(Number), exportYears));
   return files;
 }
 
