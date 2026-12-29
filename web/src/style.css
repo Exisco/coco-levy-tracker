@@ -7,7 +7,7 @@
 .s0 { --series: #0b4fd9; } .s1 { --series: #ed7609; } .s2 { --series: #0b7f42; } .s3 { --series: #c8328c; }
 * { box-sizing: border-box; }
 body { margin: 0; background: #fff; color: var(--ink); font: 17px/1.6 "Inter Variable", sans-serif; }
-.wrap { width: 100%; max-width: 1240px; margin: 0 auto; padding-inline: 24px; }
+.wrap { width: 100%; max-width: 1376px; margin: 0 auto; padding-inline: 24px; }
 h1, h2, h3 { font-family: var(--display); line-height: 1.1; letter-spacing: -.015em; text-wrap: balance; margin: 0; }
 h1 { font-size: clamp(34px, 4.6vw, 54px); padding-top: clamp(32px, 5vw, 56px); }
 h2 { font-size: clamp(25px, 2.8vw, 32px); }
@@ -22,6 +22,7 @@ button { cursor: pointer; }
 .phase b { background: #fff; color: var(--blue-2); padding: 1px 8px; margin-right: 8px; }
 header { border-bottom: 1px solid var(--ink); }
 header .wrap { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0 32px; padding-block: 10px; }
+.brand, .brand:hover { color: var(--ink); text-decoration: none; }
 .brand { display: flex; align-items: center; gap: 12px; min-height: 44px; font: 700 21px var(--display); }
 nav { display: flex; gap: 24px; }
 nav button { min-height: 44px; padding: 0; border: 0; border-bottom: 3px solid transparent; background: none; color: var(--ink-2); font-size: 16px; font-weight: 500; }

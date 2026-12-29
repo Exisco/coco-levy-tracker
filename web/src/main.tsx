@@ -19,10 +19,10 @@ function App({ data }: { data: Data }) {
     <>
       <div className="phase"><div className="wrap"><b>Draft</b> Independent civic project, not a government website. Some figures are still being checked.</div></div>
       <header><div className="wrap">
-        <span className="brand">
+        <a className="brand" href="../">
           <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#08286e" /><circle cx="17" cy="17" r="11.5" fill="none" stroke="#fff" strokeWidth="4" /><path d="M17 5.5A11.5 11.5 0 0 1 24.4 8.2" fill="none" stroke="#b8893a" strokeWidth="4" /></svg>
           Coco Levy Tracker
-        </span>
+        </a>
         <nav aria-label="Data">
           {(["coconuts", "levy"] as const).map((view) => (
             <button key={view} type="button" aria-current={state.view === view ? "page" : undefined} onClick={() => update({ view })}>{view === "coconuts" ? "Coconuts" : "Levy money"}</button>

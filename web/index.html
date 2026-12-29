@@ -1,10 +1,103 @@
 <!doctype html>
-<html lang="en">
+<html lang="en" data-root="./">
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width">
-<meta http-equiv="refresh" content="0; url=./explore/">
-<title>Coco Levy Tracker</title>
+<link rel="icon" href="./icon.svg">
+<title>Coco Levy Tracker: where the coconut levy money goes</title>
+<meta name="description" content="Follow the ₱84.68 billion coco levy trust fund: who gets a share, how much is reported used, who counts as a coconut farmer, and where coconuts grow.">
 </head>
-<body><p><a href="./explore/">Open the Coco Levy Tracker data explorer</a></p></body>
+<body class="home">
+<div class="phase"><div class="wrap"><b>Draft</b> Independent civic project, not a government website. Figures come from public reports and are still being checked.</div></div>
+<header><div class="wrap">
+  <a class="brand" href="./"><svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#08286e"/><circle cx="17" cy="17" r="11.5" fill="none" stroke="#fff" stroke-width="4"/><path d="M17 5.5A11.5 11.5 0 0 1 24.4 8.2" fill="none" stroke="#b8893a" stroke-width="4"/></svg>Coco Levy Tracker</a>
+  <nav aria-label="Main"><a href="#programs">By program</a><a href="#how">How it works</a><a href="#qualify">Who qualifies</a><a href="#reports">Reports due</a><a href="./explore/">Data explorer</a></nav>
+</div></header>
+<main>
+<section class="hero"><div class="wrap">
+  <div class="hero-grid">
+  <div><h1>Coconuts grow here. Does the levy money get here too?</h1>
+  <p class="lede">Farmers paid the coco levy from the 1970s, and ₱84.68 billion now sits in a public trust fund. This map shows where coconuts are harvested. We have not found levy spending listed by province, so we cannot show it yet.</p></div>
+  <div id="map-app"><noscript><p>The map needs JavaScript. The figures are also available as <a href="./v1/coconut/latest.json">a JSON file</a>.</p></noscript></div>
+  </div>
+  <p class="small">Harvest and bearing trees: <a href="https://openstat.psa.gov.ph">Philippine Statistics Authority, OpenSTAT</a>, weight with husk. Davao City and Zamboanga City are counted separately from their provinces. The Special Geographic Area is what remains of the Bangsamoro total after its provinces. Trees per square kilometre is our own calculation from the map shapes. Boundaries: NAMRIA and PSA, through <a href="https://data.humdata.org/dataset/cod-ab-phl">OCHA</a>, simplified.</p>
+</div></section>
+
+<section id="programs"><div class="wrap">
+  <div class="split middle">
+    <div>
+      <div class="coconut"><svg viewBox="0 0 420 420" role="img" aria-label="A halved coconut drawn as a chart: ₱84.68 billion in the trust fund on April 15, 2026. 92 percent is cash and 8 percent is other assets.">
+        <circle cx="210" cy="210" r="194" fill="none" stroke="#08286e" stroke-width="30"/><circle cx="210" cy="210" r="194" fill="none" stroke="#5f8df0" stroke-width="26" stroke-dasharray="1.5 6.62"/><circle cx="210" cy="210" r="176" fill="#08286e"/>
+        <circle cx="210" cy="210" r="148" fill="none" stroke="#fff" stroke-width="42" pathLength="1000" stroke-dasharray="913 87" stroke-dashoffset="-83" transform="rotate(-90 210 210)"/><circle cx="210" cy="210" r="148" fill="none" stroke="#b8893a" stroke-width="42" pathLength="1000" stroke-dasharray="75 925" stroke-dashoffset="-2" transform="rotate(-90 210 210)"/>
+        <text x="210" y="205" font-size="54">₱84.68</text><text x="210" y="236" font-size="24">billion</text><text x="210" y="264" class="date">April 15, 2026</text>
+      </svg></div>
+      <ul class="coconut-key"><li><i></i>₱78 billion in cash</li><li><i class="other"></i>₱6.68 billion in shares and other assets</li></ul>
+    </div>
+    <div>
+      <h2>The law splits the money. Some of it is not being used.</h2>
+      <p class="intro">At least <strong>₱5 billion</strong> must be released each year. RA 11524 gives every program a fixed share, whether or not the agency can spend it.</p>
+      <a class="button" href="#qualify">Check if you qualify</a>
+    </div>
+  </div>
+  <div id="programs-app" class="island"></div>
+  <p class="small">Shares: <a href="https://lawphil.net/statutes/repacts/ra2021/ra_11524_2021.html">RA 11524, Section 4</a>. Fund balance and use: May 2026 Senate hearing, reported by <a href="https://irdf.org.ph/senate-panel-probes-noise-of-16-agencies-low-utilization-of-php84-b-coco-levy-fund/">IRDF</a> and the <a href="https://newsinfo.inquirer.net/2225522/pangilinan-raises-concern-on-coco-levy-fund-underutilization">Inquirer</a>. "No figure found yet" means we have not found one. It does not mean the money was not used.</p>
+</div></section>
+
+<section id="how" class="tint"><div class="wrap">
+  <h2>From a tax on copra to a 50-year fund</h2>
+  <p class="intro">Copra is dried coconut meat, the main thing most coconut farmers sell. The levy was charged on its sale.</p>
+  <ol class="steps">
+    <li><b>1971 to 1982</b><h3>Farmers pay</h3><p>Levies on copra collect about <a href="https://legacy.senate.gov.ph/press_release/2016/0226_recto1.asp">₱9.7 billion</a> under the Marcos Sr. government.</p></li>
+    <li><b>Same years</b><h3>The money buys assets</h3><p>It goes into a bank, oil mills and a block of San Miguel shares. Decades of court cases follow.</p></li>
+    <li><b>2012</b><h3>The Supreme Court rules</h3><p>Levy funds are <a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/55376">special public funds</a>. The government owns the San Miguel shares bought with them.</p></li>
+    <li><b>2021</b><h3>A trust fund is created</h3><p><a href="https://lawphil.net/statutes/repacts/ra2021/ra_11524_2021.html">RA 11524</a> sets aside the money for coconut farmers and the industry for 50 years.</p></li>
+    <li><b>Today</b><h3>Agencies run programs</h3><p>Finance, Budget and Justice officials release the money. 16 agencies turn it into seedlings, training, loans and insurance.</p></li>
+  </ol>
+</div></section>
+
+<section id="qualify"><div class="wrap split">
+  <div>
+    <h2>Does the law count you as a coconut farmer?</h2>
+    <p class="intro">You do not need to own land. Tenants and farm workers count too. Answer up to two questions to see what Section 3 of RA 11524 says.</p>
+    <p class="small">Your answers stay on this page. Nothing is saved or sent.</p>
+  </div>
+  <div id="checker-app"><noscript><p>Owners and tenants with 5 hectares or less count. So do people who harvest nuts or make copra for a living, with no size limit.</p></noscript></div>
+</div></section>
+
+<section id="reports" class="tint"><div class="wrap">
+  <h2>What the law says must be reported</h2>
+  <p class="intro">We will look for each report, link to it, and say plainly when we cannot find it.</p>
+  <div id="reports-app" class="island"></div>
+</div></section>
+
+<section><div class="wrap">
+  <h2>Where official numbers disagree</h2>
+  <p class="intro">We show each figure with its date and source, and do not pick a winner.</p>
+  <div id="claims-app" class="split island"></div>
+</div></section>
+
+<section class="dark"><div class="wrap split">
+  <div>
+    <h2>Help us fill the blanks</h2>
+    <p>Do you have a report or a program notice? Share it on <a href="https://github.com/Exisco/coco-levy-tracker/issues">our GitHub page</a>. Anyone can read what you post there, so leave out private details.</p>
+  </div>
+  <div>
+    <p>Anyone can ask a national agency for records through the government's freedom of information site.</p>
+    <a class="button" href="https://www.foi.gov.ph">Request a record at foi.gov.ph</a>
+  </div>
+</div></section>
+</main>
+<footer class="home-footer"><div class="wrap">
+  <div><h2>Main sources</h2><ul>
+    <li><a href="https://lawphil.net/statutes/repacts/ra2021/ra_11524_2021.html">RA 11524, full text</a></li>
+    <li><a href="https://irdf.org.ph/senate-panel-probes-noise-of-16-agencies-low-utilization-of-php84-b-coco-levy-fund/">Senate hearing report, May 2026</a></li>
+    <li><a href="https://openstat.psa.gov.ph">PSA OpenSTAT, coconut figures</a></li>
+    <li><a href="https://elibrary.judiciary.gov.ph/thebookshelf/showdocs/1/55376">Supreme Court, G.R. No. 180705, 2012</a></li>
+    <li><a href="https://legacy.senate.gov.ph/press_release/2016/0226_recto1.asp">Senate press release, 2016</a></li>
+  </ul></div>
+  <div><h2>About the figures</h2><p>Hearing figures come from published reports of the hearing, not from agency accounts. We will replace them with official records as we get them.</p><p>All the data is free to use: <a href="./explore/">explore it</a> or get the <a href="./v1/index.json">JSON files</a>.</p></div>
+  <div><h2>About this site</h2><p>An independent civic project. It is not run by the government. The code is on <a href="https://github.com/Exisco/coco-levy-tracker">GitHub</a>. The design follows the open-source <a href="https://bettergov.ph/design">BetterGov.ph design guidelines</a>.</p></div>
+</div></footer>
+<script type="module" src="./src/home.tsx"></script>
+</body>
 </html>

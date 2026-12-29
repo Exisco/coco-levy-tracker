@@ -38,13 +38,17 @@ A series row can have a `notComparable` list, such as `["bearingTrees"]`. Do not
 
 We publish PSA's figures exactly as they are, even when we doubt them, and say so in the notes. One case is open: for 2025, the tree counts and planted areas for Davao del Sur and Zamboanga del Sur did not drop when PSA listed Davao City and Zamboanga City separately again, so both cities may be counted twice. PSA has not confirmed this.
 
+## Landing page
+
+The site's home page is `web/index.html`. Its text is plain HTML. The map, tables and farmer check are drawn from the JSON files, so new PSA figures show up without editing the page. The fund figures are written in the text, and a test fails if they stop matching `data/curated/fund.json`. `public/map.json` holds the simplified province shapes.
+
 ## Data explorer
 
 A separate static page at `/explore/`, in `web/`. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
 
 ## Host it
 
-Run `npm run check`, then upload `dist/` to any static host. It holds the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
+Run `npm run check`, then upload `dist/` to any static host. It holds the landing page, the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
 
 ## How syncing works
 
