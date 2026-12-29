@@ -1,4 +1,5 @@
 import { breaksFor } from "../lib/notes.ts";
+import { ENDPOINTS, openApi } from "./openapi.ts";
 import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
 
 export interface Curated {
@@ -86,23 +87,10 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
       reported: "From news or NGO reports. Not confirmed by the agency.",
       calculated: "Worked out by this project from other figures.",
     },
-    endpoints: {
-      "/v1/places.json": "All places, with their ids",
-      "/v1/places/{id}.json": "Every year of coconut figures for one place",
-      "/v1/coconut/latest.json": "All places for the newest year",
-      "/v1/coconut/{year}.json": "All places for one year",
-      "/v1/coconut/all.json": "All places and years in one compact file",
-      "/v1/levy/fund.json": "Trust fund balance and yearly release",
-      "/v1/levy/programs.json": "Each program's share and reported use",
-      "/v1/levy/reports.json": "What the law says must be reported, and what we found",
-      "/v1/levy/claims.json": "Figures that disagree with each other",
-      "/v1/levy/budgets.json": "Planned money by region, for the programs where we found it",
-      "/v1/levy/yearly.json": "Levy money by year. A missing amount means no figure was found",
-      "/v1/levy/facilities.json": "Facilities the levy paid for, and where. Not a full list",
-      "/v1/notes.json": "Years that cannot be compared directly, and why",
-      "/v1/sources.json": "Every source, by id",
-    },
+    description: "/v1/openapi.json",
+    endpoints: Object.fromEntries(ENDPOINTS.map(({ path, summary }) => [path, summary])),
   });
+  files.set("v1/openapi.json", openApi(places.map((place) => place.id), years.map(Number)));
   return files;
 }
 

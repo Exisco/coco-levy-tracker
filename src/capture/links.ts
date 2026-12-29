@@ -2,7 +2,7 @@ import { readFile } from "node:fs/promises";
 import { path } from "../lib/paths.ts";
 import type { PageReader } from "./fetch.ts";
 
-const PAGES = ["web/index.html", "web/partials/header.html", "web/partials/footer.html"];
+const PAGES = ["web/index.html", "web/partials/header.html", "web/partials/footer.html", "web/api/index.html"];
 
 /** Every outside link written into our own pages. */
 export async function writtenLinks(): Promise<string[]> {

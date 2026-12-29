@@ -1,0 +1,25 @@
+{
+  "manifest_version": "0.3",
+  "name": "coco-levy-tracker",
+  "display_name": "Coco Levy Tracker",
+  "version": "1.0.0",
+  "description": "Ask about Philippine coconut harvests and the coco levy trust fund, with sources.",
+  "long_description": "Open data on coconut harvests, trees and planted area by province since 2010, and on the coco levy trust fund: its balance, each program's share, reported use, and facilities built. Every levy figure names its source. Works offline and only reads data. A project of BetterGov.ph.",
+  "author": { "name": "BetterGov.ph", "url": "https://bettergov.ph" },
+  "repository": { "type": "git", "url": "https://github.com/Exisco/coco-levy-tracker" },
+  "support": "https://github.com/Exisco/coco-levy-tracker/issues",
+  "icon": "icon.png",
+  "server": {
+    "type": "node",
+    "entry_point": "server/index.mjs",
+    "mcp_config": { "command": "node", "args": ["${__dirname}/server/index.mjs"], "env": {} }
+  },
+  "tools": [
+    { "name": "find_places", "description": "Find provinces, cities and regions" },
+    { "name": "get_coconut_history", "description": "Coconut figures by year for a place" },
+    { "name": "rank_places", "description": "Rank places by a coconut measure" },
+    { "name": "compare_years", "description": "Biggest rises and falls between two years" },
+    { "name": "get_levy_money", "description": "The trust fund, programs, budgets and facilities" }
+  ],
+  "compatibility": { "platforms": ["darwin", "win32", "linux"], "runtimes": { "node": ">=20" } }
+}

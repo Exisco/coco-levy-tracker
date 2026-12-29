@@ -81,6 +81,29 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
 
+## API
+
+Static JSON files under `/v1/`. The documentation is on the site at `/api/`, and `/v1/openapi.json` describes every file. Both are made from `src/build/openapi.ts`, and a test checks every published file against it, so a new field must be described before the tests pass.
+
+## MCP server
+
+Lets an AI app such as Claude look up the figures and their sources. It runs on the user's computer and only reads.
+
+```
+npm run mcp         # run it from this folder
+npm run mcp:build   # make dist/mcp/coco-levy-mcp.mjs and coco-levy-tracker.mcpb
+```
+
+The built files hold a copy of the data and need no install. Set `COCO_LEVY_SITE` to the address of the live site to read newer figures from there. If the site cannot be reached, it uses its own copy. Raise `version` in `mcp/manifest.json` for each release.
+
+| Tool | Answers |
+| --- | --- |
+| `find_places` | What places are there, and which region are they in? |
+| `get_coconut_history` | How has a place changed, year by year? |
+| `rank_places` | Which places have the most or least? |
+| `compare_years` | Which places rose or fell most? |
+| `get_levy_money` | What is in the fund, who gets it, what was used and built? |
+
 ## Capture levy data
 
 ```
