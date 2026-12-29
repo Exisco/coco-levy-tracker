@@ -17,7 +17,7 @@ export function listFigures(data: Curated): Figure[] {
     if (value === null || typeof value !== "object") return;
     if (Array.isArray(value)) return value.forEach((item) => walk(item, name, near));
     const item = value as Record<string, any>;
-    const label = item.where ?? item.agency ?? item.name ?? item.question ?? item.title ?? (item.year ? String(item.year) : undefined);
+    const label = item.where ?? item.agency ?? item.name ?? item.label ?? item.question ?? item.title ?? (item.year ? String(item.year) : undefined);
     const path = label ? [...name, String(label)] : name;
     const words = item.where ?? (item.areas ? "" : item.places ? `${item.name} ${item.alsoWritten ?? ""}` : item.measure ? item.agency : near);
     if (typeof item.value === "number" && typeof item.source === "string") {
@@ -32,6 +32,7 @@ export function listFigures(data: Curated): Figure[] {
   walk(data.budgets, ["Regional budget"], "");
   walk(data.facilities, ["Facility"], "");
   walk(data.yearly, ["Yearly"], "");
+  walk(data.people, ["People"], "");
   return figures;
 }
 

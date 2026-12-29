@@ -5,7 +5,7 @@ import { loadAll } from "../src/build/load.ts";
 import { checkData } from "../src/lib/check.ts";
 
 const all = await loadAll();
-const files = buildApi(all.places, all.psa, all.curated);
+const files = buildApi(all.places, all.psa, all.curated, all.trade);
 const get = (name: string): any => files.get(name);
 
 test("the saved data passes every check", () => {
@@ -34,7 +34,7 @@ test("2025 figures match PSA", () => {
 test("density is left out when a place covered a different area", () => {
   const psa = structuredClone(all.psa);
   psa.values["zamboanga-del-sur"]!["2024"] = { harvestTonnes: 713493.31, bearingTrees: 16_000_000 };
-  const place: any = buildApi(all.places, psa, all.curated).get("v1/places/zamboanga-del-sur.json");
+  const place: any = buildApi(all.places, psa, all.curated, all.trade).get("v1/places/zamboanga-del-sur.json");
   const [y2024, y2025] = [2024, 2025].map((year) => place.data.series.find((row: { year: number }) => row.year === year));
   assert.deepEqual(y2024.notComparable, ["harvestTonnes", "bearingTrees"]);
   assert.equal(y2024.treesPerKm2, undefined);
@@ -49,7 +49,7 @@ test("a possible double count hides density but leaves the harvest comparable", 
 });
 
 test("building twice gives the same files", () => {
-  assert.equal(JSON.stringify([...buildApi(all.places, all.psa, all.curated)]), JSON.stringify([...files]));
+  assert.equal(JSON.stringify([...buildApi(all.places, all.psa, all.curated, all.trade)]), JSON.stringify([...files]));
 });
 
 test("a regional budget that does not add up is an error", () => {

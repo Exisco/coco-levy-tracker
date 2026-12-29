@@ -159,5 +159,45 @@
     "type": "agency",
     "url": "https://www.philmech.gov.ph/resources/newsletter/Newsletter%202026%204th%20Quarter.pdf",
     "checked": "2026-12-29"
+  },
+  {
+    "id": "philstar-biodiesel",
+    "title": "Biodiesel blend suspension to impact 25 million Pinoys",
+    "publisher": "Philstar, July 2025",
+    "type": "news",
+    "url": "https://www.philstar.com/headlines/2025/07/25/2460522/biodiesel-blend-suspension-impact-25-million-pinoys",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "psa-basic-sectors",
+    "title": "2023 poverty incidence among basic sectors",
+    "publisher": "Philippine Statistics Authority",
+    "type": "agency",
+    "url": "https://rssocar.psa.gov.ph/poverty/node/1684059430",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "psa-poverty-2023",
+    "title": "2023 full year poverty statistics",
+    "publisher": "Philippine Statistics Authority",
+    "type": "agency",
+    "url": "https://psa.gov.ph/statistics/poverty/node/1684064820",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "boi-coconut",
+    "title": "Coconut industry profile, July 2022",
+    "publisher": "Board of Investments",
+    "type": "agency",
+    "url": "https://www.infobusiness.bcci.bg/content/file/PH_Coconut_Industry_Profile_as_of_July_2022%5B73%5D.pdf",
+    "checked": "2026-12-29"
+  },
+  {
+    "id": "mb-villegas",
+    "title": "Accelerating the coconut industry, part 2",
+    "publisher": "Manila Bulletin, December 2026",
+    "type": "news",
+    "url": "https://mb.com.ph/2026/12/16/accelerating-the-coconut-industry-part-2",
+    "checked": "2026-12-29"
   }
 ]

@@ -48,8 +48,8 @@ export class PxWebClient {
     };
   }
 
-  list(): Promise<PxListing[]> {
-    return this.#request<PxListing[]>("");
+  list(folder = ""): Promise<PxListing[]> {
+    return this.#request<PxListing[]>(folder);
   }
 
   metadata(table: string): Promise<PxMetadata> {

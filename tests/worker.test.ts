@@ -1,3 +1,4 @@
+import manifest from "../mcp/manifest.json" with { type: "json" };
 import { Client } from "@modelcontextprotocol/client";
 import { StreamableHTTPClientTransport } from "@modelcontextprotocol/client";
 import assert from "node:assert/strict";
@@ -16,7 +17,7 @@ const ask = (init: RequestInit, where = "/mcp") => worker.fetch(new Request(`htt
 test("an AI app can connect by address and ask", async () => {
   const client = new Client({ name: "test", version: "1" });
   await client.connect(new StreamableHTTPClientTransport(new URL("https://site.test/mcp"), { fetch: (url, init) => worker.fetch(new Request(url, init), env) }));
-  assert.equal((await client.listTools()).tools.length, 5);
+  assert.equal((await client.listTools()).tools.length, manifest.tools.length);
   const result = await client.callTool({ name: "rank_places", arguments: { limit: 1 } });
   assert.equal(JSON.parse((result.content as { text: string }[])[0]!.text).ranking[0].id, "quezon");
   await client.close();

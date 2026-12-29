@@ -41,6 +41,30 @@ export async function loadData(): Promise<Data> {
   };
 }
 
+export interface Amount { usd: number; tonnes: number }
+export interface ExportYear { year: number; total: Amount; shareOfAllExportsPercent: number; products: Record<string, Amount> }
+export interface ExportProduct { id: string; name: string; inTotal: boolean; about: string }
+export interface Destination { code?: string; name: string; total?: Amount; sharePercent?: number; products: Record<string, Amount> }
+export interface FarmPrice { id: string; name: string; about: string; yearly: { year: number; price: number }[]; monthly: { month: string; price: number }[] }
+export interface PeopleFigure { id: string; label: string; about: string; figure: Figure & { unit: string } }
+export interface CoconutPart { id: string; name: string; about: string; products: { name: string; use: string; exportGroup?: string; source: string }[] }
+export interface Country { code: string; name: string; d: string; at: [number, number] }
+export interface World { size: [number, number]; shapes: Country[] }
+export interface IndustryData {
+  people: PeopleFigure[]; parts: CoconutPart[]; sources: Map<string, Source>; products: ExportProduct[]; years: ExportYear[]; prices: FarmPrice[]; world: World; updated: string;
+  latest: { year: number; places: LatestPlace[] };
+}
+
+export async function loadIndustry(): Promise<IndustryData> {
+  const [people, parts, sources, exported, prices, latest, world] = await Promise.all([
+    get<{ data: PeopleFigure[] }>("industry/people.json"), get<{ data: CoconutPart[] }>("industry/products.json"), get<{ data: Source[] }>("sources.json"),
+    get<{ meta: { sourceUpdated: string }; data: { products: ExportProduct[]; years: ExportYear[] } }>("exports/yearly.json"), get<{ data: FarmPrice[] }>("industry/prices.json"),
+    get<{ data: IndustryData["latest"] }>("coconut/latest.json"), fetchJson<World>("world.json"),
+  ]);
+  return { people: people.data, parts: parts.data, sources: new Map(sources.data.map((source) => [source.id, source])), ...exported.data, prices: prices.data, latest: latest.data, world, updated: exported.meta.sourceUpdated };
+}
+export const loadDestinations = async (year: number): Promise<Destination[]> => (await get<{ data: { destinations: Destination[] } }>(`exports/${year}.json`)).data.destinations;
+
 export interface Shape { id: string; name: string; d: string; box: [number, number, number, number]; /** Widest part of the largest piece of land, so a tree never stands in the sea. */ treeAt: [number, number] }
 export interface LatestPlace { id: string; name: string; kind: Place["kind"]; harvestTonnes: number | null; bearingTrees: number | null; treesPerKm2?: number; status: Status }
 export interface Report { id: string; duty: string; due: string; finding: string; source?: string }

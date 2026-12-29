@@ -47,3 +47,19 @@ export interface PsaDataset {
   calculated: string[];
   values: Values;
 }
+
+export interface PsaTable { id: string; title: string; updated: string }
+
+/** What left the country, by product, year and destination. */
+export interface ExportsDataset {
+  tables: PsaTable[];
+  /** Country code -> the name PSA uses. These are PSA's own codes, not the international ones, so always match on the name. */
+  countries: Record<string, string>;
+  /** Exports of every kind of goods, to work out coconuts' share. */
+  allExportsUsdMillion: Record<string, number>;
+  /** [product, year, country code, kilos with packaging, US dollars before freight and insurance] */
+  rows: [string, number, string, number | null, number | null][];
+}
+
+/** What farmers were paid, in pesos a kilo. */
+export interface FarmPrices { tables: PsaTable[]; values: Record<string, { yearly: Record<string, number>; monthly: Record<string, number> }> }

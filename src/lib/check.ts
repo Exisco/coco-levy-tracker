@@ -1,7 +1,7 @@
-import type { Curated } from "../build/build.ts";
+import type { Curated, Trade } from "../build/build.ts";
 import { MEASURES, type Place, type PsaDataset, STATUSES } from "./types.ts";
 
-export function checkData({ places, psa, curated }: { places: Place[]; psa: PsaDataset; curated: Curated }): { errors: string[]; warnings: string[] } {
+export function checkData({ places, psa, curated, trade }: { places: Place[]; psa: PsaDataset; curated: Curated; trade: Trade }): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
   const warnings: string[] = [];
   const unique = (label: string, ids: string[]) => {
@@ -56,6 +56,15 @@ export function checkData({ places, psa, curated }: { places: Place[]; psa: PsaD
   walk(curated.budgets, "budgets");
   walk(curated.facilities, "facilities");
   walk(curated.yearly, "yearly");
+
+  walk(curated.people, "people");
+  walk(curated.products, "products");
+  unique("people", curated.people.map((item) => item.id));
+  unique("products", curated.products.map((part) => part.id));
+  const groups = new Set(trade.exports.rows.map(([product]) => product));
+  for (const { name, exportGroup } of curated.products.flatMap((part) => part.products)) if (exportGroup && !groups.has(exportGroup)) errors.push(`products: ${name} has an unknown export group ${exportGroup}`);
+  // A new country still shows under PSA's name. It only needs a code to appear on the map.
+  for (const label of Object.values(trade.exports.countries)) if (!trade.countries[label]) warnings.push(`"${label}" is not in data/countries.json, so it is missing from the export map`);
 
   unique("facilities", curated.facilities.map((facility) => facility.id));
   const programs = new Set(curated.programs.map((program) => program.id));
