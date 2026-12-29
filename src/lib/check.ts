@@ -53,6 +53,21 @@ export function checkData({ places, psa, curated }: { places: Place[]; psa: PsaD
   walk(curated.programs, "programs");
   walk(curated.reports, "reports");
   walk(curated.claims, "claims");
+  walk(curated.budgets, "budgets");
+  walk(curated.facilities, "facilities");
+  walk(curated.yearly, "yearly");
+
+  unique("facilities", curated.facilities.map((facility) => facility.id));
+  const programs = new Set(curated.programs.map((program) => program.id));
+  for (const item of [...curated.budgets, ...curated.facilities]) if (!programs.has(item.program)) errors.push(`${item.id}: unknown program ${item.program}`);
+  for (const facility of curated.facilities) if (!placeIds.has(facility.place)) errors.push(`${facility.id}: unknown place ${facility.place}`);
+  for (const budget of curated.budgets) {
+    const covered = budget.areas.flatMap((area) => area.places);
+    unique(`${budget.id} places`, covered);
+    for (const id of covered) if (!placeIds.has(id)) errors.push(`${budget.id}: unknown place ${id}`);
+    const sum = budget.areas.reduce((total, area) => total + area.amount.value, 0);
+    if (sum !== budget.total.value) errors.push(`${budget.id}: areas add up to ${sum}, not ${budget.total.value}`);
+  }
 
   // A figure that vanishes and returns usually means the place was counted inside another one.
   for (const [id, byYear] of Object.entries(psa.values)) {

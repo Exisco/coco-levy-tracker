@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { Data, PlaceInfo } from "./data.ts";
 import { LineChart } from "./LineChart.tsx";
 import { ChangeBars, RegionGrid } from "./Graphs.tsx";
-import { basis, changes, full, MAX_PLACES, MEASURE_INFO, segments, toCsv, type UrlState, valueOf, VIEW_MEASURES } from "./logic.ts";
+import { basis, changeClass, changes, full, MAX_PLACES, MEASURE_INFO, segments, signed, toCsv, type UrlState, valueOf, VIEW_MEASURES, yearly } from "./logic.ts";
 
 const FIRST_ROWS = 20;
 type Sort = { by: "name" | "value"; up: boolean };
@@ -38,6 +38,7 @@ export function Coconuts({ data, state, update }: { data: Data; state: UrlState;
     const order = sort.by === "name" ? a.place.name.localeCompare(b.place.name) : a.value! - b.value!;
     return sort.up ? order : -order;
   });
+  const byYear = chosen.map(({ place }) => ({ id: place.id, years: yearly(data.rows, state.measure, place, data.notes) }));
   const change = changes(data.rows, state.measure, data.places, data.notes, state.from, state.year);
   const largest = Math.max(1, ...table.map((row) => row.value ?? 0));
   const noteFor = (place: PlaceInfo) => data.notes.find((note) => note.place === place.id && note.breaksComparison && state.year >= note.years[0] && state.year <= note.years[1] && (!note.measures || note.measures.includes(basis(state.measure))));
@@ -48,7 +49,13 @@ export function Coconuts({ data, state, update }: { data: Data; state: UrlState;
     return [place.id, place.name, places.get(place.region ?? "")?.name ?? "", year, value, info.unit, info.calculated ? "calculated" : status, note];
   };
   const saveTable = () => save(`coconuts-${state.measure}-${state.year}.csv`, [header, ...table.map((row) => line(row.place, state.year, row.value, row.status))]);
-  const saveChart = () => save(`coconuts-${state.measure}-comparison.csv`, [header, ...chosen.flatMap(({ place }) => data.rows.filter((row) => row.place === place.id).map((row) => line(place, row.year, valueOf(row, state.measure, place, data.notes), row.status)))]);
+  const saveChart = () => save(`coconuts-${state.measure}-year-by-year.csv`, [[...header, "change_from_year_before_percent"], ...chosen.flatMap(({ place }) => {
+    const years = yearly(data.rows, state.measure, place, data.notes);
+    return data.rows.filter((row) => row.place === place.id).map((row) => {
+      const percent = years.get(row.year)?.percent ?? null;
+      return [...line(place, row.year, valueOf(row, state.measure, place, data.notes), row.status), percent === null ? null : Math.round(percent * 100) / 100];
+    });
+  })]);
   const heading = (by: Sort["by"], text: string) => (
     <button type="button" className="sort" onClick={() => setSort({ by, up: sort.by === by ? !sort.up : by === "name" })}>
       {text}<span aria-hidden="true">{sort.by === by ? (sort.up ? " ↑" : " ↓") : ""}</span>
@@ -97,8 +104,31 @@ export function Coconuts({ data, state, update }: { data: Data; state: UrlState;
             <ul>{notes.map((note, i) => <li key={i}><b>{places.get(note.place)!.name}, {period(note.years, data.years)}:</b> {note.text}</li>)}</ul>
           </div>
         )}
-        {chosen.length > 0 && <button type="button" className="plain" onClick={saveChart}>Download these places as CSV</button>}
       </section>
+
+      {chosen.length > 0 && (
+        <section aria-labelledby="yearly">
+          <h2 id="yearly">{info.label} year by year</h2>
+          <p className="small">In {info.unit}. The percentage is the change from the year before. It is left out when the two years were counted differently.</p>
+          <div className="scroll">
+            <table className="yearly">
+              <thead><tr><th scope="col">Year</th>{chosen.map(({ place, slot }) => <th key={place.id} scope="col"><span className={`key s${slot}`} />{place.name}</th>)}</tr></thead>
+              <tbody>
+                {[...data.years].reverse().map((year) => (
+                  <tr key={year}>
+                    <th scope="row">{year}</th>
+                    {byYear.map(({ id, years }) => {
+                      const cell = years.get(year);
+                      return <td key={id}>{cell ? <>{full(cell.value)}{cell.noted && <span className="tag">See note</span>}<span className={changeClass(cell.percent)}>{cell.percent === null ? "No comparison" : signed(cell.percent)}</span></> : <span className="none">No figure</span>}</td>;
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+          <button type="button" className="plain" onClick={saveChart}>Download this table as CSV</button>
+        </section>
+      )}
 
       {state.measure !== "treesPerKm2" && (
         <section aria-labelledby="regions">

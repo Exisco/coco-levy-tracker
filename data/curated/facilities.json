@@ -1,0 +1,98 @@
+[
+  {
+    "id": "placer",
+    "program": "processing",
+    "place": "surigao-del-norte",
+    "where": "Placer, Surigao del Norte",
+    "what": "Coconut coir and peat",
+    "stage": "handed-over",
+    "date": "2024-09-11",
+    "status": "reported",
+    "source": "malaya-surigao",
+    "cost": {
+      "value": 5170000,
+      "unit": "PHP",
+      "status": "reported",
+      "source": "malaya-surigao"
+    }
+  },
+  {
+    "id": "marinduque",
+    "program": "processing",
+    "place": "marinduque",
+    "where": "Marinduque",
+    "what": "White copra and refined oil",
+    "stage": "handed-over",
+    "date": "2025-06-10",
+    "status": "official",
+    "source": "philmech-marinduque",
+    "cost": {
+      "value": 38000000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-marinduque"
+    }
+  },
+  {
+    "id": "mabini-bohol",
+    "program": "processing",
+    "place": "bohol",
+    "where": "Mabini, Bohol",
+    "what": "White copra drying",
+    "stage": "handed-over",
+    "date": "2026-02-25",
+    "status": "official",
+    "source": "philmech-newsletter-2026q1",
+    "cost": {
+      "value": 32500000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-newsletter-2026q1"
+    }
+  },
+  {
+    "id": "zamboanguita",
+    "program": "processing",
+    "place": "negros-oriental",
+    "where": "Zamboanguita, Negros Oriental",
+    "what": "White copra drying",
+    "stage": "handed-over",
+    "date": "2026-04-10",
+    "status": "official",
+    "source": "ati-negros-oriental"
+  },
+  {
+    "id": "hamtic",
+    "program": "processing",
+    "place": "antique",
+    "where": "Hamtic, Antique",
+    "what": "Coconut cooking oil",
+    "stage": "started",
+    "date": "2026-01-16",
+    "status": "official",
+    "source": "philmech-newsletter-2026q1",
+    "cost": {
+      "value": 47000000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-newsletter-2026q1"
+    }
+  },
+  {
+    "id": "malabang",
+    "program": "processing",
+    "place": "lanao-del-sur",
+    "where": "Malabang, Lanao del Sur",
+    "what": "Coconut cooking oil",
+    "stage": "started",
+    "date": "2026-01-30",
+    "status": "official",
+    "source": "philmech-newsletter-2026q1",
+    "cost": {
+      "value": 50000000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-newsletter-2026q1"
+    }
+  }
+]

@@ -7,6 +7,12 @@ export interface Curated {
   programs: { id: string; sharePercent: number }[];
   reports: unknown[];
   claims: unknown[];
+  /** Planned money for one program, split by area. */
+  budgets: { id: string; program: string; total: { value: number }; areas: { name: string; places: string[]; amount: { value: number } }[] }[];
+  /** Things the levy paid for, in a named place. */
+  facilities: { id: string; program: string; place: string }[];
+  /** Levy money by year. A missing amount means no figure was found. */
+  yearly: { years: { year: number }[] };
   notes: SeriesNote[];
 }
 
@@ -65,6 +71,9 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
   files.set("v1/levy/programs.json", { data: curated.programs });
   files.set("v1/levy/reports.json", { data: curated.reports });
   files.set("v1/levy/claims.json", { data: curated.claims });
+  files.set("v1/levy/budgets.json", { data: curated.budgets });
+  files.set("v1/levy/facilities.json", { data: curated.facilities });
+  files.set("v1/levy/yearly.json", { data: curated.yearly });
   files.set("v1/notes.json", { data: curated.notes });
   files.set("v1/sources.json", { data: curated.sources });
   files.set("v1/index.json", {
@@ -87,6 +96,9 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
       "/v1/levy/programs.json": "Each program's share and reported use",
       "/v1/levy/reports.json": "What the law says must be reported, and what we found",
       "/v1/levy/claims.json": "Figures that disagree with each other",
+      "/v1/levy/budgets.json": "Planned money by region, for the programs where we found it",
+      "/v1/levy/yearly.json": "Levy money by year. A missing amount means no figure was found",
+      "/v1/levy/facilities.json": "Facilities the levy paid for, and where. Not a full list",
       "/v1/notes.json": "Years that cannot be compared directly, and why",
       "/v1/sources.json": "Every source, by id",
     },

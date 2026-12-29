@@ -1,5 +1,7 @@
 # Coco Levy Tracker data
 
+A project of [BetterGov.ph](https://bettergov.ph).
+
 Open data on Philippine coconuts and the coco levy trust fund. Figures are synced from the original source, checked, and served as static JSON. It includes a data explorer. There is no server and no database.
 
 ```
@@ -38,13 +40,17 @@ A series row can have a `notComparable` list, such as `["bearingTrees"]`. Do not
 
 We publish PSA's figures exactly as they are, even when we doubt them, and say so in the notes. One case is open: for 2025, the tree counts and planted areas for Davao del Sur and Zamboanga del Sur did not drop when PSA listed Davao City and Zamboanga City separately again, so both cities may be counted twice. PSA has not confirmed this.
 
+## Landing page
+
+The site's home page is `web/index.html`. Its text is plain HTML. The map, tables and farmer check are drawn from the JSON files, so new PSA figures show up without editing the page. The fund figures are written in the text, and a test fails if they stop matching `data/curated/fund.json`. `public/map.json` holds the simplified province shapes. Each has a `treeAt` position inside it, used for the coconut trees on the 10 biggest places. Zooming in fills a place with trees, packed by its trees per km² (`web/src/forest.ts`). A few are moved apart by hand where provinces are close together.
+
 ## Data explorer
 
-A separate static page at `/explore/`, in `web/`. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
+A separate static page at `/explore/`, in `web/`. It has graphs, a year by year table, and the levy money by year and region. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
 
 ## Host it
 
-Run `npm run check`, then upload `dist/` to any static host. It holds the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
+Run `npm run check`, then upload `dist/` to any static host. It holds the landing page, the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
 
 ## How syncing works
 
@@ -69,6 +75,9 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `programs.json` | Each program's share and reported use |
 | `reports.json` | What the law says must be reported |
 | `claims.json` | Figures that disagree with each other |
+| `budgets.json` | Planned money by region, for the programs where we found it |
+| `yearly.json` | Levy money by year. Leave an amount out until a source gives it |
+| `facilities.json` | Facilities the levy paid for, and where. Only ones a source confirms |
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
 

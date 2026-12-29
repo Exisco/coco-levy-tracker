@@ -41,6 +41,22 @@ export function segments(rows: Row[], measure: ViewMeasure, place: PlaceInfo, no
   return result;
 }
 
+/** Each year's figure, and the change from the year before when both were counted the same way. */
+export function yearly(rows: Row[], measure: ViewMeasure, place: PlaceInfo, notes: SeriesNote[]): Map<number, { value: number; noted: boolean; percent: number | null }> {
+  const result = new Map<number, { value: number; noted: boolean; percent: number | null }>();
+  for (const segment of segments(rows, measure, place, notes)) {
+    segment.points.forEach((point, i) => {
+      const before = segment.points[i - 1]?.value;
+      result.set(point.year, { value: point.value, noted: point.noted, percent: before ? ((point.value - before) / before) * 100 : null });
+    });
+  }
+  return result;
+}
+
+/** Such as +2.1% or −38.9%. Changes too small to show read as "No change". */
+export const signed = (percent: number): string => (Math.abs(percent) < 0.05 ? "No change" : `${percent < 0 ? "−" : "+"}${Math.abs(percent).toFixed(1)}%`);
+export const changeClass = (percent: number | null): string => `change ${percent === null || Math.abs(percent) < 0.05 ? "none" : percent < 0 ? "fell" : "rose"}`;
+
 export interface Change { id: string; name: string; before: number; after: number; by: number }
 
 /** Largest rises and falls between two years. Places counted differently in either year are left out. */
