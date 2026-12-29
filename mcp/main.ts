@@ -1,5 +1,6 @@
 import { serveStdio } from "@modelcontextprotocol/server/stdio";
-import { type Data, fetchSnapshot, readSnapshot, type Snapshot, toData } from "./data.ts";
+import { type Data, type Snapshot, toData } from "./data.ts";
+import { fetchSnapshot, readSnapshot } from "./read.ts";
 import { createServer } from "./server.ts";
 
 // The bundler fills these in. Running from the repo reads public/ instead.

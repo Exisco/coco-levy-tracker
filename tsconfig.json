@@ -5,5 +5,5 @@
     "allowImportingTsExtensions": true, "erasableSyntaxOnly": true, "verbatimModuleSyntax": true,
     "noEmit": true, "types": ["node"], "skipLibCheck": true
   },
-  "include": ["mcp", "src", "tests"]
+  "include": ["mcp", "worker", "src", "tests"]
 }

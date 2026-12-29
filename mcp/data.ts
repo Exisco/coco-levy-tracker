@@ -1,4 +1,3 @@
-import { readFile } from "node:fs/promises";
 import type { SeriesNote } from "../src/lib/types.ts";
 import type { Budget, Facility, Fund, PlaceInfo, Program, Question, Report, Row, Source, Yearly } from "../web/src/data.ts";
 
@@ -21,18 +20,12 @@ export function toData(files: Snapshot): Data {
   };
 }
 
-/** Reads the files from the public site. */
-export async function fetchSnapshot(site: string): Promise<Snapshot> {
-  const base = new URL("v1/", site.endsWith("/") ? site : `${site}/`);
-  const entries = await Promise.all(FILES.map(async (name) => {
-    const response = await fetch(new URL(`${name}.json`, base), { signal: AbortSignal.timeout(10_000) });
-    if (!response.ok) throw new Error(`${name}.json: HTTP ${response.status}`);
-    return [name, await response.json()];
-  }));
-  return Object.fromEntries(entries) as Snapshot;
+/** Reads every file. The caller says how: from the public site, from a folder, or from Cloudflare. */
+export async function collect(read: (name: string) => Promise<unknown>): Promise<Snapshot> {
+  return Object.fromEntries(await Promise.all(FILES.map(async (name) => [name, await read(`v1/${name}.json`)]))) as Snapshot;
 }
 
-/** Reads the files from a folder, such as public/. */
-export async function readSnapshot(folder: URL): Promise<Snapshot> {
-  return Object.fromEntries(await Promise.all(FILES.map(async (name) => [name, JSON.parse(await readFile(new URL(`v1/${name}.json`, folder), "utf8"))]))) as Snapshot;
+export async function json(response: Response, name: string): Promise<unknown> {
+  if (!response.ok) throw new Error(`${name}: HTTP ${response.status}`);
+  return response.json();
 }

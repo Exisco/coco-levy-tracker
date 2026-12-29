@@ -6,7 +6,8 @@ import { readFile } from "node:fs/promises";
 import type { AddressInfo } from "node:net";
 import { after, test } from "node:test";
 import { path } from "../src/lib/paths.ts";
-import { readSnapshot, toData } from "../mcp/data.ts";
+import { toData } from "../mcp/data.ts";
+import { readSnapshot } from "../mcp/read.ts";
 import { AskAgain, coconutHistory, compareYears, findPlaces, levyMoney, rankPlaces, resolve } from "../mcp/tools.ts";
 
 const data = toData(await readSnapshot(new URL("../public/", import.meta.url)));

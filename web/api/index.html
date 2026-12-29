@@ -17,16 +17,24 @@
 <main class="wrap docs">
 <section id="ai">
   <h2>Ask with an AI assistant</h2>
-  <p>Our MCP server lets an AI app look up the real figures and their sources, instead of guessing. It runs on your computer, holds a copy of the data, and works offline. It only reads our figures. It cannot see or change your files.</p>
+  <p>Our MCP server lets an AI app look up the real figures and their sources, instead of guessing. It only reads our figures. It needs no account, and we do not keep your questions.</p>
+  <h3>Connect by address</h3>
+  <p>This works in Claude on the web, desktop and phone, and in other AI apps that accept a remote MCP server. It always uses the newest figures.</p>
+  <pre tabindex="0"><code><span class="address">https://this-site/</span>mcp</code></pre>
+  <ol><li>In Claude, open the settings and find Connectors.</li><li>Add a custom connector and paste the address.</li><li>Leave the sign-in settings empty, then ask a question.</li></ol>
+  <p>In Claude Code, run this:</p>
+  <pre tabindex="0"><code>claude mcp add --transport http coco-levy-tracker <span class="address">https://this-site/</span>mcp</code></pre>
+  <h3>Or keep a copy on your computer</h3>
+  <p>The copy holds the figures inside it, so it works offline. It cannot see or change your files.</p>
   <div class="two">
     <div>
-      <h3>Claude desktop app</h3>
-      <ol><li>Get <a href="../mcp/coco-levy-tracker.mcpb" download>coco-levy-tracker.mcpb</a>.</li><li>Open the file. Claude asks if you want to install it.</li><li>Choose Install, then ask a question.</li></ol>
+      <h4>Claude desktop app</h4>
+      <ol><li>Get <a href="../downloads/coco-levy-tracker.mcpb" download>coco-levy-tracker.mcpb</a>.</li><li>Open the file. Claude asks if you want to install it.</li><li>Choose Install, then ask a question.</li></ol>
       <p class="small">The file is not signed, so Claude may warn you. The code is <a href="https://github.com/Exisco/coco-levy-tracker/tree/main/mcp">open for anyone to read</a>.</p>
     </div>
     <div>
-      <h3>Other AI apps</h3>
-      <ol><li>Install <a href="https://nodejs.org">Node.js</a> 20 or newer.</li><li>Get <a href="../mcp/coco-levy-mcp.mjs" download>coco-levy-mcp.mjs</a> and keep it in a folder.</li><li>Add it to your app's MCP settings:</li></ol>
+      <h4>Other AI apps</h4>
+      <ol><li>Install <a href="https://nodejs.org">Node.js</a> 20 or newer.</li><li>Get <a href="../downloads/coco-levy-mcp.mjs" download>coco-levy-mcp.mjs</a> and keep it in a folder.</li><li>Add it to your app's MCP settings:</li></ol>
       <pre tabindex="0"><code>{
   "mcpServers": {
     "coco-levy-tracker": {

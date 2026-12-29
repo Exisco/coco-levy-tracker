@@ -20,7 +20,9 @@
     "capture": "node src/capture/cli.ts",
     "update": "npm run sync && npm run capture && npm run build",
     "mcp": "node mcp/main.ts",
-    "mcp:build": "node mcp/build.ts"
+    "mcp:build": "node mcp/build.ts",
+    "preview:cloudflare": "wrangler dev",
+    "deploy": "wrangler deploy"
   },
   "devDependencies": {
     "@modelcontextprotocol/client": "^2.6.0",
@@ -34,6 +36,7 @@
     "fflate": "^0.8.4",
     "typescript": "^7.1.2",
     "vite": "^8.4.6",
+    "wrangler": "^4.177.0",
     "zod": "^4.6.7"
   },
   "dependencies": {
