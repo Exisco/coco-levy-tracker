@@ -1,6 +1,6 @@
 # Coco Levy Tracker data
 
-Open data on Philippine coconuts and the coco levy trust fund. Figures are synced from the original source, checked, and served as static JSON. There is no server and no database.
+Open data on Philippine coconuts and the coco levy trust fund. Figures are synced from the original source, checked, and served as static JSON. It includes a data explorer. There is no server and no database.
 
 ```
 PSA OpenSTAT ──> npm run sync ──> data/psa/       ┐
@@ -10,13 +10,14 @@ Hearings, laws, news ──> edited by hand ──> data/curated/ ┘
 
 ## Use it
 
-Needs Node 22.18 or newer. It has no runtime dependencies.
+Needs Node 22.18 or newer. The syncer and API builder use no packages. Only the data explorer does (React and two fonts).
 
 ```bash
 npm install
 npm run sync    # fetch from PSA, only if PSA has updated its tables
-npm run check   # types, data checks, tests, then rebuild public/v1
-npm run serve   # serve public/ on your computer
+npm run check   # types, data checks, tests, then rebuild public/v1 and dist/
+npm run dev     # work on the data explorer, at /explore/
+npm run serve   # serve the finished site from dist/
 ```
 
 **Run `npm run sync` first.** The repo ships with 2025 only. The first sync fetches every year from 2010.
@@ -37,9 +38,13 @@ A series row can have a `notComparable` list, such as `["bearingTrees"]`. Do not
 
 We publish PSA's figures exactly as they are, even when we doubt them, and say so in the notes. One case is open: for 2025, the tree counts and planted areas for Davao del Sur and Zamboanga del Sur did not drop when PSA listed Davao City and Zamboanga City separately again, so both cities may be counted twice. PSA has not confirmed this.
 
+## Data explorer
+
+A separate static page at `/explore/`, in `web/`. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
+
 ## Host it
 
-Upload `public/` to any static host. `public/_headers` turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
+Run `npm run check`, then upload `dist/` to any static host. It holds the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
 
 ## How syncing works
 

@@ -2,7 +2,7 @@
   "name": "coco-levy-tracker",
   "version": "0.1.0",
   "private": true,
-  "description": "Open data on Philippine coconuts and the coco levy trust fund, synced from source and served as static JSON.",
+  "description": "Open data on Philippine coconuts and the coco levy trust fund, synced from source and served as static JSON, with a data explorer.",
   "type": "module",
   "engines": {
     "node": ">=22.18"
@@ -12,12 +12,24 @@
     "validate": "node src/validate.ts",
     "build": "node src/build/cli.ts",
     "test": "node --test 'tests/*.test.ts'",
-    "typecheck": "tsc --noEmit",
-    "check": "npm run typecheck && npm run validate && npm test && npm run build",
-    "serve": "npx --yes serve public --cors"
+    "typecheck": "tsc --noEmit && tsc --noEmit -p web",
+    "check": "npm run typecheck && npm run validate && npm test && npm run build && npm run site",
+    "serve": "vite preview",
+    "dev": "vite",
+    "site": "vite build"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
-    "typescript": "^7.1.2"
+    "@types/react": "^19.3.4",
+    "@types/react-dom": "^19.3.0",
+    "@vitejs/plugin-react": "^6.4.0",
+    "typescript": "^7.1.2",
+    "vite": "^8.4.6"
+  },
+  "dependencies": {
+    "@fontsource-variable/figtree": "^6.0.0",
+    "@fontsource-variable/inter": "^6.0.1",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1"
   }
 }
