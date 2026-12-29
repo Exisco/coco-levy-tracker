@@ -60,9 +60,8 @@ export function checkFarmer(role: Role, size: Size): { fits: boolean | null; ans
 }
 
 export const TREE_COUNT = 10;
-/** The places that get a coconut tree: the biggest ones, and the chosen one. Drawn north to south, chosen last, so trunks stay visible. */
-export function treePlaces(places: LatestPlace[], shapes: Shape[], view: MapView, chosen: string): Shape[] {
+/** The places that get a coconut tree on the whole-country map: the biggest ones. Drawn north to south, so trunks stay visible. */
+export function treePlaces(places: LatestPlace[], shapes: Shape[], view: MapView): Shape[] {
   const ids = new Set(rank(places, view).slice(0, TREE_COUNT).map((place) => place.id));
-  return shapes.filter((shape) => ids.has(shape.id) || shape.id === chosen)
-    .sort((a, b) => Number(a.id === chosen) - Number(b.id === chosen) || a.treeAt[1] - b.treeAt[1]);
+  return shapes.filter((shape) => ids.has(shape.id)).sort((a, b) => a.treeAt[1] - b.treeAt[1]);
 }

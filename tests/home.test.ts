@@ -2,6 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import type { LatestPlace, Program, Shape } from "../web/src/data.ts";
+import { forest, isInside, rings } from "../web/src/forest.ts";
 import { checkFarmer, inGroup, isLow, legend, TREE_COUNT, treePlaces, rank, RAMP, shade, zoomTo } from "../web/src/home-logic.ts";
 
 const json = async <T>(file: string): Promise<T> => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8")) as T;
@@ -47,12 +48,22 @@ test("the farmer check follows Section 3 of RA 11524", () => {
   assert.equal(checkFarmer("worker", "big").fits, true);
 });
 
-test("trees mark the biggest places, and the chosen one is drawn on top", async () => {
+test("trees mark the biggest places, inside their own shape", async () => {
   const shapes = await json<Shape[]>("public/map.json");
   const { data } = await json<{ data: { places: LatestPlace[] } }>("public/v1/coconut/latest.json");
   const top = rank(data.places, "harvestTonnes").slice(0, TREE_COUNT).map((place) => place.id);
-  assert.deepEqual(new Set(treePlaces(data.places, shapes, "harvestTonnes", "").map((shape) => shape.id)), new Set(top));
-  assert.equal(treePlaces(data.places, shapes, "harvestTonnes", top[0]!).at(-1)!.id, top[0]);
-  assert.equal(treePlaces(data.places, shapes, "harvestTonnes", "benguet").length, TREE_COUNT + 1);
-  for (const shape of shapes) assert.ok(shape.treeAt[0] >= shape.box[0] && shape.treeAt[0] <= shape.box[2] && shape.treeAt[1] >= shape.box[1] && shape.treeAt[1] <= shape.box[3], shape.name);
+  assert.deepEqual(new Set(treePlaces(data.places, shapes, "harvestTonnes").map((shape) => shape.id)), new Set(top));
+  for (const shape of shapes) assert.ok(isInside(rings(shape.d), ...shape.treeAt), shape.name);
+});
+
+test("zoomed-in trees are as thick as the trees per km², and stay on land", async () => {
+  const square: Shape = { id: "a", name: "A", d: "M0 0l100 0 0 100-100 0z", box: [0, 0, 100, 100], treeAt: [50, 50] };
+  const [thin, thick] = [forest(square, 2_000).length, forest(square, 8_000).length];
+  assert.ok(Math.abs(thick / thin - 4) < 0.3, `${thin} and ${thick}`);
+  assert.equal(forest(square, 0.3).length, 1);
+  assert.equal(forest(square, 0).length, 0);
+  const quezon = (await json<Shape[]>("public/map.json")).find((shape) => shape.id === "quezon")!;
+  const trees = forest(quezon, 5_573);
+  assert.ok(trees.length > 80 && trees.length < 400, String(trees.length));
+  assert.ok(trees.every((tree) => isInside(rings(quezon.d), ...tree)));
 });

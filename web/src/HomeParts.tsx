@@ -1,5 +1,6 @@
-import { useState } from "react";
+import { useMemo, useState } from "react";
 import type { HomeData, Use } from "./data.ts";
+import { forest } from "./forest.ts";
 import { checkFarmer, inGroup, isLow, legend, type MapView, TREE_COUNT, treePlaces, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
 
 const LEAVES = "M3 -27Q-6.5 -36.5 -16 -20Q-6.5 -27.5 3 -27ZM3 -27Q-5.5 -38 -14 -33Q-5.5 -30 3 -27ZM3 -27Q0 -37.5 -3 -42Q0 -29.5 3 -27ZM3 -27Q7.5 -38 12 -41Q7.5 -30 3 -27ZM3 -27Q12 -37.5 21 -32Q12 -29.5 3 -27ZM3 -27Q12.5 -36 22 -19Q12.5 -27 3 -27ZM3 -27Q-2 -28.5 -7 -14Q-2 -21.5 3 -27ZM3 -27Q8.5 -28 14 -13Q8.5 -21 3 -27Z";
@@ -26,6 +27,8 @@ export function MapPanel({ data }: { data: HomeData }) {
   const country = places.get("philippines")!;
   const place = places.get(chosen) ?? country;
   const shape = data.shapes.find((item) => item.id === chosen);
+  const perPlace = chosen ? place.treesPerKm2 : undefined;
+  const trees = useMemo(() => (shape && perPlace ? forest(shape, perPlace) : []), [shape, perPlace]);
   const ranked = rank(data.places, view);
   const byHarvest = rank(data.places, "harvestTonnes");
   const note = treeNote(data.notes, place.id, year);
@@ -79,22 +82,26 @@ export function MapPanel({ data }: { data: HomeData }) {
               const value = figures?.[view];
               const known = figures && figures.harvestTonnes !== null;
               return (
-                <path key={item.id} d={item.d} fill={shade(value, view)} className={known ? "known" : undefined} onClick={known ? () => setChosen(item.id) : undefined}>
+                <path key={item.id} d={item.d} fill={shade(value, view)} className={item.id === chosen && trees.length ? "known ground" : known ? "known" : undefined} onClick={known ? () => setChosen(item.id) : undefined}>
                   <title>{`${item.name}: ${!known ? "no figure listed" : value === undefined || value === null ? "being checked" : show(value, view)}`}</title>
                 </path>
               );
             })}
             {shape && <path d={shape.d} className="outline" />}
-            {treePlaces(data.places, data.shapes, view, chosen).map((item) => (
-              <g key={item.id} className="tree" onClick={() => setChosen(item.id)}
-                style={{ transform: `translate(${item.treeAt[0]}px, ${item.treeAt[1]}px) scale(${(item.id === chosen ? 1.5 : 1) / zoomScale(shape?.box)})` }}>
+            {shape ? (
+              <g key={shape.id} className="forest">
+                {trees.map(([x, y]) => <g key={`${x},${y}`} transform={`translate(${x} ${y}) scale(${0.55 / zoomScale(shape.box)})`}><CoconutTree /></g>)}
+              </g>
+            ) : treePlaces(data.places, data.shapes, view).map((item) => (
+              <g key={item.id} className="tree" onClick={() => setChosen(item.id)} transform={`translate(${item.treeAt[0]} ${item.treeAt[1]})`}>
                 <title>{item.name}</title><rect x="-16" y="-44" width="38" height="46" fill="transparent" /><CoconutTree />
               </g>
             ))}
           </g>
         </svg>
         <p className="key-title">{density ? "Bearing trees per square kilometre" : `Tonnes harvested, ${year}`}</p>
-        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}<li><svg width="22" height="25" viewBox="-18 -45 42 47" aria-hidden="true"><CoconutTree /></svg>{density ? `${TREE_COUNT} most thickly planted places` : `${TREE_COUNT} biggest harvests`}</li></ul>
+        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}<li><svg width="22" height="25" viewBox="-18 -45 42 47" aria-hidden="true"><CoconutTree /></svg>{shape ? "Closer trees mean more trees per km²" : density ? `${TREE_COUNT} most thickly planted places` : `${TREE_COUNT} biggest harvests`}</li></ul>
+        {shape && <p className="small">{trees.length ? "Trees are spread evenly across the place. They do not show where farms are." : "No trees are drawn here because the tree count is being checked."}</p>}
       </div>
     </>
   );
