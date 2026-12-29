@@ -16,7 +16,9 @@
     "check": "npm run typecheck && npm run validate && npm test && npm run build && npm run site",
     "serve": "vite preview",
     "dev": "vite",
-    "site": "vite build"
+    "site": "vite build",
+    "capture": "node src/capture/cli.ts",
+    "update": "npm run sync && npm run capture && npm run build"
   },
   "devDependencies": {
     "@types/node": "^22.20.8",
@@ -31,6 +33,7 @@
     "@fontsource-variable/inter": "^6.0.1",
     "@fontsource-variable/jetbrains-mono": "^6.0.1",
     "react": "^19.3.1",
-    "react-dom": "^19.3.1"
+    "react-dom": "^19.3.1",
+    "unpdf": "^3.1.1"
   }
 }
