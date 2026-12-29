@@ -132,13 +132,13 @@ function geography(metadata: PxMetadata): [string[], string[]] {
   return [geo.values, geo.valueTexts];
 }
 
-function variable(metadata: PxMetadata, code: string): PxVariable {
+export function variable(metadata: PxMetadata, code: string): PxVariable {
   const found = metadata.variables.find((item) => item.code === code);
   if (!found) throw new Error(`"${metadata.title}" has no "${code}" column any more`);
   return found;
 }
 
-function codeFor(item: PxVariable, text: string, table: string): string {
+export function codeFor(item: PxVariable, text: string, table: string): string {
   const index = item.valueTexts.indexOf(text);
   if (index < 0) throw new Error(`${table}: "${text}" is not in ${item.code}`);
   return item.values[index]!;
