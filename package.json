@@ -1,0 +1,23 @@
+{
+  "name": "coco-levy-tracker",
+  "version": "0.1.0",
+  "private": true,
+  "description": "Open data on Philippine coconuts and the coco levy trust fund, synced from source and served as static JSON.",
+  "type": "module",
+  "engines": {
+    "node": ">=22.18"
+  },
+  "scripts": {
+    "sync": "node src/sync/cli.ts",
+    "validate": "node src/validate.ts",
+    "build": "node src/build/cli.ts",
+    "test": "node --test 'tests/*.test.ts'",
+    "typecheck": "tsc --noEmit",
+    "check": "npm run typecheck && npm run validate && npm test && npm run build",
+    "serve": "npx --yes serve public --cors"
+  },
+  "devDependencies": {
+    "@types/node": "^22.20.8",
+    "typescript": "^7.1.2"
+  }
+}

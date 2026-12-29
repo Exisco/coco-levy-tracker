@@ -1,0 +1,750 @@
+{
+  "starter": true,
+  "tables": [
+    {
+      "id": "0072E4EVCP1.px",
+      "measure": "harvestTonnes",
+      "title": "Non-Food and Industrial Crops: Volume of Production, by Region, Province, Quarter, and Semester, 2010-2026",
+      "updated": "2026-11-27T11:17:34"
+    },
+    {
+      "id": "0122E4EBTM1.px",
+      "measure": "bearingTrees",
+      "title": "Non-Food and Industrial Crops: Number of Bearing Trees/Hills/Vines, by Region, Province, Quarter, and Semester, 2010-2026",
+      "updated": "2026-11-27T11:18:18"
+    },
+    {
+      "id": "0092E4EAHM1.px",
+      "measure": "areaHectares",
+      "title": "Non-Food and Industrial Crops: Area Planted/Harvested, by Region, Province, Quarter, and Semester, 2010-2026",
+      "updated": "2026-11-27T11:17:58"
+    }
+  ],
+  "footnotes": [],
+  "calculated": [
+    "special-geographic-area/2025"
+  ],
+  "values": {
+    "abra": {
+      "2025": {
+        "harvestTonnes": 209.33,
+        "bearingTrees": 4488,
+        "areaHectares": 50
+      }
+    },
+    "agusan-del-norte": {
+      "2025": {
+        "harvestTonnes": 168569.37,
+        "bearingTrees": 3008124,
+        "areaHectares": 34500
+      }
+    },
+    "agusan-del-sur": {
+      "2025": {
+        "harvestTonnes": 50219.24,
+        "bearingTrees": 1461005,
+        "areaHectares": 10105
+      }
+    },
+    "aklan": {
+      "2025": {
+        "harvestTonnes": 54175.55,
+        "bearingTrees": 2875076,
+        "areaHectares": 32276
+      }
+    },
+    "albay": {
+      "2025": {
+        "harvestTonnes": 119713.5,
+        "bearingTrees": 3500576,
+        "areaHectares": 45011.02
+      }
+    },
+    "antique": {
+      "2025": {
+        "harvestTonnes": 124173.17,
+        "bearingTrees": 2338400,
+        "areaHectares": 29230
+      }
+    },
+    "apayao": {
+      "2025": {
+        "harvestTonnes": 326.08,
+        "bearingTrees": 9250,
+        "areaHectares": 91
+      }
+    },
+    "aurora": {
+      "2025": {
+        "harvestTonnes": 46288.8,
+        "bearingTrees": 2417715,
+        "areaHectares": 28178.77
+      }
+    },
+    "barmm": {
+      "2025": {
+        "harvestTonnes": 1404024.73,
+        "bearingTrees": 32717000.97,
+        "areaHectares": 368175
+      }
+    },
+    "basilan": {
+      "2025": {
+        "harvestTonnes": 38048.47,
+        "bearingTrees": 3957939.97,
+        "areaHectares": 42500
+      }
+    },
+    "bataan": {
+      "2025": {
+        "harvestTonnes": 3521.93,
+        "bearingTrees": 106503,
+        "areaHectares": 859
+      }
+    },
+    "batanes": {
+      "2025": {
+        "harvestTonnes": 297.71,
+        "bearingTrees": 51125,
+        "areaHectares": 714
+      }
+    },
+    "batangas": {
+      "2025": {
+        "harvestTonnes": 75789.82,
+        "bearingTrees": 3740678,
+        "areaHectares": 34300
+      }
+    },
+    "benguet": {
+      "2025": {
+        "harvestTonnes": 18.37,
+        "bearingTrees": 1000,
+        "areaHectares": 9
+      }
+    },
+    "bicol-region": {
+      "2025": {
+        "harvestTonnes": 1033620.09,
+        "bearingTrees": 30222523.19,
+        "areaHectares": 392924.65
+      }
+    },
+    "biliran": {
+      "2025": {
+        "harvestTonnes": 46956.4,
+        "bearingTrees": 1857200,
+        "areaHectares": 19324.91
+      }
+    },
+    "bohol": {
+      "2025": {
+        "harvestTonnes": 134731.35,
+        "bearingTrees": 4038700,
+        "areaHectares": 55518.45
+      }
+    },
+    "bukidnon": {
+      "2025": {
+        "harvestTonnes": 45307.01,
+        "bearingTrees": 892955,
+        "areaHectares": 9504
+      }
+    },
+    "bulacan": {
+      "2025": {
+        "harvestTonnes": 506.44,
+        "bearingTrees": 22100,
+        "areaHectares": 238
+      }
+    },
+    "cagayan": {
+      "2025": {
+        "harvestTonnes": 41349.95,
+        "bearingTrees": 705255,
+        "areaHectares": 6827
+      }
+    },
+    "cagayan-valley": {
+      "2025": {
+        "harvestTonnes": 80423.67,
+        "bearingTrees": 1429151,
+        "areaHectares": 15422
+      }
+    },
+    "calabarzon": {
+      "2025": {
+        "harvestTonnes": 1518707.59,
+        "bearingTrees": 55392127.82,
+        "areaHectares": 489322.15
+      }
+    },
+    "camarines-norte": {
+      "2025": {
+        "harvestTonnes": 128719.06,
+        "bearingTrees": 2532122,
+        "areaHectares": 21030.56
+      }
+    },
+    "camarines-sur": {
+      "2025": {
+        "harvestTonnes": 330086.6,
+        "bearingTrees": 7653441,
+        "areaHectares": 117615.47
+      }
+    },
+    "camiguin": {
+      "2025": {
+        "harvestTonnes": 89939.22,
+        "bearingTrees": 2033545,
+        "areaHectares": 14995.76
+      }
+    },
+    "capiz": {
+      "2025": {
+        "harvestTonnes": 122962.84,
+        "bearingTrees": 1864895,
+        "areaHectares": 18648.95
+      }
+    },
+    "caraga": {
+      "2025": {
+        "harvestTonnes": 689995.08,
+        "bearingTrees": 17323465,
+        "areaHectares": 190476.93
+      }
+    },
+    "catanduanes": {
+      "2025": {
+        "harvestTonnes": 2922.99,
+        "bearingTrees": 345026,
+        "areaHectares": 15771
+      }
+    },
+    "cavite": {
+      "2025": {
+        "harvestTonnes": 43797.8,
+        "bearingTrees": 1043020,
+        "areaHectares": 13315
+      }
+    },
+    "cebu": {
+      "2025": {
+        "harvestTonnes": 89261.08,
+        "bearingTrees": 2990740,
+        "areaHectares": 30250
+      }
+    },
+    "central-luzon": {
+      "2025": {
+        "harvestTonnes": 52281.07,
+        "bearingTrees": 2610148,
+        "areaHectares": 30083.75
+      }
+    },
+    "central-visayas": {
+      "2025": {
+        "harvestTonnes": 223992.43,
+        "bearingTrees": 7029440,
+        "areaHectares": 85768.45
+      }
+    },
+    "cordillera": {
+      "2025": {
+        "harvestTonnes": 1141.64,
+        "bearingTrees": 39714,
+        "areaHectares": 321.19
+      }
+    },
+    "cotabato": {
+      "2025": {
+        "harvestTonnes": 175522.07,
+        "bearingTrees": 4155700,
+        "areaHectares": 51508
+      }
+    },
+    "davao-city": {
+      "2025": {
+        "harvestTonnes": 179770.32,
+        "bearingTrees": 3208513.33,
+        "areaHectares": 29881.44
+      }
+    },
+    "davao-de-oro": {
+      "2025": {
+        "harvestTonnes": 182884.22,
+        "bearingTrees": 4949800,
+        "areaHectares": 49498
+      }
+    },
+    "davao-del-norte": {
+      "2025": {
+        "harvestTonnes": 220012.48,
+        "bearingTrees": 3389630.33,
+        "areaHectares": 37137.39
+      }
+    },
+    "davao-del-sur": {
+      "2025": {
+        "harvestTonnes": 344029.1,
+        "bearingTrees": 6988544,
+        "areaHectares": 65085.53
+      }
+    },
+    "davao-occidental": {
+      "2025": {
+        "harvestTonnes": 433301.68,
+        "bearingTrees": 6492975,
+        "areaHectares": 63048.25
+      }
+    },
+    "davao-oriental": {
+      "2025": {
+        "harvestTonnes": 637799.57,
+        "bearingTrees": 13875224,
+        "areaHectares": 144650
+      }
+    },
+    "davao-region": {
+      "2025": {
+        "harvestTonnes": 1997797.37,
+        "bearingTrees": 38904686.66,
+        "areaHectares": 389300.61
+      }
+    },
+    "dinagat-islands": {
+      "2025": {
+        "harvestTonnes": 6644.45,
+        "bearingTrees": 261555,
+        "areaHectares": 4572.49
+      }
+    },
+    "eastern-samar": {
+      "2025": {
+        "harvestTonnes": 199778.68,
+        "bearingTrees": 5570018,
+        "areaHectares": 56649
+      }
+    },
+    "eastern-visayas": {
+      "2025": {
+        "harvestTonnes": 1160691.34,
+        "bearingTrees": 37126254,
+        "areaHectares": 332386.65
+      }
+    },
+    "guimaras": {
+      "2025": {
+        "harvestTonnes": 36991.57,
+        "bearingTrees": 685550,
+        "areaHectares": 9121
+      }
+    },
+    "ifugao": {
+      "2025": {
+        "harvestTonnes": 250.48,
+        "bearingTrees": 11100,
+        "areaHectares": 35.84
+      }
+    },
+    "ilocos-norte": {
+      "2025": {
+        "harvestTonnes": 6172.35,
+        "bearingTrees": 135138,
+        "areaHectares": 3167
+      }
+    },
+    "ilocos-region": {
+      "2025": {
+        "harvestTonnes": 51161.84,
+        "bearingTrees": 920329,
+        "areaHectares": 13160.29
+      }
+    },
+    "ilocos-sur": {
+      "2025": {
+        "harvestTonnes": 6215.11,
+        "bearingTrees": 124355,
+        "areaHectares": 1148.53
+      }
+    },
+    "iloilo": {
+      "2025": {
+        "harvestTonnes": 86149.43,
+        "bearingTrees": 1286374,
+        "areaHectares": 14650
+      }
+    },
+    "isabela": {
+      "2025": {
+        "harvestTonnes": 28424.9,
+        "bearingTrees": 485038,
+        "areaHectares": 5520
+      }
+    },
+    "kalinga": {
+      "2025": {
+        "harvestTonnes": 204.78,
+        "bearingTrees": 8600,
+        "areaHectares": 85
+      }
+    },
+    "la-union": {
+      "2025": {
+        "harvestTonnes": 2731.33,
+        "bearingTrees": 44875,
+        "areaHectares": 1256.76
+      }
+    },
+    "laguna": {
+      "2025": {
+        "harvestTonnes": 97801.02,
+        "bearingTrees": 3595451,
+        "areaHectares": 59980
+      }
+    },
+    "lanao-del-norte": {
+      "2025": {
+        "harvestTonnes": 584902.5,
+        "bearingTrees": 8630200,
+        "areaHectares": 77571
+      }
+    },
+    "lanao-del-sur": {
+      "2025": {
+        "harvestTonnes": 187543.09,
+        "bearingTrees": 4599130,
+        "areaHectares": 58826.22
+      }
+    },
+    "leyte": {
+      "2025": {
+        "harvestTonnes": 239305,
+        "bearingTrees": 10791500,
+        "areaHectares": 94745
+      }
+    },
+    "maguindanao-del-norte": {
+      "2025": {
+        "harvestTonnes": 220429.06,
+        "bearingTrees": 3131407,
+        "areaHectares": 21270.15
+      }
+    },
+    "maguindanao-del-sur": {
+      "2025": {
+        "harvestTonnes": 569948.38,
+        "bearingTrees": 7306612,
+        "areaHectares": 129696.63
+      }
+    },
+    "marinduque": {
+      "2025": {
+        "harvestTonnes": 54656.5,
+        "bearingTrees": 1449880,
+        "areaHectares": 24960
+      }
+    },
+    "masbate": {
+      "2025": {
+        "harvestTonnes": 371440.16,
+        "bearingTrees": 8460502.19,
+        "areaHectares": 96346.6
+      }
+    },
+    "mimaropa": {
+      "2025": {
+        "harvestTonnes": 815061.9,
+        "bearingTrees": 15516671,
+        "areaHectares": 224901.61
+      }
+    },
+    "misamis-occidental": {
+      "2025": {
+        "harvestTonnes": 587330.38,
+        "bearingTrees": 10804900,
+        "areaHectares": 98000
+      }
+    },
+    "misamis-oriental": {
+      "2025": {
+        "harvestTonnes": 522881.88,
+        "bearingTrees": 9700104,
+        "areaHectares": 104400
+      }
+    },
+    "mountain-province": {
+      "2025": {
+        "harvestTonnes": 132.6,
+        "bearingTrees": 5276,
+        "areaHectares": 50.35
+      }
+    },
+    "negros-island-region": {
+      "2025": {
+        "harvestTonnes": 261383.01,
+        "bearingTrees": 6128708,
+        "areaHectares": 94774.1
+      }
+    },
+    "negros-occidental": {
+      "2025": {
+        "harvestTonnes": 136613.95,
+        "bearingTrees": 2601290,
+        "areaHectares": 43900
+      }
+    },
+    "negros-oriental": {
+      "2025": {
+        "harvestTonnes": 115884.67,
+        "bearingTrees": 3168566,
+        "areaHectares": 45617.1
+      }
+    },
+    "northern-mindanao": {
+      "2025": {
+        "harvestTonnes": 1830360.99,
+        "bearingTrees": 32061704,
+        "areaHectares": 304470.76
+      }
+    },
+    "northern-samar": {
+      "2025": {
+        "harvestTonnes": 265215.58,
+        "bearingTrees": 9494000,
+        "areaHectares": 84255
+      }
+    },
+    "nueva-ecija": {
+      "2025": {
+        "harvestTonnes": 764.72,
+        "bearingTrees": 10606,
+        "areaHectares": 142.17
+      }
+    },
+    "nueva-vizcaya": {
+      "2025": {
+        "harvestTonnes": 7787.42,
+        "bearingTrees": 148010,
+        "areaHectares": 1510
+      }
+    },
+    "occidental-mindoro": {
+      "2025": {
+        "harvestTonnes": 14581.74,
+        "bearingTrees": 213364,
+        "areaHectares": 1774.93
+      }
+    },
+    "oriental-mindoro": {
+      "2025": {
+        "harvestTonnes": 81710.27,
+        "bearingTrees": 2182643,
+        "areaHectares": 33376.68
+      }
+    },
+    "palawan": {
+      "2025": {
+        "harvestTonnes": 433723.98,
+        "bearingTrees": 5591384,
+        "areaHectares": 108290
+      }
+    },
+    "pampanga": {
+      "2025": {
+        "harvestTonnes": 194.29,
+        "bearingTrees": 2669,
+        "areaHectares": 42.35
+      }
+    },
+    "pangasinan": {
+      "2025": {
+        "harvestTonnes": 36043.06,
+        "bearingTrees": 615961,
+        "areaHectares": 7588
+      }
+    },
+    "philippines": {
+      "2025": {
+        "harvestTonnes": 14506607.09,
+        "bearingTrees": 347874435.27,
+        "areaHectares": 3736387.25
+      }
+    },
+    "quezon": {
+      "2025": {
+        "harvestTonnes": 1292504.95,
+        "bearingTrees": 46827978.82,
+        "areaHectares": 379477.15
+      }
+    },
+    "quirino": {
+      "2025": {
+        "harvestTonnes": 2563.7,
+        "bearingTrees": 39723,
+        "areaHectares": 851
+      }
+    },
+    "rizal": {
+      "2025": {
+        "harvestTonnes": 8813.99,
+        "bearingTrees": 185000,
+        "areaHectares": 2250
+      }
+    },
+    "romblon": {
+      "2025": {
+        "harvestTonnes": 230389.4,
+        "bearingTrees": 6079400,
+        "areaHectares": 56500
+      }
+    },
+    "samar": {
+      "2025": {
+        "harvestTonnes": 331224.22,
+        "bearingTrees": 7903516,
+        "areaHectares": 60806.74
+      }
+    },
+    "sarangani": {
+      "2025": {
+        "harvestTonnes": 576134.41,
+        "bearingTrees": 8352405,
+        "areaHectares": 95015
+      }
+    },
+    "siquijor": {
+      "2025": {
+        "harvestTonnes": 8884.39,
+        "bearingTrees": 358852,
+        "areaHectares": 5257
+      }
+    },
+    "soccsksargen": {
+      "2025": {
+        "harvestTonnes": 1173208.43,
+        "bearingTrees": 18232538,
+        "areaHectares": 209464
+      }
+    },
+    "sorsogon": {
+      "2025": {
+        "harvestTonnes": 80737.78,
+        "bearingTrees": 7730856,
+        "areaHectares": 97150
+      }
+    },
+    "south-cotabato": {
+      "2025": {
+        "harvestTonnes": 210513.36,
+        "bearingTrees": 2745500,
+        "areaHectares": 32310
+      }
+    },
+    "southern-leyte": {
+      "2025": {
+        "harvestTonnes": 78211.46,
+        "bearingTrees": 1510020,
+        "areaHectares": 16606
+      }
+    },
+    "special-geographic-area": {
+      "2025": {
+        "harvestTonnes": 42186.31,
+        "bearingTrees": 575862,
+        "areaHectares": 5725
+      }
+    },
+    "sultan-kudarat": {
+      "2025": {
+        "harvestTonnes": 211038.59,
+        "bearingTrees": 2978933,
+        "areaHectares": 30631
+      }
+    },
+    "sulu": {
+      "2025": {
+        "harvestTonnes": 214724.42,
+        "bearingTrees": 8500000,
+        "areaHectares": 70100
+      }
+    },
+    "surigao-del-norte": {
+      "2025": {
+        "harvestTonnes": 89419.12,
+        "bearingTrees": 5812090,
+        "areaHectares": 60122.92
+      }
+    },
+    "surigao-del-sur": {
+      "2025": {
+        "harvestTonnes": 375142.89,
+        "bearingTrees": 6780691,
+        "areaHectares": 81176.52
+      }
+    },
+    "tarlac": {
+      "2025": {
+        "harvestTonnes": 640.77,
+        "bearingTrees": 14000,
+        "areaHectares": 280
+      }
+    },
+    "tawi-tawi": {
+      "2025": {
+        "harvestTonnes": 131145,
+        "bearingTrees": 4646050,
+        "areaHectares": 40057
+      }
+    },
+    "western-visayas": {
+      "2025": {
+        "harvestTonnes": 424452.56,
+        "bearingTrees": 9050295,
+        "areaHectares": 103925.95
+      }
+    },
+    "zambales": {
+      "2025": {
+        "harvestTonnes": 364.12,
+        "bearingTrees": 36555,
+        "areaHectares": 343.46
+      }
+    },
+    "zamboanga-city": {
+      "2025": {
+        "harvestTonnes": 143056.58,
+        "bearingTrees": 2914319.63,
+        "areaHectares": 25674.67
+      }
+    },
+    "zamboanga-del-norte": {
+      "2025": {
+        "harvestTonnes": 852799.86,
+        "bearingTrees": 22719731,
+        "areaHectares": 253694.82
+      }
+    },
+    "zamboanga-del-sur": {
+      "2025": {
+        "harvestTonnes": 531684.89,
+        "bearingTrees": 13752339,
+        "areaHectares": 150950
+      }
+    },
+    "zamboanga-peninsula": {
+      "2025": {
+        "harvestTonnes": 1788303.34,
+        "bearingTrees": 43169679.63,
+        "areaHectares": 491509.17
+      }
+    },
+    "zamboanga-sibugay": {
+      "2025": {
+        "harvestTonnes": 260762,
+        "bearingTrees": 3783290,
+        "areaHectares": 61189.68
+      }
+    }
+  }
+}

@@ -1,0 +1,39 @@
+[
+  {
+    "id": "levy-asset-audit",
+    "duty": "State audit of the levy assets",
+    "due": "Once, then published in two national newspapers",
+    "requiredBy": "ra-11524",
+    "finding": "Audit reported in 2022",
+    "source": "businessmirror-audit"
+  },
+  {
+    "id": "asset-sales",
+    "duty": "Sale of the remaining levy assets",
+    "due": "Within five years, by early 2026",
+    "requiredBy": "ra-11524",
+    "finding": "PHP 6.68 billion still held in April 2026",
+    "source": "irdf-hearing"
+  },
+  {
+    "id": "asset-sale-report",
+    "duty": "Report on asset sales to the President and Congress",
+    "due": "Twice a year",
+    "requiredBy": "ra-11524",
+    "finding": "Not checked yet"
+  },
+  {
+    "id": "yearly-asset-report",
+    "duty": "Yearly report on the levy assets",
+    "due": "Within three months of year end",
+    "requiredBy": "ra-11524",
+    "finding": "Not checked yet"
+  },
+  {
+    "id": "registry-check",
+    "duty": "Local check of the coconut farmers registry",
+    "due": "Every year",
+    "requiredBy": "ra-11524",
+    "finding": "Not checked yet"
+  }
+]

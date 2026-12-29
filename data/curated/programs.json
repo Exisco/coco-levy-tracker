@@ -1,0 +1,189 @@
+[
+  {
+    "id": "hybrid-seed",
+    "name": "Hybrid seed farms and nurseries",
+    "sharePercent": 20,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "Philippine Coconut Authority",
+      "DOST-PCAARRD"
+    ],
+    "use": [
+      {
+        "agency": "DOST-PCAARRD",
+        "measure": "spent",
+        "value": 28,
+        "unit": "percent",
+        "allocationPhp": 1900000000.0,
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "irdf-hearing"
+      }
+    ]
+  },
+  {
+    "id": "processing",
+    "name": "Shared processing facilities",
+    "sharePercent": 10,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "PhilMech"
+    ],
+    "use": [
+      {
+        "agency": "PhilMech",
+        "measure": "spent",
+        "value": 9.29,
+        "unit": "percent",
+        "allocationPhp": 2050000000.0,
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "irdf-hearing"
+      }
+    ]
+  },
+  {
+    "id": "diversification",
+    "name": "Farm diversification",
+    "sharePercent": 10,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "National Dairy Authority",
+      "DA High Value Crops Development Program",
+      "Bureau of Animal Industry"
+    ],
+    "use": [
+      {
+        "agency": "DA High Value Crops Development Program",
+        "measure": "spent",
+        "value": 43,
+        "unit": "percent",
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "irdf-hearing"
+      }
+    ]
+  },
+  {
+    "id": "credit",
+    "name": "Loans",
+    "sharePercent": 10,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "LandBank",
+      "Development Bank of the Philippines"
+    ],
+    "use": [
+      {
+        "agency": "LandBank",
+        "measure": "farmersServed",
+        "value": 38000,
+        "unit": "farmers",
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "irdf-hearing"
+      }
+    ]
+  },
+  {
+    "id": "infrastructure",
+    "name": "Infrastructure",
+    "sharePercent": 10,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "Department of Public Works and Highways"
+    ],
+    "use": []
+  },
+  {
+    "id": "health",
+    "name": "Health and medical",
+    "sharePercent": 10,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [],
+    "use": [],
+    "note": "No agency is named in this part of the law."
+  },
+  {
+    "id": "training",
+    "name": "Farmer training",
+    "sharePercent": 8,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "TESDA",
+      "Agricultural Training Institute"
+    ],
+    "use": [
+      {
+        "agency": "Agricultural Training Institute",
+        "measure": "spent",
+        "value": 50,
+        "unit": "percent",
+        "qualifier": "below",
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "inquirer-hearing"
+      }
+    ]
+  },
+  {
+    "id": "scholarships",
+    "name": "Scholarships",
+    "sharePercent": 8,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "Commission on Higher Education"
+    ],
+    "use": []
+  },
+  {
+    "id": "marketing",
+    "name": "Research and marketing",
+    "sharePercent": 5,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "Department of Trade and Industry"
+    ],
+    "use": []
+  },
+  {
+    "id": "insurance",
+    "name": "Crop insurance",
+    "sharePercent": 4,
+    "shareStatus": "official",
+    "shareSource": "ra-11524",
+    "agencies": [
+      "Philippine Crop Insurance Corporation"
+    ],
+    "use": [
+      {
+        "agency": "Philippine Crop Insurance Corporation",
+        "measure": "spent",
+        "value": 100,
+        "unit": "percent",
+        "period": "2022 to 2025",
+        "status": "reported",
+        "source": "irdf-hearing"
+      }
+    ]
+  },
+  {
+    "id": "unplaced",
+    "name": "Share we could not place",
+    "sharePercent": 5,
+    "shareStatus": "calculated",
+    "shareSource": "ra-11524",
+    "agencies": [],
+    "use": [],
+    "note": "The online copy of the law lists only 95% and skips item (g). Check against the signed copy."
+  }
+]

@@ -1,0 +1,97 @@
+import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
+
+export interface Curated {
+  sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string }[];
+  fund: unknown;
+  programs: { id: string; sharePercent: number }[];
+  reports: unknown[];
+  claims: unknown[];
+  notes: SeriesNote[];
+}
+
+/** Everything the public API serves, as path -> contents. No clock, no network: same data in, same files out. */
+export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Map<string, unknown> {
+  const files = new Map<string, unknown>();
+  const calculated = new Set(psa.calculated);
+  const psaUpdated = psa.tables.map((table) => table.updated).sort().at(-1)!;
+  const coconutMeta = {
+    source: "psa-openstat",
+    sourceUpdated: psaUpdated,
+    status: "official",
+    units: { harvestTonnes: "metric tons, with husk", bearingTrees: "trees", areaHectares: "hectares", treesPerKm2: "trees per square kilometre of land" },
+    notes: ["treesPerKm2 is calculated by this project from map shapes. It is left out for years when the place covered a different area."],
+  };
+
+  const point = (place: Place, year: string) => {
+    const figures = psa.values[place.id]?.[year];
+    if (!figures) return undefined;
+    const broken = curated.notes.some((note) => note.place === place.id && note.breaksComparison && covers(note, year));
+    const density = figures.bearingTrees !== undefined && place.landAreaKm2 && !broken
+      ? { treesPerKm2: round(figures.bearingTrees / place.landAreaKm2) } : {};
+    return { ...figures, ...density, status: calculated.has(`${place.id}/${year}`) ? "calculated" : "official", ...(broken ? { comparable: false } : {}) };
+  };
+  const summary = ({ psaLabels: _, ...place }: Place) => place;
+  const years = [...new Set(Object.values(psa.values).flatMap((byYear) => Object.keys(byYear)))].sort();
+  const latest = years.at(-1)!;
+
+  files.set("v1/places.json", { data: places.map(summary) });
+  for (const place of places) {
+    files.set(`v1/places/${place.id}.json`, {
+      meta: coconutMeta,
+      data: {
+        ...summary(place),
+        series: years.flatMap((year) => { const found = point(place, year); return found ? [{ year: Number(year), ...found }] : []; }),
+        notes: curated.notes.filter((note) => note.place === place.id).map(({ place: _, ...note }) => note),
+      },
+    });
+  }
+  for (const year of years) {
+    const data = {
+      meta: coconutMeta,
+      data: { year: Number(year), places: places.flatMap((place) => { const found = point(place, year); return found ? [{ id: place.id, name: place.name, kind: place.kind, ...(place.region ? { region: place.region } : {}), ...found }] : []; }) },
+    };
+    files.set(`v1/coconut/${year}.json`, data);
+    if (year === latest) files.set("v1/coconut/latest.json", data);
+  }
+  files.set("v1/coconut/all.json", {
+    meta: { ...coconutMeta, columns: ["place", "year", ...MEASURES, "status"], footnotes: psa.footnotes },
+    data: places.flatMap((place) => years.flatMap((year) => {
+      const figures = psa.values[place.id]?.[year];
+      return figures ? [[place.id, Number(year), ...MEASURES.map((measure) => figures[measure] ?? null), calculated.has(`${place.id}/${year}`) ? "calculated" : "official"]] : [];
+    })),
+  });
+  files.set("v1/levy/fund.json", { data: curated.fund });
+  files.set("v1/levy/programs.json", { data: curated.programs });
+  files.set("v1/levy/reports.json", { data: curated.reports });
+  files.set("v1/levy/claims.json", { data: curated.claims });
+  files.set("v1/notes.json", { data: curated.notes });
+  files.set("v1/sources.json", { data: curated.sources });
+  files.set("v1/index.json", {
+    name: "Coco Levy Tracker API",
+    version: 1,
+    coconutYears: years.map(Number),
+    coconutUpdated: psaUpdated,
+    statuses: {
+      official: "From the responsible agency or the law.",
+      reported: "From news or NGO reports. Not confirmed by the agency.",
+      calculated: "Worked out by this project from other figures.",
+    },
+    endpoints: {
+      "/v1/places.json": "All places, with their ids",
+      "/v1/places/{id}.json": "Every year of coconut figures for one place",
+      "/v1/coconut/latest.json": "All places for the newest year",
+      "/v1/coconut/{year}.json": "All places for one year",
+      "/v1/coconut/all.json": "All places and years in one compact file",
+      "/v1/levy/fund.json": "Trust fund balance and yearly release",
+      "/v1/levy/programs.json": "Each program's share and reported use",
+      "/v1/levy/reports.json": "What the law says must be reported, and what we found",
+      "/v1/levy/claims.json": "Figures that disagree with each other",
+      "/v1/notes.json": "Years that cannot be compared directly, and why",
+      "/v1/sources.json": "Every source, by id",
+    },
+  });
+  return files;
+}
+
+const covers = (note: SeriesNote, year: string): boolean => Number(year) >= note.years[0] && Number(year) <= note.years[1];
+const round = (value: number): number => (value < 10 ? Math.round(value * 100) / 100 : Math.round(value));

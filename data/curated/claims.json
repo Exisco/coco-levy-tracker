@@ -1,0 +1,47 @@
+[
+  {
+    "id": "registered-farmers",
+    "question": "How many coconut farmers are registered?",
+    "unit": "farmers",
+    "claims": [
+      {
+        "value": 2500000.0,
+        "when": "2018",
+        "status": "official",
+        "source": "tesda-lmir"
+      },
+      {
+        "value": 3000000.0,
+        "when": "2021",
+        "qualifier": "about",
+        "status": "reported",
+        "source": "philstar-registry"
+      },
+      {
+        "value": 2740000.0,
+        "when": "2024",
+        "status": "official",
+        "source": "pcaarrd-profile"
+      }
+    ]
+  },
+  {
+    "id": "trees-to-plant-2026",
+    "question": "How many coconut trees should be planted in 2026?",
+    "unit": "trees",
+    "claims": [
+      {
+        "value": 25400000.0,
+        "when": "2026-07",
+        "status": "reported",
+        "source": "philstar-july"
+      },
+      {
+        "value": 40000000.0,
+        "when": "2026-08",
+        "status": "reported",
+        "source": "philstar-august"
+      }
+    ]
+  }
+]

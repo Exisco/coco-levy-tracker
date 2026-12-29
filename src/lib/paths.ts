@@ -1,0 +1,9 @@
+import { fileURLToPath } from "node:url";
+
+const root = new URL("../../", import.meta.url);
+export const path = (relative: string): string => fileURLToPath(new URL(relative, root));
+
+export const PLACES = path("data/places.json");
+export const PSA_COCONUT = path("data/psa/coconut.json");
+export const CURATED = path("data/curated/");
+export const PUBLIC = path("public/");

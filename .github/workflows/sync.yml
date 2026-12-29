@@ -1,0 +1,38 @@
+name: Sync data
+on:
+  schedule:
+    - cron: "23 1 * * 1" # Mondays, 9:23 am in Manila
+  workflow_dispatch:
+permissions:
+  contents: write
+  pull-requests: write
+concurrency: sync
+jobs:
+  sync:
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run sync -- --summary "$RUNNER_TEMP/summary.md"
+      - run: npm run check
+      - name: Open or update the pull request
+        env:
+          GH_TOKEN: ${{ github.token }}
+          BASE: ${{ github.event.repository.default_branch }}
+        run: |
+          if [ -z "$(git status --porcelain data public)" ]; then echo "No changes."; exit 0; fi
+          branch=data/psa-sync
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git switch -C "$branch"
+          git add data public
+          git commit -m "Update coconut figures from PSA"
+          git push --force origin "$branch"
+          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = "0" ]; then
+            gh pr create --base "$BASE" --head "$branch" --title "Update coconut figures from PSA" --body-file "$RUNNER_TEMP/summary.md"
+          else
+            gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md"
+          fi
