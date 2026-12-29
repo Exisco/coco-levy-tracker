@@ -1,0 +1,81 @@
+<!doctype html>
+<html lang="en" data-root="../" data-page="api">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width">
+<link rel="icon" href="../icon.svg">
+<title>API and AI tools | Coco Levy Tracker</title>
+<meta name="description" content="Use the coconut and coco levy data in your own app, spreadsheet or AI assistant. Free, with no key and no sign-up.">
+</head>
+<body>
+<!--header-->
+<div class="masthead"><div class="wrap">
+  <h1>Use our data</h1>
+  <p>Every figure on this site is free to use in your own app, spreadsheet or AI assistant. There is no key and no sign-up.</p>
+  <div class="chips-on-blue"><a href="#ai">Ask with an AI assistant</a><a href="#start">Use the API</a><a href="#files">See every file</a></div>
+</div></div>
+<main class="wrap docs">
+<section id="ai">
+  <h2>Ask with an AI assistant</h2>
+  <p>Our MCP server lets an AI app look up the real figures and their sources, instead of guessing. It runs on your computer, holds a copy of the data, and works offline. It only reads our figures. It cannot see or change your files.</p>
+  <div class="two">
+    <div>
+      <h3>Claude desktop app</h3>
+      <ol><li>Get <a href="../mcp/coco-levy-tracker.mcpb" download>coco-levy-tracker.mcpb</a>.</li><li>Open the file. Claude asks if you want to install it.</li><li>Choose Install, then ask a question.</li></ol>
+      <p class="small">The file is not signed, so Claude may warn you. The code is <a href="https://github.com/Exisco/coco-levy-tracker/tree/main/mcp">open for anyone to read</a>.</p>
+    </div>
+    <div>
+      <h3>Other AI apps</h3>
+      <ol><li>Install <a href="https://nodejs.org">Node.js</a> 20 or newer.</li><li>Get <a href="../mcp/coco-levy-mcp.mjs" download>coco-levy-mcp.mjs</a> and keep it in a folder.</li><li>Add it to your app's MCP settings:</li></ol>
+      <pre tabindex="0"><code>{
+  "mcpServers": {
+    "coco-levy-tracker": {
+      "command": "node",
+      "args": ["/full/path/to/coco-levy-mcp.mjs"]
+    }
+  }
+}</code></pre>
+      <p>In Claude Code, run this instead:</p>
+      <pre tabindex="0"><code>claude mcp add coco-levy-tracker -- node /full/path/to/coco-levy-mcp.mjs</code></pre>
+    </div>
+  </div>
+  <h3>Questions to try</h3>
+  <ul><li>Which provinces lost the most coconut harvest between 2010 and 2025?</li><li>How much of its coco levy money has PhilMech used, and who says so?</li><li>What has the levy built in Bohol?</li></ul>
+  <p class="small">AI assistants can still make mistakes. Check the source they name before you publish a figure. A downloaded copy keeps the figures it came with, so get a new one now and then.</p>
+</section>
+
+<section id="start">
+  <h2>Use the API</h2>
+  <p>The API is a set of JSON files. Read one with a normal web request, from a server or from a web page.</p>
+  <h3>JavaScript</h3>
+  <pre tabindex="0"><code>const response = await fetch("<span class="address">https://this-site/</span>v1/places/quezon.json");
+const { data } = await response.json();
+console.log(data.series.at(-1)); // the newest year</code></pre>
+  <h3>Python</h3>
+  <pre tabindex="0"><code>import requests
+
+latest = requests.get("<span class="address">https://this-site/</span>v1/coconut/latest.json").json()["data"]
+provinces = [p for p in latest["places"] if p["kind"] == "province"]
+print(max(provinces, key=lambda p: p["harvestTonnes"])["name"])</code></pre>
+  <h3>Good to know</h3>
+  <ul>
+    <li><strong>Every figure has a status.</strong> <code>official</code> is from the responsible agency or the law. <code>reported</code> is from news or NGO reports, not confirmed by the agency. <code>calculated</code> is our own work.</li>
+    <li><strong>Every levy figure has a source.</strong> Look up its <code>source</code> id in <a href="../v1/sources.json">sources.json</a>.</li>
+    <li><strong>Some years cannot be compared.</strong> Check <code>notComparable</code> and <a href="../v1/notes.json">notes.json</a> before you work out a change.</li>
+    <li><strong>A missing figure is not zero.</strong> It means we did not find one.</li>
+    <li><strong>Please credit</strong> the source of each figure, and this site.</li>
+    <li>If we ever change how the files are laid out, the new ones will be under <code>/v2/</code>. New fields may be added to <code>/v1/</code>.</li>
+  </ul>
+  <p>Building with a tool that reads OpenAPI? Use <a href="../v1/openapi.json">openapi.json</a>. For a spreadsheet, get a CSV from the <a href="../explore/">data explorer</a>.</p>
+</section>
+
+<section id="files">
+  <h2>Every file</h2>
+  <p>Select one to see what is in it. A money amount is a group with a value, unit, status and source.</p>
+  <!--api-reference-->
+</section>
+</main>
+<!--footer-->
+<script type="module" src="../src/api.ts"></script>
+</body>
+</html>

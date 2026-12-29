@@ -2,3 +2,6 @@
   Access-Control-Allow-Origin: *
   Cache-Control: public, max-age=3600
   X-Content-Type-Options: nosniff
+/mcp/*
+  Access-Control-Allow-Origin: *
+  X-Content-Type-Options: nosniff

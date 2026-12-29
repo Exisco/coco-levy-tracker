@@ -5,6 +5,42 @@ import { defineConfig, type Plugin } from "vite";
 
 const path = (name: string) => fileURLToPath(new URL(name, import.meta.url));
 
+const escape = (text: string) => text.replace(/[&<>"]/g, (c) => `&#${c.charCodeAt(0)};`);
+/** Writes the list of API addresses from the same description that the tests check the data against. */
+function apiReference(root: string): string {
+  const spec = JSON.parse(readFileSync(path("public/v1/openapi.json"), "utf8"));
+  const follow = (schema: any): any => (schema.$ref ? follow(spec.components.schemas[schema.$ref.split("/").at(-1)]) : schema);
+  const typeName = (schema: any): string => {
+    const real = follow(schema);
+    if (real.enum) return real.enum.length > 6 ? "text" : real.enum.join(", ");
+    if (real.prefixItems) return "list";
+    if (real.type === "array") return `list of ${follow(real.items).type === "object" ? "items" : typeName(real.items)}`;
+    return ({ object: "group", integer: "number", string: "text", boolean: "true or false" } as Record<string, string>)[real.type] ?? real.type;
+  };
+  const fields = (schema: any, prefix = "", depth = 0): string => {
+    const real = follow(schema);
+    if (real.type === "array" && !real.prefixItems) return fields(real.items, prefix, depth);
+    if (!real.properties) return prefix || !real.description ? "" : `<p>${escape(real.description)}</p>`;
+    return Object.entries<any>(real.properties).map(([name, child]) => {
+      const inner = follow(child);
+      const always = real.required.includes(name) ? "." : ". Not always there.";
+      const isFigure = child.$ref?.endsWith("/Figure");
+      return `<tr><th scope="row"><code>${prefix}${name}</code></th><td>${escape(typeName(child))}</td><td>${escape(child.description ?? inner.description ?? "")}${always}</td></tr>`
+        + (depth < 2 && !isFigure && (inner.properties || inner.items?.$ref || inner.items?.properties) ? fields(child, `${prefix}${name}.`, depth + 1) : "");
+    }).join("");
+  };
+  const examples: Record<string, string> = { "{id}": "quezon", "{year}": "2020" };
+  let group = "";
+  return Object.entries<any>(spec.paths).map(([address, { get }]) => {
+    const heading = get.tags[0] === group ? "" : `<h3>${escape((group = get.tags[0]))}</h3>`;
+    const example = address.replace(/\{\w+\}/, (part) => examples[part]!);
+    const data = get.responses[200].content["application/json"].schema.properties.data;
+    const rows = fields(data);
+    const table = rows.startsWith("<tr>") ? `<div class="scroll"><table><thead><tr><th scope="col">Field</th><th scope="col">Type</th><th scope="col">What it is</th></tr></thead><tbody>${rows}</tbody></table></div>` : rows;
+    return `${heading}<details><summary><code>${address}</code><span>${escape(get.summary)}</span></summary><p><a href="${root}${example.slice(1)}">Open ${address === example ? "this file" : "an example"}</a></p>${table}</details>`;
+  }).join("\n");
+}
+
 /** Puts the shared header and footer into each page as plain HTML. */
 const sharedParts: Plugin = {
   name: "shared-parts",
@@ -15,7 +51,8 @@ const sharedParts: Plugin = {
       const page = /data-page="([^"]*)"/.exec(html)![1]!;
       const part = (name: string) => readFileSync(path(`web/partials/${name}.html`), "utf8").replaceAll("{{root}}", root)
         .replace(` data-page="${page}"`, ' aria-current="page"').replace(/ data-page="[^"]*"/g, "");
-      return html.replace("<!--header-->", () => part("header")).replace("<!--footer-->", () => part("footer"));
+      return html.replace("<!--header-->", () => part("header")).replace("<!--footer-->", () => part("footer"))
+        .replace("<!--api-reference-->", () => apiReference(root));
     },
   },
 };
@@ -28,6 +65,6 @@ export default defineConfig({
   build: {
     outDir: path("dist"),
     emptyOutDir: true,
-    rollupOptions: { input: { home: path("web/index.html"), explore: path("web/explore/index.html") } },
+    rollupOptions: { input: { home: path("web/index.html"), explore: path("web/explore/index.html"), api: path("web/api/index.html") } },
   },
 });
