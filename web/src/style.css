@@ -129,3 +129,7 @@ td { font-variant-numeric: tabular-nums; }
   th, td { padding-right: 10px; }
 }
 @media (max-width: 1100px) { .tagline { display: none; } .logo-row { grid-template-columns: 1fr auto; } }
+.scroll { overflow-x: auto; margin-top: 16px; }
+.yearly { min-width: 420px; } .yearly th:first-child { width: 90px; } .yearly thead .key { display: inline-block; margin-right: 8px; vertical-align: middle; }
+.change { display: block; font-size: 14px; } .rose { color: #0b4fd9; } .fell { color: #a8480a; }
+.levy-years { min-width: 720px; } .change.none { color: var(--ink-2); }

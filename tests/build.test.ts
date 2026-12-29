@@ -51,3 +51,9 @@ test("a possible double count hides density but leaves the harvest comparable", 
 test("building twice gives the same files", () => {
   assert.equal(JSON.stringify([...buildApi(all.places, all.psa, all.curated)]), JSON.stringify([...files]));
 });
+
+test("a regional budget that does not add up is an error", () => {
+  const curated = structuredClone(all.curated);
+  curated.budgets[0]!.areas[0]!.amount.value += 1;
+  assert.match(checkData({ ...all, curated }).errors.join(), /areas add up to/);
+});

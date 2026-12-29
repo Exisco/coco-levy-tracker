@@ -1,9 +1,9 @@
 import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
-import type { LatestPlace, Program, Shape } from "../web/src/data.ts";
+import type { Budget, Facility, LatestPlace, Program, Shape } from "../web/src/data.ts";
 import { forest, isInside, rings } from "../web/src/forest.ts";
-import { checkFarmer, inGroup, isLow, legend, TREE_COUNT, treePlaces, rank, RAMP, shade, zoomTo } from "../web/src/home-logic.ts";
+import { areaOf, boxAround, checkFarmer, inGroup, isLow, legend, MONEY_CUTS, moneyLegend, moneyShade, TREE_COUNT, treePlaces, rank, RAMP, shade, zoomTo } from "../web/src/home-logic.ts";
 
 const json = async <T>(file: string): Promise<T> => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8")) as T;
 
@@ -66,4 +66,21 @@ test("zoomed-in trees are as thick as the trees per km², and stay on land", asy
   const trees = forest(quezon, 5_573);
   assert.ok(trees.length > 80 && trees.length < 400, String(trees.length));
   assert.ok(trees.every((tree) => isInside(rings(quezon.d), ...tree)));
+});
+
+test("the money map covers its places once, and every facility is on it", async () => {
+  const [budget] = await json<Budget[]>("data/curated/budgets.json");
+  const shapes = new Set((await json<Shape[]>("public/map.json")).map((shape) => shape.id));
+  assert.ok(budget!.areas.every((area) => area.places.every((place) => shapes.has(place))));
+  assert.equal(areaOf(budget!.areas, "sulu")!.name, "Bangsamoro (BARMM)"); // its region in 2023
+  assert.equal(areaOf(budget!.areas, "abra"), undefined);
+  for (const facility of await json<Facility[]>("data/curated/facilities.json")) assert.ok(areaOf(budget!.areas, facility.place), facility.id);
+  assert.equal(moneyLegend().length, MONEY_CUTS.length + 2);
+  assert.notEqual(moneyShade(undefined), moneyShade(0));
+});
+
+test("a region zooms to all of its places", () => {
+  const at = (box: Shape["box"]): Shape => ({ id: "x", name: "X", d: "", box, treeAt: [0, 0] });
+  assert.deepEqual(boxAround([at([10, 20, 30, 40]), at([5, 30, 20, 90])]), [5, 20, 30, 90]);
+  assert.equal(boxAround([]), undefined);
 });

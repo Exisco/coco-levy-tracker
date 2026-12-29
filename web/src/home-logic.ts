@@ -1,5 +1,5 @@
 import type { SeriesNote } from "../../src/lib/types.ts";
-import type { LatestPlace, Program, Shape } from "./data.ts";
+import type { Area, LatestPlace, Program, Shape } from "./data.ts";
 
 export type MapView = "harvestTonnes" | "treesPerKm2";
 export const RAMP = ["#c3d5f7", "#91b2f3", "#5a88ea", "#0b4fd9", "#08286e"];
@@ -64,4 +64,21 @@ export const TREE_COUNT = 10;
 export function treePlaces(places: LatestPlace[], shapes: Shape[], view: MapView): Shape[] {
   const ids = new Set(rank(places, view).slice(0, TREE_COUNT).map((place) => place.id));
   return shapes.filter((shape) => ids.has(shape.id)).sort((a, b) => a.treeAt[1] - b.treeAt[1]);
+}
+
+/** Planned money, in pesos. */
+export const MONEY_CUTS = [20e6, 30e6, 45e6, 55e6];
+export const moneyShade = (amount: number | undefined): string => (amount === undefined ? NO_FIGURE : RAMP[MONEY_CUTS.filter((cut) => amount >= cut).length]!);
+export const moneyLegend = (): { colour: string; text: string }[] => {
+  const m = MONEY_CUTS.map((cut) => cut / 1e6);
+  return [`Under ₱${m[0]} million`, `₱${m[0]} to ${m[1]} million`, `₱${m[1]} to ${m[2]} million`, `₱${m[2]} to ${m[3]} million`, `₱${m[3]} million or more`]
+    .map((text, i) => ({ colour: RAMP[i]!, text })).concat({ colour: NO_FIGURE, text: "No budget listed" });
+};
+export const areaOf = (areas: Area[], place: string): Area | undefined => areas.find((area) => area.places.includes(place));
+
+/** The box around several places. */
+export function boxAround(shapes: Shape[]): Shape["box"] | undefined {
+  if (!shapes.length) return undefined;
+  const side = (i: number) => shapes.map((shape) => shape.box[i]!);
+  return [Math.min(...side(0)), Math.min(...side(1)), Math.max(...side(2)), Math.max(...side(3))];
 }

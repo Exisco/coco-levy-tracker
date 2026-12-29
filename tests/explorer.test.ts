@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { test } from "node:test";
 import type { SeriesNote } from "../src/lib/types.ts";
 import type { PlaceInfo, Row } from "../web/src/data.ts";
-import { changes, niceTicks, readUrl, segments, spread, toCsv, valueOf, writeUrl } from "../web/src/logic.ts";
+import { changes, niceTicks, readUrl, segments, spread, toCsv, valueOf, writeUrl, yearly } from "../web/src/logic.ts";
 
 const place: PlaceInfo = { id: "a", name: "A", kind: "province", landAreaKm2: 100 };
 const rows: Row[] = [2020, 2021, 2022, 2023, 2024, 2026].map((year) => ({ place: "a", year, harvestTonnes: year, bearingTrees: 50_000, areaHectares: null, status: "official" }));
@@ -59,4 +59,9 @@ test("rises and falls leave out places counted differently in either year", () =
   const more = [...rows, ...[2020, 2022].map((year) => ({ ...rows[0]!, place: "b", year, harvestTonnes: year === 2020 ? 10 : 4 }))];
   const found = changes(more, "harvestTonnes", [place, b], notes, 2020, 2022);
   assert.deepEqual(found, { shown: [{ id: "b", name: "B", before: 10, after: 4, by: -6 }], leftOut: 1 });
+});
+
+test("year by year change skips years counted differently, and gaps", () => {
+  const found = yearly(rows.map((row) => ({ ...row, harvestTonnes: row.year === 2021 ? 1010 : 1000 })), "harvestTonnes", place, notes);
+  assert.deepEqual([2020, 2021, 2022, 2023, 2024, 2026].map((year) => found.get(year)!.percent), [null, 1, null, 0, null, null]);
 });

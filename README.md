@@ -46,7 +46,7 @@ The site's home page is `web/index.html`. Its text is plain HTML. The map, table
 
 ## Data explorer
 
-A separate static page at `/explore/`, in `web/`. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
+A separate static page at `/explore/`, in `web/`. It has graphs, a year by year table, and the levy money by year and region. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
 
 ## Host it
 
@@ -75,6 +75,9 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `programs.json` | Each program's share and reported use |
 | `reports.json` | What the law says must be reported |
 | `claims.json` | Figures that disagree with each other |
+| `budgets.json` | Planned money by region, for the programs where we found it |
+| `yearly.json` | Levy money by year. Leave an amount out until a source gives it |
+| `facilities.json` | Facilities the levy paid for, and where. Only ones a source confirms |
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
 
