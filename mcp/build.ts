@@ -2,11 +2,11 @@ import { build } from "esbuild";
 import { zipSync } from "fflate";
 import { mkdir, readFile, rm, writeFile } from "node:fs/promises";
 import { path } from "../src/lib/paths.ts";
-import { readSnapshot } from "./data.ts";
+import { readSnapshot } from "./read.ts";
 
 const manifest = await readFile(path("mcp/manifest.json"));
 const { version } = JSON.parse(manifest.toString()) as { version: string };
-const out = path("dist/mcp/");
+const out = path("dist/downloads/");
 const program = `${out}coco-levy-mcp.mjs`;
 await rm(out, { recursive: true, force: true });
 await mkdir(out, { recursive: true });
@@ -21,4 +21,4 @@ await build({
 // The same program as a one-click extension for the Claude desktop app. An .mcpb file is a zip.
 const files = { "manifest.json": manifest, "icon.png": await readFile(path("mcp/icon.png")), "server/index.mjs": await readFile(program) };
 await writeFile(`${out}coco-levy-tracker.mcpb`, zipSync(files, { level: 9, mtime: new Date("2000-01-01T00:00:00") }));
-console.log("Built dist/mcp/coco-levy-mcp.mjs and dist/mcp/coco-levy-tracker.mcpb.");
+console.log("Built dist/downloads/coco-levy-mcp.mjs and dist/downloads/coco-levy-tracker.mcpb.");

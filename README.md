@@ -48,9 +48,22 @@ The site's home page is `web/index.html`. Its text is plain HTML. The map, table
 
 A separate static page at `/explore/`, in `web/`. It has graphs, a year by year table, and the levy money by year and region. It reads the same JSON files as everyone else. The page address holds every choice, so any view can be shared, such as `/explore/?measure=bearingTrees&places=quezon,cebu`. The graphs never join years that were counted differently.
 
-## Host it
+## Host it on Cloudflare
 
-Run `npm run check`, then upload `dist/` to any static host. It holds the landing page, the data explorer at `/explore/` and the JSON files at `/v1/`, and also works in a subfolder. The `_headers` file turns on cross-site access and caching on Cloudflare Pages and Netlify. On other hosts, set `Access-Control-Allow-Origin: *` yourself.
+Cloudflare serves the files in `dist/` itself. A small Worker (`worker/`) runs only for `/mcp`, the address AI apps connect to. `wrangler.jsonc` holds the settings.
+
+1. In the Cloudflare dashboard, open Workers & Pages, create an application, and import this GitHub repository.
+2. Use the name `coco-levy-tracker`, so it matches `wrangler.jsonc`.
+3. Set the build command to `npm run check` and the deploy command to `npx wrangler deploy`.
+4. Save and deploy.
+
+After that, every merge to `main` goes live, including the weekly data updates. If a check fails, the old version stays up. Other branches get a preview address.
+
+To use a proper domain, fill in `routes` in `wrangler.jsonc`. The domain must be in the same Cloudflare account.
+
+```
+npm run preview:cloudflare   # run it the way Cloudflare does, after npm run check
+```
 
 ## How syncing works
 
@@ -87,11 +100,11 @@ Static JSON files under `/v1/`. The documentation is on the site at `/api/`, and
 
 ## MCP server
 
-Lets an AI app such as Claude look up the figures and their sources. It runs on the user's computer and only reads.
+Lets an AI app such as Claude look up the figures and their sources. It only reads. People can connect to `/mcp` on the live site, or keep a copy on their own computer.
 
 ```
 npm run mcp         # run it from this folder
-npm run mcp:build   # make dist/mcp/coco-levy-mcp.mjs and coco-levy-tracker.mcpb
+npm run mcp:build   # make dist/downloads/coco-levy-mcp.mjs and coco-levy-tracker.mcpb
 ```
 
 The built files hold a copy of the data and need no install. Set `COCO_LEVY_SITE` to the address of the live site to read newer figures from there. If the site cannot be reached, it uses its own copy. Raise `version` in `mcp/manifest.json` for each release.
