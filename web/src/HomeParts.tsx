@@ -28,31 +28,34 @@ export function MapPanel({ data }: { data: HomeData }) {
 
   return (
     <>
-      <div>
-        <div className="controls" role="group" aria-label="What the map shows">
-          {VIEWS.map(([id, label]) => <button key={id} type="button" className="toggle" aria-pressed={view === id} onClick={() => setView(id)}>{label}</button>)}
+      <div className="finder">
+        <label htmlFor="province">Choose a province, or select it on the map</label>
+        <select id="province" value={chosen} onChange={(event) => setChosen(event.target.value)}>
+          <option value="">Whole country</option>
+          {[...byHarvest].sort((a, b) => a.name.localeCompare(b.name)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
+        </select>
+        <div className="chips-on-blue" role="group" aria-label="Places with the biggest harvests">
+          {byHarvest.slice(0, 3).map((item) => <button key={item.id} type="button" aria-pressed={chosen === item.id} onClick={() => setChosen(chosen === item.id ? "" : item.id)}>{item.name}</button>)}
         </div>
-        <div className="panel">
-          <label htmlFor="province">Choose a province, or select it on the map</label>
-          <select id="province" value={chosen} onChange={(event) => setChosen(event.target.value)}>
-            <option value="">Whole country</option>
-            {[...byHarvest].sort((a, b) => a.name.localeCompare(b.name)).map((item) => <option key={item.id} value={item.id}>{item.name}</option>)}
-          </select>
+        <div className="glass">
           <div aria-live="polite">
-            <div className="big">{density ? perKm2 : harvest}</div>
-            <p className="line-text">{line}</p>
-            <dl className="pair">
+            <p className="place">{place.name}</p>
+            <p className="big">{density ? perKm2 : harvest}</p>
+            <p>{line}</p>
+            <dl>
               <div><dt>{density ? `Harvest, ${year}` : "Trees per km²"}</dt><dd>{density ? harvest : perKm2.replace(" per km²", "")}</dd></div>
               <div><dt>Bearing trees</dt><dd>{place.bearingTrees === null ? "No figure" : plain(place.bearingTrees)}</dd></div>
             </dl>
-            {note && <p className="small">{note.text}</p>}
+            {note && <p className="note">{note.text}</p>}
           </div>
-          <a className="more-link" href={`./explore/?measure=${view}&places=${place.id}`}>See {chosen ? place.name : "the Philippines"} year by year</a>
+          <a href={`./explore/?measure=${view}&places=${place.id}`}>See {chosen ? place.name : "the Philippines"} year by year</a>
         </div>
       </div>
-      <div className="map-side">
+      <div className="map-card">
         <div className="map-head">
-          <h2>{place.name}</h2>
+          <div role="group" aria-label="What the map shows">
+            {VIEWS.map(([id, label]) => <button key={id} type="button" className="toggle" aria-pressed={view === id} onClick={() => setView(id)}>{label}</button>)}
+          </div>
           {chosen && <button type="button" className="toggle" onClick={() => setChosen("")}>Show whole country</button>}
         </div>
         <svg className="map" viewBox="-4 -4 545 908" role="img" aria-label={`Map of the Philippines shaded by ${density ? "coconut trees per square kilometre" : "coconut harvest"}, ${year}`}>
@@ -73,11 +76,22 @@ export function MapPanel({ data }: { data: HomeData }) {
         <p className="key-title">{density ? "Bearing trees per square kilometre" : `Tonnes harvested, ${year}`}</p>
         <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}</ul>
       </div>
-      <div className="top">
-        <h2>{density ? "Most thickly planted" : "Biggest harvests"}</h2>
-        <ol>{ranked.slice(0, 5).map((item) => <li key={item.id}><b>{show(item[view]!, view)}</b>{item.name}</li>)}</ol>
-      </div>
     </>
+  );
+}
+
+export function TopHarvests({ data }: { data: HomeData }) {
+  const total = data.places.find((place) => place.id === "philippines")!.harvestTonnes!;
+  return (
+    <ol className="cards">
+      {rank(data.places, "harvestTonnes").slice(0, 5).map((place) => (
+        <li key={place.id}>
+          <h3>{place.name}</h3>
+          <p>{show(place.harvestTonnes!, "harvestTonnes")} in {data.year}, or {((place.harvestTonnes! / total) * 100).toFixed(1)}% of the national harvest</p>
+          <a className="arrow" href={`./explore/?places=${place.id}`} aria-label={`Explore ${place.name}`}>Explore <span aria-hidden="true">→</span></a>
+        </li>
+      ))}
+    </ol>
   );
 }
 
@@ -101,7 +115,7 @@ export function Programs({ data }: { data: HomeData }) {
           {data.programs.filter((program) => inGroup(program, group)).map((program) => (
             <tr key={program.id}>
               <th scope="row">{program.name}<span className="why">{program.note ?? program.agencies.join(", ")}</span></th>
-              <td>{program.sharePercent}%<span className="bar" aria-hidden="true"><i style={{ width: `${(program.sharePercent / largest) * 100}%` }} /></span></td>
+              <td><span className="share"><span className="track" aria-hidden="true"><i style={{ width: `${(program.sharePercent / largest) * 100}%` }} /></span><b>{program.sharePercent}%</b></span></td>
               <td>{program.use.length ? program.use.map((use) => <div key={use.agency}><b>{used(use)}</b></div>) : <span className="none">No figure found yet</span>}{isLow(program) && <span className="tag low">Less than half used</span>}</td>
             </tr>
           ))}
@@ -119,7 +133,7 @@ export function Checker() {
   const [size, setSize] = useState<Size>("");
   const result = checkFarmer(role, size);
   return (
-    <div className="panel">
+    <div className="form">
       <fieldset>
         <legend>What do you do on the coconut farm?</legend>
         {ROLES.map(([id, label]) => <label key={id}><input type="radio" name="role" checked={role === id} onChange={() => setRole(id)} />{label}</label>)}
@@ -158,18 +172,25 @@ const MONTHS = ["January", "February", "March", "April", "May", "June", "July", 
 const when = (text: string) => { const [year, month] = text.split("-"); return month ? `${MONTHS[Number(month) - 1]} ${year}` : year; };
 
 export function Claims({ data }: { data: HomeData }) {
-  return data.questions.map((question) => (
-    <div key={question.id} className="claim">
-      <h3>{question.question}</h3>
-      <dl>
-        {question.claims.map((claim) => (
-          <div key={claim.source}>
-            <dt>{when(claim.when)}</dt>
-            <dd>{claim.qualifier === "about" && "About "}{(claim.value / 1e6).toFixed(2).replace(/\.?0+$/, "")} million</dd>
-            <a href={data.sources.get(claim.source)!.url}>{data.sources.get(claim.source)!.publisher}</a>
-          </div>
-        ))}
-      </dl>
-    </div>
-  ));
+  return (
+    <>
+      <p className="eyebrow">Official figures</p>
+      <h3>Where official numbers disagree</h3>
+      <p>We show each figure with its date and source, and do not pick a winner.</p>
+      {data.questions.map((question) => (
+        <div key={question.id} className="claim">
+          <h4>{question.question}</h4>
+          <ul>
+            {question.claims.map((claim) => (
+              <li key={claim.source}>
+                <b>{claim.qualifier === "about" && "About "}{(claim.value / 1e6).toFixed(2).replace(/\.?0+$/, "")} million</b>
+                <a href={data.sources.get(claim.source)!.url}>{data.sources.get(claim.source)!.publisher}</a>
+                <span>{when(claim.when)}</span>
+              </li>
+            ))}
+          </ul>
+        </div>
+      ))}
+    </>
+  );
 }

@@ -1,15 +1,17 @@
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import "./home.css";
 import { type ReactNode, StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import { type HomeData, loadHome } from "./data.ts";
-import { Checker, Claims, MapPanel, Programs, Reports } from "./HomeParts.tsx";
+import { Checker, Claims, MapPanel, Programs, Reports, TopHarvests } from "./HomeParts.tsx";
 
 // The text of this page is plain HTML. Only the parts that show data or take answers are drawn here.
 const parts: Record<string, (data: HomeData) => ReactNode> = {
   "map-app": (data) => <MapPanel data={data} />,
+  "top-app": (data) => <TopHarvests data={data} />,
   "programs-app": (data) => <Programs data={data} />,
   "reports-app": (data) => <Reports data={data} />,
   "claims-app": (data) => <Claims data={data} />,

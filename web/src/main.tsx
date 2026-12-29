@@ -1,5 +1,6 @@
 import "@fontsource-variable/figtree";
 import "@fontsource-variable/inter";
+import "@fontsource-variable/jetbrains-mono";
 import "./style.css";
 import { StrictMode, useEffect, useState } from "react";
 import { createRoot } from "react-dom/client";
@@ -17,26 +18,18 @@ function App({ data }: { data: Data }) {
   const update = (change: Partial<UrlState>) => setState((old) => ({ ...old, ...change }));
   return (
     <>
-      <div className="phase"><div className="wrap"><b>Draft</b> Independent civic project, not a government website. Some figures are still being checked.</div></div>
-      <header><div className="wrap">
-        <a className="brand" href="../">
-          <svg width="34" height="34" viewBox="0 0 34 34" aria-hidden="true"><circle cx="17" cy="17" r="17" fill="#08286e" /><circle cx="17" cy="17" r="11.5" fill="none" stroke="#fff" strokeWidth="4" /><path d="M17 5.5A11.5 11.5 0 0 1 24.4 8.2" fill="none" stroke="#b8893a" strokeWidth="4" /></svg>
-          Coco Levy Tracker
-        </a>
-        <nav aria-label="Data">
-          {(["coconuts", "levy"] as const).map((view) => (
-            <button key={view} type="button" aria-current={state.view === view ? "page" : undefined} onClick={() => update({ view })}>{view === "coconuts" ? "Coconuts" : "Levy money"}</button>
-          ))}
-        </nav>
-      </div></header>
-      <main className="wrap">
+      <div className="masthead"><div className="wrap">
         <h1>{state.view === "coconuts" ? "Explore coconut data" : "Follow the levy money"}</h1>
-        <p className="lede">{state.view === "coconuts" ? `Compare provinces, cities and regions from ${data.years[0]} to ${data.years.at(-1)}. The page address keeps your choices, so you can share it.` : "What the trust fund holds, which programs get a share, and how much they are reported to have used."}</p>
+        <p>{state.view === "coconuts" ? `Compare provinces, cities and regions from ${data.years[0]} to ${data.years.at(-1)}. The page address keeps your choices, so you can share it.` : "What the trust fund holds, which programs get a share, and how much they are reported to have used."}</p>
+        <div className="chips-on-blue" role="group" aria-label="Which data">
+          {(["coconuts", "levy"] as const).map((view) => (
+            <button key={view} type="button" aria-pressed={state.view === view} onClick={() => update({ view })}>{view === "coconuts" ? "Coconuts" : "Levy money"}</button>
+          ))}
+        </div>
+      </div></div>
+      <main className="wrap explorer">
         {state.view === "coconuts" ? <Coconuts data={data} state={state} update={update} /> : <Levy data={data} />}
       </main>
-      <footer><div className="wrap">
-        <p>All of this data is free to use as <a href="../v1/index.json">JSON files</a>. The code is on <a href="https://github.com/Exisco/coco-levy-tracker">GitHub</a>. The design follows the open-source <a href="https://bettergov.ph/design">BetterGov.ph design guidelines</a>.</p>
-      </div></footer>
     </>
   );
 }

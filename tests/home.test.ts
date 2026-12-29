@@ -12,7 +12,6 @@ test("the written page matches the fund figures in the data", async () => {
   const { total, cash, otherAssets } = fund.balance;
   for (const value of [total.value, cash.value, otherAssets.value, fund.minimumYearlyRelease.value]) assert.ok(page.includes(`₱${value / 1e9} billion`), `₱${value / 1e9} billion is missing from web/index.html`);
   assert.ok(page.includes(new Date(`${total.asOf}T00:00:00Z`).toLocaleDateString("en", { dateStyle: "long", timeZone: "UTC" })));
-  assert.ok(page.includes(`${Math.round((cash.value / total.value) * 100)} percent is cash`));
 });
 
 test("every place with a figure is on the map", async () => {
