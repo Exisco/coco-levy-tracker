@@ -102,3 +102,11 @@ test("refusing scripts is not the same as a broken link", () => {
   assert.equal(judge("HTTP 404"), "broken");
   assert.equal(judge("certificate has expired"), "broken");
 });
+
+test("a site that is down is not tried again for its other pages", async () => {
+  let calls = 0;
+  const reader = new PageReader({ gapMs: 0, fetch: async () => { calls++; throw new TypeError("fetch failed"); } });
+  await assert.rejects(reader.read("https://x.ph/a"), Unreachable);
+  await assert.rejects(reader.read("https://x.ph/b"), Unreachable);
+  assert.equal(calls, 3);
+});

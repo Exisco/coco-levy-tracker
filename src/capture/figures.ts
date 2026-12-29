@@ -19,7 +19,7 @@ export function listFigures(data: Curated): Figure[] {
     const item = value as Record<string, any>;
     const label = item.where ?? item.agency ?? item.name ?? item.question ?? item.title ?? (item.year ? String(item.year) : undefined);
     const path = label ? [...name, String(label)] : name;
-    const words = item.where ?? (item.areas ? "" : item.places ? item.name : item.measure ? item.agency : near);
+    const words = item.where ?? (item.areas ? "" : item.places ? `${item.name} ${item.alsoWritten ?? ""}` : item.measure ? item.agency : near);
     if (typeof item.value === "number" && typeof item.source === "string") {
       figures.push({ name: [...path, item.when].filter(Boolean).join(", "), value: item.value, unit: item.unit === "percent" ? "percent" : "number", source: item.source, near: keywords(words) });
     }
