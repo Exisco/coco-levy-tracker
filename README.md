@@ -33,7 +33,9 @@ Start at `/v1/index.json`, which lists every endpoint. Every figure has a `statu
 | `reported` | From news or NGO reports, not confirmed by the agency |
 | `calculated` | Worked out by this project from other figures |
 
-A series row with `"comparable": false` covers a different area from other years. Do not draw it as part of one line. `/v1/notes.json` says why. For example, PSA counted Zamboanga City inside Zamboanga del Sur for 2023 and 2024 only, so the province seems to lose a quarter of its harvest in 2025. It did not.
+A series row can have a `notComparable` list, such as `["bearingTrees"]`. Do not draw those measures as part of one line with other years. `/v1/notes.json` says why. For example, PSA counted Zamboanga City inside Zamboanga del Sur for 2023 and 2024 only, so the province seems to lose a quarter of its harvest in 2025. It did not.
+
+We publish PSA's figures exactly as they are, even when we doubt them, and say so in the notes. One case is open: for 2025, the tree counts and planted areas for Davao del Sur and Zamboanga del Sur did not drop when PSA listed Davao City and Zamboanga City separately again, so both cities may be counted twice. PSA has not confirmed this.
 
 ## Host it
 

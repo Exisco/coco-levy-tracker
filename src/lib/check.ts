@@ -1,5 +1,5 @@
 import type { Curated } from "../build/build.ts";
-import { type Place, type PsaDataset, STATUSES } from "./types.ts";
+import { MEASURES, type Place, type PsaDataset, STATUSES } from "./types.ts";
 
 export function checkData({ places, psa, curated }: { places: Place[]; psa: PsaDataset; curated: Curated }): { errors: string[]; warnings: string[] } {
   const errors: string[] = [];
@@ -18,7 +18,10 @@ export function checkData({ places, psa, curated }: { places: Place[]; psa: PsaD
     if (place.region ? !regions.has(place.region) : !["country", "region"].includes(place.kind)) errors.push(`${place.id}: region is missing or unknown`);
   }
   for (const id of Object.keys(psa.values)) if (!placeIds.has(id)) errors.push(`PSA data has an unknown place: ${id}`);
-  for (const note of curated.notes) if (!placeIds.has(note.place)) errors.push(`series-notes: unknown place ${note.place}`);
+  for (const note of curated.notes) {
+    if (!placeIds.has(note.place)) errors.push(`series-notes: unknown place ${note.place}`);
+    for (const measure of note.measures ?? []) if (!(MEASURES as readonly string[]).includes(measure)) errors.push(`series-notes: unknown measure ${measure}`);
+  }
 
   const share = curated.programs.reduce((sum, program) => sum + program.sharePercent, 0);
   if (share !== 100) errors.push(`Program shares add up to ${share}%, not 100%`);

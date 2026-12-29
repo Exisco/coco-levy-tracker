@@ -36,9 +36,16 @@ test("density is left out when a place covered a different area", () => {
   psa.values["zamboanga-del-sur"]!["2024"] = { harvestTonnes: 713493.31, bearingTrees: 16_000_000 };
   const place: any = buildApi(all.places, psa, all.curated).get("v1/places/zamboanga-del-sur.json");
   const [y2024, y2025] = [2024, 2025].map((year) => place.data.series.find((row: { year: number }) => row.year === year));
-  assert.equal(y2024.comparable, false);
+  assert.deepEqual(y2024.notComparable, ["harvestTonnes", "bearingTrees"]);
   assert.equal(y2024.treesPerKm2, undefined);
-  assert.ok(y2025.treesPerKm2 > 0);
+});
+
+test("a possible double count hides density but leaves the harvest comparable", () => {
+  const row = get("v1/places/davao-del-sur.json").data.series.find((item: { year: number }) => item.year === 2025);
+  assert.deepEqual(row.notComparable, ["bearingTrees", "areaHectares"]);
+  assert.equal(row.treesPerKm2, undefined);
+  assert.equal(row.bearingTrees, 6988544);
+  assert.ok(get("v1/places/davao-city.json").data.series.at(-1).treesPerKm2 > 0);
 });
 
 test("building twice gives the same files", () => {
