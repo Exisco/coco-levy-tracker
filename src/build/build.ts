@@ -19,16 +19,17 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
     sourceUpdated: psaUpdated,
     status: "official",
     units: { harvestTonnes: "metric tons, with husk", bearingTrees: "trees", areaHectares: "hectares", treesPerKm2: "trees per square kilometre of land" },
-    notes: ["treesPerKm2 is calculated by this project from map shapes. It is left out for years when the place covered a different area."],
+    notes: ["treesPerKm2 is calculated by this project from map shapes. It is left out when the tree count is listed in notComparable.", "notComparable lists the measures that should not be compared with other years. See /v1/notes.json."],
   };
 
   const point = (place: Place, year: string) => {
     const figures = psa.values[place.id]?.[year];
     if (!figures) return undefined;
-    const broken = curated.notes.some((note) => note.place === place.id && note.breaksComparison && covers(note, year));
-    const density = figures.bearingTrees !== undefined && place.landAreaKm2 && !broken
+    const breaks = curated.notes.filter((note) => note.place === place.id && note.breaksComparison && covers(note, year));
+    const notComparable = MEASURES.filter((measure) => figures[measure] !== undefined && breaks.some((note) => (note.measures ?? MEASURES).includes(measure)));
+    const density = figures.bearingTrees !== undefined && place.landAreaKm2 && !notComparable.includes("bearingTrees")
       ? { treesPerKm2: round(figures.bearingTrees / place.landAreaKm2) } : {};
-    return { ...figures, ...density, status: calculated.has(`${place.id}/${year}`) ? "calculated" : "official", ...(broken ? { comparable: false } : {}) };
+    return { ...figures, ...density, status: calculated.has(`${place.id}/${year}`) ? "calculated" : "official", ...(notComparable.length ? { notComparable } : {}) };
   };
   const summary = ({ psaLabels: _, ...place }: Place) => place;
   const years = [...new Set(Object.values(psa.values).flatMap((byYear) => Object.keys(byYear)))].sort();

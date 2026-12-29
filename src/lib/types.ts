@@ -26,6 +26,8 @@ export interface SeriesNote {
   years: [number, number];
   /** True when these years cannot be compared directly with the others. */
   breaksComparison: boolean;
+  /** The measures affected. Absent means all of them. */
+  measures?: Measure[];
   text: string;
 }
 
