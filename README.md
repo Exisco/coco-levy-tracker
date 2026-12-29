@@ -95,11 +95,16 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `budgets.json` | Planned money by region, for the programs where we found it |
 | `yearly.json` | Levy money by year. Leave an amount out until a source gives it |
 | `authority.json` | Money for the Philippine Coconut Authority by year. Its reports are scanned pages, so the figures were read by eye. Its site asks visitors to confirm they are human, so the capture script cannot check them |
+| `documents.json` | Links to the Philippine Coconut Authority's own reports, shown at `/documents/`. Leave out files with people's names, such as lists of beneficiaries |
 | `facilities.json` | Facilities the levy paid for, and where. Only ones a source confirms |
 | `people.json` | Farmers, livelihoods and poverty, for the industry page |
 | `products.json` | What is made from each part of the coconut |
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
+
+## Hugging Face
+
+`npm run dataset` writes the data as CSV tables to `dataset/`, with a description in `dataset/README.md`. Upload that folder as a dataset. The tables are rebuilt each time, so they are not kept in Git.
 
 ## API
 

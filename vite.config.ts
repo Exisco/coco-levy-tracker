@@ -41,6 +41,17 @@ function apiReference(root: string): string {
   }).join("\n");
 }
 
+/** Lists the agency's own reports as plain links, so the page works without JavaScript. */
+function documentList(): string {
+  const { data } = JSON.parse(readFileSync(path("public/v1/levy/documents.json"), "utf8"));
+  return data.kinds.map((kind: any) => {
+    const items = data.documents.filter((item: any) => item.kind === kind.id);
+    const years = [...new Set<number>(items.map((item: any) => item.year))];
+    const links = (year: number) => items.filter((item: any) => item.year === year).map((item: any) => `<a href="${escape(item.url)}">${escape(item.title)}<span class="hidden">, ${year}</span></a>`).join("");
+    return `<section id="${kind.id}"><h2>${escape(kind.name)}</h2><p>${escape(kind.about)}</p><dl class="files">${years.map((year) => `<div><dt>${year}</dt><dd>${links(year)}</dd></div>`).join("")}</dl></section>`;
+  }).join("\n");
+}
+
 /** Puts the shared header and footer into each page as plain HTML. */
 const sharedParts: Plugin = {
   name: "shared-parts",
@@ -52,7 +63,7 @@ const sharedParts: Plugin = {
       const part = (name: string) => readFileSync(path(`web/partials/${name}.html`), "utf8").replaceAll("{{root}}", root)
         .replace(` data-page="${page}"`, ' aria-current="page"').replace(/ data-page="[^"]*"/g, "");
       return html.replace("<!--header-->", () => part("header")).replace("<!--footer-->", () => part("footer"))
-        .replace("<!--api-reference-->", () => apiReference(root));
+        .replace("<!--documents-->", () => documentList()).replace("<!--api-reference-->", () => apiReference(root));
     },
   },
 };
@@ -65,6 +76,6 @@ export default defineConfig({
   build: {
     outDir: path("dist"),
     emptyOutDir: true,
-    rollupOptions: { input: { home: path("web/index.html"), industry: path("web/industry/index.html"), explore: path("web/explore/index.html"), api: path("web/api/index.html"), missing: path("web/404.html") } },
+    rollupOptions: { input: { home: path("web/index.html"), industry: path("web/industry/index.html"), documents: path("web/documents/index.html"), explore: path("web/explore/index.html"), api: path("web/api/index.html"), missing: path("web/404.html") } },
   },
 });
