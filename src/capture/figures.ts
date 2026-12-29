@@ -32,6 +32,7 @@ export function listFigures(data: Curated): Figure[] {
   walk(data.budgets, ["Regional budget"], "");
   walk(data.facilities, ["Facility"], "");
   walk(data.yearly, ["Yearly"], "");
+  walk(data.authority, [], "");
   walk(data.people, ["People"], "");
   return figures;
 }

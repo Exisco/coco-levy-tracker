@@ -2,7 +2,7 @@ import { useMemo, useState } from "react";
 import type { HomeData, Use } from "./data.ts";
 import { forest } from "./forest.ts";
 import { cost, SourceLink, stage } from "./Facilities.tsx";
-import { areaOf, boxAround, checkFarmer, inGroup, isLow, legend, type MapView, moneyLegend, moneyShade, TREE_COUNT, treePlaces, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
+import { areaOf, boxAround, checkFarmer, inGroup, isLowUse, legend, type MapView, moneyLegend, moneyShade, TREE_COUNT, treePlaces, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
 
 const LEAVES = "M3 -27Q-6.5 -36.5 -16 -20Q-6.5 -27.5 3 -27ZM3 -27Q-5.5 -38 -14 -33Q-5.5 -30 3 -27ZM3 -27Q0 -37.5 -3 -42Q0 -29.5 3 -27ZM3 -27Q7.5 -38 12 -41Q7.5 -30 3 -27ZM3 -27Q12 -37.5 21 -32Q12 -29.5 3 -27ZM3 -27Q12.5 -36 22 -19Q12.5 -27 3 -27ZM3 -27Q-2 -28.5 -7 -14Q-2 -21.5 3 -27ZM3 -27Q8.5 -28 14 -13Q8.5 -21 3 -27Z";
 const TRUNK = "M-3.5 0C-1.5-9 1-17 1.5-27H4.5C4.5-17 3-8 3 0Z";
@@ -174,7 +174,7 @@ export function TopHarvests({ data }: { data: HomeData }) {
   );
 }
 
-const pesos = (value: number) => `₱${(value / 1e9).toFixed(2).replace(/\.?0+$/, "")} billion`;
+const pesos = (value: number) => `₱${(value / 1e9).toFixed(value % 1e7 && value % 1e6 === 0 ? 3 : 2).replace(/\.?0+$/, "")} billion`;
 const used = (use: Use) => use.measure === "farmersServed" ? `${use.agency} has served ${use.value.toLocaleString("en")} farmers`
   : `${use.agency} used ${use.qualifier === "below" ? "under " : ""}${use.value}%${use.allocationPhp ? ` of ${pesos(use.allocationPhp)}` : ""}`;
 
@@ -195,7 +195,7 @@ export function Programs({ data }: { data: HomeData }) {
             <tr key={program.id}>
               <th scope="row">{program.name}<span className="why">{program.note ?? program.agencies.join(", ")}</span></th>
               <td><span className="share"><span className="track" aria-hidden="true"><i style={{ width: `${(program.sharePercent / largest) * 100}%` }} /></span><b>{program.sharePercent}%</b></span></td>
-              <td>{program.use.length ? program.use.map((use) => <div key={use.agency}><b>{used(use)}</b></div>) : <span className="none">No figure found yet</span>}{isLow(program) && <span className="tag low">Less than half used</span>}</td>
+              <td>{program.use.length ? program.use.map((use) => <div key={use.agency}><b>{used(use)}</b>{isLowUse(use) && <div><span className="tag low">Less than half used</span></div>}</div>) : <span className="none">No figure found yet</span>}</td>
             </tr>
           ))}
         </tbody>

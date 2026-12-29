@@ -36,7 +36,7 @@ test("tiny islands are not zoomed in too far", () => {
 
 test("program filters", async () => {
   const programs = await json<Program[]>("data/curated/programs.json");
-  assert.deepEqual(programs.filter(isLow).map((program) => program.id).length, 4);
+  assert.deepEqual(programs.filter(isLow).map((program) => program.id).length, 5);
   assert.ok(programs.filter((program) => inGroup(program, "none")).every((program) => program.use.length === 0));
 });
 

@@ -57,6 +57,15 @@ export function checkData({ places, psa, curated, trade }: { places: Place[]; ps
   walk(curated.facilities, "facilities");
   walk(curated.yearly, "yearly");
 
+  walk(curated.authority, "authority");
+  for (const { year, levy } of curated.authority.years) {
+    if (!levy) continue;
+    if (levy.spent.value > levy.budget.value) errors.push(`authority ${year}: more levy money was spent than budgeted`);
+    for (const key of ["budget", "spent"] as const) {
+      const sum = levy.programs.reduce((total, program) => total + program[key].value, 0);
+      if (levy.programs.length && Math.abs(sum - levy[key].value) > 1) errors.push(`authority ${year}: the ${key} of its programs adds up to ${sum}, not ${levy[key].value}`);
+    }
+  }
   walk(curated.people, "people");
   walk(curated.products, "products");
   unique("people", curated.people.map((item) => item.id));

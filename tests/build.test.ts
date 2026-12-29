@@ -57,3 +57,18 @@ test("a regional budget that does not add up is an error", () => {
   curated.budgets[0]!.areas[0]!.amount.value += 1;
   assert.match(checkData({ ...all, curated }).errors.join(), /areas add up to/);
 });
+
+test("levy money for the Coconut Authority adds up, and the shares shown for its programs match", () => {
+  const { years } = all.curated.authority;
+  const full = years.filter((item) => item.levy && item.year >= 2023 && item.year <= 2025).flatMap((item) => item.levy!.programs as { name: string; budget: { value: number }; spent: { value: number } }[]);
+  for (const [id, name] of [["hybrid-seed", "Hybrid seedlings"], ["health", "Health and medical care"]]) {
+    const mine = full.filter((item) => item.name === name);
+    const [budget, spent] = (["budget", "spent"] as const).map((key) => mine.reduce((sum, item) => sum + item[key].value, 0));
+    const use = (get("v1/levy/programs.json").data as any[]).find((program) => program.id === id).use[0];
+    assert.equal(use.allocationPhp, budget);
+    assert.equal(use.value, Math.round((spent! / budget!) * 1000) / 10);
+  }
+  const curated = structuredClone(all.curated);
+  curated.authority.years.find((item) => item.year === 2024)!.levy!.spent.value += 5;
+  assert.match(checkData({ ...all, curated }).errors.join(), /authority 2024: the spent of its programs adds up/);
+});

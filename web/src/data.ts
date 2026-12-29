@@ -11,11 +11,13 @@ export interface Area { name: string; places: string[]; amount: Money }
 export interface Budget { id: string; agency: string; title: string; period: string; total: Money; areas: Area[]; result: { asOf: string; spent: Money; facilitiesPlanned: Money; facilitiesFinished: Money }; latest: { asOf: string; facilitiesAwarded: Money; facilitiesCompleted: Money }; note: string }
 export interface LevyYear { year: number; dueIntoFund: Money; forPrograms?: Money; released?: Money; spent?: Money }
 export interface Yearly { years: LevyYear[]; soFar: { asOf: string; forPrograms: Money; released: Money } }
+export interface AuthorityYear { year: number; budget?: Money; proposed?: boolean; received?: Money; levy?: { budget: Money; spent: Money; upTo?: string; programs: { name: string; budget: Money; spent: Money }[] } }
+export interface Authority { agency: string; years: AuthorityYear[] }
 export interface Facility { id: string; place: string; where: string; what: string; stage: "handed-over" | "started"; date: string; cost?: Money; status: Status; source: string }
 export interface Figure { value: number; status: Status; source: string; asOf: string }
 export interface Fund { balance: { total: Figure; cash: Figure; otherAssets: Figure }; minimumYearlyRelease: Figure }
 export interface Data {
-  places: PlaceInfo[]; rows: Row[]; notes: SeriesNote[]; sources: Source[]; programs: Program[]; fund: Fund; budget: Budget; facilities: Facility[]; yearly: Yearly; updated: string; years: number[];
+  places: PlaceInfo[]; rows: Row[]; notes: SeriesNote[]; sources: Source[]; programs: Program[]; fund: Fund; budget: Budget; facilities: Facility[]; yearly: Yearly; authority: Authority; updated: string; years: number[];
 }
 
 /** Each page says where the top of the site is, so the site also works in a subfolder. */
@@ -30,13 +32,13 @@ const get = <T,>(file: string) => fetchJson<T>(`v1/${file}`);
 type AllFile = { meta: { sourceUpdated: string }; data: [string, number, number | null, number | null, number | null, Status][] };
 
 export async function loadData(): Promise<Data> {
-  const [places, all, notes, sources, programs, fund, budgets, facilities, yearly] = await Promise.all([
+  const [places, all, notes, sources, programs, fund, budgets, facilities, yearly, authority] = await Promise.all([
     get<{ data: PlaceInfo[] }>("places.json"), get<AllFile>("coconut/all.json"), get<{ data: SeriesNote[] }>("notes.json"),
-    get<{ data: Source[] }>("sources.json"), get<{ data: Program[] }>("levy/programs.json"), get<{ data: Fund }>("levy/fund.json"), get<{ data: Budget[] }>("levy/budgets.json"), get<{ data: Facility[] }>("levy/facilities.json"), get<{ data: Yearly }>("levy/yearly.json"),
+    get<{ data: Source[] }>("sources.json"), get<{ data: Program[] }>("levy/programs.json"), get<{ data: Fund }>("levy/fund.json"), get<{ data: Budget[] }>("levy/budgets.json"), get<{ data: Facility[] }>("levy/facilities.json"), get<{ data: Yearly }>("levy/yearly.json"), get<{ data: Authority }>("levy/authority.json"),
   ]);
   const rows = all.data.map(([place, year, harvestTonnes, bearingTrees, areaHectares, status]) => ({ place, year, harvestTonnes, bearingTrees, areaHectares, status }));
   return {
-    places: places.data, rows, notes: notes.data, sources: sources.data, programs: programs.data, fund: fund.data, budget: budgets.data[0]!, facilities: facilities.data, yearly: yearly.data,
+    places: places.data, rows, notes: notes.data, sources: sources.data, programs: programs.data, fund: fund.data, budget: budgets.data[0]!, facilities: facilities.data, yearly: yearly.data, authority: authority.data,
     updated: all.meta.sourceUpdated, years: [...new Set(rows.map((row) => row.year))].sort(),
   };
 }
