@@ -157,13 +157,14 @@ export function industry(data: Data, { topic }: { topic: (typeof INDUSTRY_TOPICS
   return { topic, readThis: topic === "people" ? "Poverty figures cover all farmers, not only coconut farmers." : "Main products, not a full list.", data: content, sources: sourcesOf(data, content) };
 }
 
-export const TOPICS = ["fund", "programs", "by-year", "regional-budget", "facilities", "reports-due", "conflicting-figures"] as const;
+export const TOPICS = ["fund", "programs", "by-year", "coconut-authority", "regional-budget", "facilities", "reports-due", "conflicting-figures"] as const;
 export type Topic = (typeof TOPICS)[number];
 
 const CAVEATS: Record<Topic, string> = {
   fund: "The balance comes from a report of a Senate hearing.",
   programs: "Shares are set by law. Use figures come from reports of a Senate hearing in May 2026. An empty use list means no figure was found, not that nothing was used.",
   "by-year": "dueIntoFund is the minimum the law tells the Treasury to move into the fund. It is not money given to farmers. A missing amount means no figure was found.",
+  "coconut-authority": "Only the Philippine Coconut Authority, not every agency. budget is the national budget law; 2027 is a proposal. received can hold money approved in earlier years. levy is coco levy money, and 2026 runs to June only.",
   "regional-budget": "One program only, and planned money, not money received. No releases by region have been found for any program.",
   facilities: "Only facilities that could be placed. PhilMech says more are finished but has not listed them.",
   "reports-due": "What RA 11524 says must be reported, and what we found.",
@@ -175,7 +176,7 @@ export function levyMoney(data: Data, { topic, place }: { topic: Topic; place?: 
   if (where && !["regional-budget", "facilities"].includes(topic)) throw new AskAgain("Only regional-budget and facilities can be narrowed to a place.");
   const inside = (id: string) => !where || where.kind === "country" || id === where.id || data.places.get(id)?.region === where.id;
   const content = {
-    fund: () => data.fund, programs: () => data.programs, "by-year": () => data.yearly, "reports-due": () => data.reports, "conflicting-figures": () => data.questions,
+    fund: () => data.fund, programs: () => data.programs, "by-year": () => data.yearly, "coconut-authority": () => data.authority, "reports-due": () => data.reports, "conflicting-figures": () => data.questions,
     facilities: () => data.facilities.filter((facility) => inside(facility.place)),
     "regional-budget": () => data.budgets.map(({ areas, ...budget }) => ({ ...budget, areas: areas.filter((area) => area.places.some(inside)).map(({ places, ...area }) => ({ ...area, places: places.map((id) => data.places.get(id)!.name) })) })),
   }[topic]();

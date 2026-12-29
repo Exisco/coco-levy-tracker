@@ -56,7 +56,7 @@ export function createServer(version: string, load: () => Promise<Data>): McpSer
 
   server.registerTool("get_levy_money", {
     title: "Coco levy money", annotations,
-    description: "The coco levy trust fund, with sources. Topics: fund (balance and minimum yearly release), programs (each program's share by law and how much agencies are reported to have used), by-year, regional-budget (planned money by region, one program only), facilities (processing plants the levy paid for, and where), reports-due (what the law says must be reported), conflicting-figures (such as how many farmers are registered).",
+    description: "The coco levy trust fund, with sources. Topics: fund (balance and minimum yearly release), programs (each program's share by law and how much agencies are reported to have used), by-year, coconut-authority (its national budget by year, and the levy money it was given and paid out), regional-budget (planned money by region, one program only), facilities (processing plants the levy paid for, and where), reports-due (what the law says must be reported), conflicting-figures (such as how many farmers are registered).",
     inputSchema: z.object({ topic: z.enum(TOPICS), place: z.string().max(80).optional().describe("Only for regional-budget and facilities: a province or region") }),
   }, (input) => answer((data) => levyMoney(data, input)));
 

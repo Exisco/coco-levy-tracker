@@ -67,7 +67,7 @@ export function UseBars({ programs }: { programs: Program[] }) {
   return (
     <ul className="uses">
       {uses.map((item) => (
-        <li key={item.agency}>
+        <li key={item.agency + item.program}>
           <div><b>{item.agency}</b><span className="why">{item.program}</span></div>
           <div className="use-track" aria-hidden="true"><i style={{ width: `${item.value}%` }} /></div>
           <div className="use-text"><b>{item.value}% used</b>{item.value < 100 && <span className="why">{full(100 - item.value)}% not used</span>}</div>

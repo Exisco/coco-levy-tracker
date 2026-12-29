@@ -15,6 +15,8 @@ export interface Curated {
   facilities: { id: string; program: string; place: string; cost?: { value: number } }[];
   /** Levy money by year. A missing amount means no figure was found. */
   yearly: { years: { year: number }[] };
+  /** What the national budget and the levy gave the Philippine Coconut Authority, by year. */
+  authority: { years: { year: number; levy?: { budget: { value: number }; spent: { value: number }; programs: { budget: { value: number }; spent: { value: number } }[] } }[] };
   /** Figures on the people in the industry. */
   people: { id: string; figure: { value: number } }[];
   /** What is made from each part of the tree. */
@@ -81,6 +83,7 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated, tra
   files.set("v1/levy/claims.json", { data: curated.claims });
   files.set("v1/levy/budgets.json", { data: curated.budgets });
   files.set("v1/levy/facilities.json", { data: curated.facilities });
+  files.set("v1/levy/authority.json", { data: curated.authority });
   files.set("v1/levy/yearly.json", { data: curated.yearly });
   files.set("v1/industry/people.json", { data: curated.people });
   files.set("v1/industry/products.json", { data: curated.products });

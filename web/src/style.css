@@ -134,3 +134,4 @@ td { font-variant-numeric: tabular-nums; }
 .yearly { min-width: 420px; } .yearly th:first-child { width: 90px; } .yearly thead .key { display: inline-block; margin-right: 8px; vertical-align: middle; }
 .change { display: block; font-size: 14px; } .rose { color: #0b4fd9; } .fell { color: #a8480a; }
 .levy-years { min-width: 720px; } .change.none { color: var(--ink-2); }
+.sub-head { margin: 32px 0 0; font-size: 20px; } .sub-head + .scroll { margin-top: 12px; } .uses + .small + .scroll { margin-top: 24px; }

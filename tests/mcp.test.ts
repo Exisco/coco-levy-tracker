@@ -58,7 +58,7 @@ test("rankings and comparisons", () => {
 });
 
 test("levy answers carry their sources and a warning", () => {
-  for (const topic of ["fund", "programs", "by-year", "regional-budget", "facilities", "reports-due", "conflicting-figures"] as const) {
+  for (const topic of ["fund", "programs", "by-year", "coconut-authority", "regional-budget", "facilities", "reports-due", "conflicting-figures"] as const) {
     const answer = levyMoney(data, { topic });
     assert.ok(answer.readThis && Object.keys(answer.sources).length, topic);
   }

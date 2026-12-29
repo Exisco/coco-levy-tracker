@@ -94,6 +94,7 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `claims.json` | Figures that disagree with each other |
 | `budgets.json` | Planned money by region, for the programs where we found it |
 | `yearly.json` | Levy money by year. Leave an amount out until a source gives it |
+| `authority.json` | Money for the Philippine Coconut Authority by year. Its reports are scanned pages, so the figures were read by eye. Its site asks visitors to confirm they are human, so the capture script cannot check them |
 | `facilities.json` | Facilities the levy paid for, and where. Only ones a source confirms |
 | `people.json` | Farmers, livelihoods and poverty, for the industry page |
 | `products.json` | What is made from each part of the coconut |

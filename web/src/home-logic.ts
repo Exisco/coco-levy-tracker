@@ -1,5 +1,5 @@
 import type { SeriesNote } from "../../src/lib/types.ts";
-import type { Area, LatestPlace, Program, Shape } from "./data.ts";
+import type { Area, LatestPlace, Program, Shape, Use } from "./data.ts";
 
 export type MapView = "harvestTonnes" | "treesPerKm2";
 export const RAMP = ["#c3d5f7", "#91b2f3", "#5a88ea", "#0b4fd9", "#08286e"];
@@ -44,7 +44,8 @@ export function zoomTo(box: Shape["box"] | undefined): string {
 }
 
 export type UseGroup = "all" | "low" | "none";
-export const isLow = (program: Program): boolean => program.use.some((use) => use.measure === "spent" && (use.value < 50 || (use.value === 50 && use.qualifier === "below")));
+export const isLowUse = (use: Use): boolean => use.measure === "spent" && (use.value < 50 || (use.value === 50 && use.qualifier === "below"));
+export const isLow = (program: Program): boolean => program.use.some(isLowUse);
 export const inGroup = (program: Program, group: UseGroup): boolean => group === "all" || (group === "low" ? isLow(program) : program.use.length === 0);
 
 export type Role = "" | "owner" | "tenant" | "worker";

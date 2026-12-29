@@ -63,6 +63,16 @@ const schemas: Record<string, Schema> = {
   }),
   LevyYear: object({ year, dueIntoFund: ref("Figure"), "forPrograms?": ref("Figure"), "released?": ref("Figure"), "spent?": ref("Figure") }, "A missing amount means no figure was found"),
   Yearly: object({ years: list(ref("LevyYear")), soFar: object({ asOf: text("Month"), forPrograms: ref("Figure"), released: ref("Figure") }, "Totals published without a split by year") }),
+  Authority: object({
+    agency: text("Agency"),
+    years: list(object({
+      year, "budget?": ref("Figure"), "proposed?": { type: "boolean", description: "True when the budget is a proposal that is not law yet" }, "received?": ref("Figure"),
+      "levy?": object({
+        budget: ref("Figure"), spent: ref("Figure"), "upTo?": text("Last month covered, when the year is not complete"),
+        programs: list(object({ name: text("Program"), budget: ref("Figure"), spent: ref("Figure") }), "Split by program. Empty when the report gives no split"),
+      }, "Coco levy money given to the agency, and what it paid out"),
+    }), "budget is from the national budget law. received can hold money approved in earlier years"),
+  }),
   Budget: object({
     id: text("Budget id"), program: text("Program id"), agency: text("Agency"), title: text("What it is for"), kind: { enum: ["planned"], description: "Planned money, not money received" }, period: text("Period covered"), announced: text("Month announced"), total: ref("Figure"),
     areas: list(object({ name: text("Region or regions"), places: list(placeId, "Provinces and cities it covers"), amount: ref("Figure"), "alsoWritten?": text("Other spelling used by the source") }), "Regions as they were at the time"),
@@ -115,6 +125,7 @@ export const ENDPOINTS: Endpoint[] = [
   { group: "Levy money", path: "/v1/levy/fund.json", summary: "Trust fund balance and yearly release", example: "/v1/levy/fund.json", schema: plain(ref("Fund")) },
   { group: "Levy money", path: "/v1/levy/programs.json", summary: "Each program's share and reported use", example: "/v1/levy/programs.json", schema: plain(list(ref("Program"))) },
   { group: "Levy money", path: "/v1/levy/yearly.json", summary: "Levy money by year. A missing amount means no figure was found", example: "/v1/levy/yearly.json", schema: plain(ref("Yearly")) },
+  { group: "Levy money", path: "/v1/levy/authority.json", summary: "Money for the Philippine Coconut Authority by year, from the national budget and from the levy", example: "/v1/levy/authority.json", schema: plain(ref("Authority")) },
   { group: "Levy money", path: "/v1/levy/budgets.json", summary: "Planned money by region, for the programs where we found it", example: "/v1/levy/budgets.json", schema: plain(list(ref("Budget"))) },
   { group: "Levy money", path: "/v1/levy/facilities.json", summary: "Facilities the levy paid for, and where. Not a full list", example: "/v1/levy/facilities.json", schema: plain(list(ref("Facility"))) },
   { group: "Levy money", path: "/v1/levy/reports.json", summary: "What the law says must be reported, and what we found", example: "/v1/levy/reports.json", schema: plain(list(ref("Report"))) },
