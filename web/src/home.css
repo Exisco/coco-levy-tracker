@@ -17,10 +17,13 @@ html { scroll-padding-top: 16px; }
 .map-card { padding: 20px 24px 24px; border-radius: 12px; background: #fff; color: var(--ink); }
 .map-head { display: flex; flex-wrap: wrap; justify-content: space-between; gap: 8px; min-height: 44px; } .map-head > div { display: flex; gap: 8px; }
 .map { display: block; width: 100%; height: min(660px, 150vw); margin-top: 12px; overflow: hidden; }
-.map path { stroke: #fff; stroke-width: .8; vector-effect: non-scaling-stroke; } .map .known { cursor: pointer; }
+.map path { stroke: #fff;  stroke-width: .8; vector-effect: non-scaling-stroke; } .map .known { cursor: pointer; }
 .map .outline { fill: none; stroke: #c8102e; stroke-width: 2.5; stroke-linejoin: round; pointer-events: none; }
-.zoom { transform-origin: 0 0; }
-@media (prefers-reduced-motion: no-preference) { .zoom { transition: transform .6s cubic-bezier(.4, 0, .2, 1); } html { scroll-behavior: smooth; } }
+.zoom, .map .pin { transform-origin: 0 0; }
+.map .pin { cursor: pointer; }
+.pin-body { fill: #0b7f42; } .map .pin-body { stroke-width: 1.5; } .map .chosen .pin-body { fill: #c8102e; } .map .pin:hover .pin-body { fill: #075c2f; } .map .chosen:hover .pin-body { fill: #c8102e; }
+.pin-trunk, .map .pin-trunk { fill: none; stroke: #fff; stroke-width: 2.2; stroke-linecap: round; } .pin-leaf { fill: #fff; } .map .pin-leaf { stroke: none; }
+@media (prefers-reduced-motion: no-preference) { .zoom, .map .pin { transition: transform .6s cubic-bezier(.4, 0, .2, 1); } html { scroll-behavior: smooth; } }
 .key-title { margin: 14px 0 0; font-size: 14px; font-weight: 600; }
 .legend { display: flex; flex-wrap: wrap; gap: 6px 18px; margin: 8px 0 0; padding: 0; list-style: none; font-size: 14px; line-height: 1.4; color: var(--ink-2); }
 .legend li { display: flex; align-items: center; gap: 8px; } .legend i { width: 18px; height: 14px; border: 1px solid var(--rule-strong); }

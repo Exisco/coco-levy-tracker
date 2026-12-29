@@ -1,6 +1,18 @@
 import { useState } from "react";
 import type { HomeData, Use } from "./data.ts";
-import { checkFarmer, inGroup, isLow, legend, type MapView, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomTo } from "./home-logic.ts";
+import { checkFarmer, inGroup, isLow, legend, type MapView, PIN_COUNT, pinned, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
+
+/** A map pin with a coconut palm. The tip is at 0,0. */
+function PalmPin() {
+  return (
+    <>
+      <path className="pin-body" d="M0 0C-4-9-15-15-15-28a15 15 0 0 1 30 0C15-15 4-9 0 0Z" />
+      <path className="pin-trunk" d="M-1.5-17.500C-.2-22 .2-26 0-31" />
+      <path className="pin-leaf" d="M0-31C-3-35.500-8-35-10-30.500-7-32-3.500-32 0-31ZM0-31C3-35.500 8-35 10-30.500 7-32 3.500-32 0-31ZM0-31C-4.500-31.500-8-28.500-7.500-24-5.500-27.500-3-29.500 0-31ZM0-31C4.500-31.500 8-28.500 7.500-24 5.500-27.500 3-29.500 0-31ZM0-31C-2.500-34-2-37.500 1-39.500 .5-36.500 1-33.500 0-31Z" />
+      <circle className="pin-leaf" cx="-1.800" cy="-29.200" r="1.600" /><circle className="pin-leaf" cx="1.800" cy="-29.200" r="1.600" />
+    </>
+  );
+}
 
 const VIEWS: [MapView, string][] = [["harvestTonnes", "Harvest"], ["treesPerKm2", "Trees per km²"]];
 
@@ -71,10 +83,16 @@ export function MapPanel({ data }: { data: HomeData }) {
               );
             })}
             {shape && <path d={shape.d} className="outline" />}
+            {pinned(data.places, data.shapes, view, chosen).map((item) => (
+              <g key={item.id} className={item.id === chosen ? "pin chosen" : "pin"} onClick={() => setChosen(item.id)}
+                style={{ transform: `translate(${item.pin[0]}px, ${item.pin[1]}px) scale(${1 / zoomScale(shape?.box)})` }}>
+                <title>{item.name}</title><PalmPin />
+              </g>
+            ))}
           </g>
         </svg>
         <p className="key-title">{density ? "Bearing trees per square kilometre" : `Tonnes harvested, ${year}`}</p>
-        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}</ul>
+        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}<li><svg className="pin" width="16" height="22" viewBox="-16 -44 32 45" aria-hidden="true"><PalmPin /></svg>{density ? `${PIN_COUNT} most thickly planted places` : `${PIN_COUNT} biggest harvests`}</li></ul>
       </div>
     </>
   );

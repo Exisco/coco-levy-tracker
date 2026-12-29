@@ -30,10 +30,16 @@ export const treeNote = (notes: SeriesNote[], place: string, year: number): Seri
   notes.find((note) => note.place === place && year >= note.years[0] && year <= note.years[1] && note.measures?.includes("bearingTrees"));
 
 /** Moves the map so one place fills the frame without its surroundings disappearing. */
+export function zoomScale(box: Shape["box"] | undefined): number {
+  if (!box) return 1;
+  const [left, top, right, bottom] = box;
+  return Math.max(1.3, Math.min(12, 340 / Math.max(right - left, 1), 480 / Math.max(bottom - top, 1)));
+}
+
 export function zoomTo(box: Shape["box"] | undefined): string {
   if (!box) return "translate(0px, 0px) scale(1)";
   const [left, top, right, bottom] = box;
-  const scale = Math.max(1.3, Math.min(12, 340 / Math.max(right - left, 1), 480 / Math.max(bottom - top, 1)));
+  const scale = zoomScale(box);
   return `translate(${(268 - (scale * (left + right)) / 2).toFixed(1)}px, ${(450 - (scale * (top + bottom)) / 2).toFixed(1)}px) scale(${scale.toFixed(3)})`;
 }
 
@@ -51,4 +57,12 @@ export function checkFarmer(role: Role, size: Size): { fits: boolean | null; ans
     return { fits: true, answer: "Yes, you appear to fit the definition.", next: `${role === "worker" ? "There is no farm size limit for farm workers. " : ""}Ask the Philippine Coconut Authority if you are on the coconut farmers registry. Each program can have its own rules.` };
   }
   return { fits: false, answer: "You may not fit as an owner or tenant.", next: "The limit for owners and tenants is 5 hectares. If harvesting or making copra is also a main part of your living, choose the third answer above." };
+}
+
+export const PIN_COUNT = 10;
+/** The places that get a coconut tree pin: the biggest ones, and the chosen one. Drawn north to south, chosen last, so tips stay visible. */
+export function pinned(places: LatestPlace[], shapes: Shape[], view: MapView, chosen: string): Shape[] {
+  const ids = new Set(rank(places, view).slice(0, PIN_COUNT).map((place) => place.id));
+  return shapes.filter((shape) => ids.has(shape.id) || shape.id === chosen)
+    .sort((a, b) => Number(a.id === chosen) - Number(b.id === chosen) || a.pin[1] - b.pin[1]);
 }
