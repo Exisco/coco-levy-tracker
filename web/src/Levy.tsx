@@ -109,7 +109,7 @@ function Authority({ data, link }: { data: Data; link: (id: string) => ReactNode
   return (
     <section aria-labelledby="authority">
       <h2 id="authority">The Coconut Authority's money, year by year</h2>
-      <p className="small">The Philippine Coconut Authority gets money from two places: the national budget, and the coco levy fund. These figures come from budget laws and its own reports. Other agencies have not been added yet.</p>
+      <p className="small">The Philippine Coconut Authority gets money from two places: the national budget, and the coco levy fund. These figures come from budget laws and its own reports. Other agencies have not been added yet. <a href="../documents/">See the original documents</a></p>
       <h3 className="sub-head">From the levy: {pesos(sum("spent"))} paid out of {pesos(sum("budget"))}, {full[0]!.year} to {full.at(-1)!.year}</h3>
       <ul className="uses">
         {levy.map((item) => (

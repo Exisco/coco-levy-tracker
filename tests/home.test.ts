@@ -84,3 +84,19 @@ test("a region zooms to all of its places", () => {
   assert.deepEqual(boxAround([at([10, 20, 30, 40]), at([5, 30, 20, 90])]), [5, 20, 30, 90]);
   assert.equal(boxAround([]), undefined);
 });
+
+test("the summary of whether the money reaches farmers matches the data", async () => {
+  const page = await readFile(new URL("../web/index.html", import.meta.url), "utf8");
+  const { years } = await json<{ years: { year: number; levy?: { budget: { value: number }; spent: { value: number }; upTo?: string } }[] }>("data/curated/authority.json");
+  const full = years.flatMap(({ year, levy }) => (levy && !levy.upTo ? [{ year, budget: levy.budget.value, spent: levy.spent.value }] : []));
+  const total = (key: "budget" | "spent") => (full.reduce((sum, item) => sum + item[key], 0) / 1e9).toFixed(2);
+  const [first, last] = [full[0]!, full.at(-1)!];
+  const share = (item: typeof first) => Math.round((item.spent / item.budget) * 100);
+  assert.ok(page.includes(`paid out ₱${total("spent")} billion of the ₱${total("budget")} billion it was given from ${first.year} to ${last.year}`));
+  assert.ok(page.includes(`paid out ${share(first)}% of its levy money in ${first.year} and ${share(last)}% in ${last.year}`));
+  const now = years.find((item) => item.levy?.upTo === "2026-06")!.levy!;
+  assert.ok(page.includes(`By June 2026 it had paid out ${Math.round((now.spent.value / now.budget.value) * 100)}% of a bigger budget`));
+  const [budget] = await json<Budget[]>("data/curated/budgets.json");
+  assert.ok(page.includes(`${budget!.latest.facilitiesCompleted.value} of ${budget!.latest.facilitiesAwarded.value} processing facilities`));
+  assert.ok(page.includes(`None of the first ${budget!.result.facilitiesPlanned.value}`) && budget!.result.facilitiesFinished.value === 0);
+});

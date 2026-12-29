@@ -19,6 +19,7 @@
     "site": "vite build",
     "capture": "node src/capture/cli.ts",
     "update": "npm run sync && npm run capture && npm run build",
+    "dataset": "node src/build/dataset.ts",
     "mcp": "node mcp/main.ts",
     "mcp:build": "node mcp/build.ts",
     "preview:cloudflare": "wrangler dev",

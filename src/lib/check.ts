@@ -66,6 +66,12 @@ export function checkData({ places, psa, curated, trade }: { places: Place[]; ps
       if (levy.programs.length && Math.abs(sum - levy[key].value) > 1) errors.push(`authority ${year}: the ${key} of its programs adds up to ${sum}, not ${levy[key].value}`);
     }
   }
+  const kinds = new Set(curated.documents.kinds.map((kind) => kind.id));
+  for (const { kind, url } of curated.documents.documents) {
+    if (!kinds.has(kind)) errors.push(`documents: unknown kind ${kind}`);
+    if (!url.startsWith("https://")) errors.push(`documents: the link must use https: ${url}`);
+  }
+  if (new Set(curated.documents.documents.map((item) => item.url)).size !== curated.documents.documents.length) errors.push("documents: a link is repeated");
   walk(curated.people, "people");
   walk(curated.products, "products");
   unique("people", curated.people.map((item) => item.id));

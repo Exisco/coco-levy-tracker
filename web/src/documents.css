@@ -1,0 +1,3 @@
+.docs > .small { margin-top: 40px; }
+.files { margin: 20px 0 0; border-top: 1px solid var(--blue); } .files div { display: grid; grid-template-columns: 90px 1fr; border-bottom: 1px solid var(--rule); }
+.files dt { padding: 12px 0; font: 600 17px/1.4 var(--display); } .files dd { display: flex; flex-wrap: wrap; gap: 0 28px; margin: 0; } .files a { display: inline-flex; align-items: center; min-height: 48px; font-size: 16px; text-underline-offset: 3px; }
