@@ -15,7 +15,7 @@
         "measure": "spent",
         "value": 28,
         "unit": "percent",
-        "allocationPhp": 1900000000.0,
+        "allocationPhp": 1900000000,
         "period": "2022 to 2025",
         "status": "reported",
         "source": "irdf-hearing"
@@ -37,7 +37,7 @@
         "measure": "spent",
         "value": 9.29,
         "unit": "percent",
-        "allocationPhp": 2050000000.0,
+        "allocationPhp": 2050000000,
         "period": "2022 to 2025",
         "status": "reported",
         "source": "irdf-hearing"

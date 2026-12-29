@@ -1,6 +1,6 @@
 import type { Data, LevyYear, Program, Use } from "./data.ts";
 import { UseBars } from "./Graphs.tsx";
-import { FacilityList } from "./Facilities.tsx";
+import { FacilityList, SourceLink } from "./Facilities.tsx";
 import { changeClass, full, signed } from "./logic.ts";
 
 const pesos = (value: number) => (value >= 1e9 ? `₱${(value / 1e9).toFixed(2).replace(/\.?0+$/, "")} billion` : value >= 1e6 ? `₱${(value / 1e6).toFixed(2).replace(/\.?0+$/, "")} million` : `₱${full(value)}`);
@@ -10,7 +10,7 @@ const COLUMNS: [Exclude<keyof LevyYear, "year">, string][] = [["dueIntoFund", "D
 
 export function Levy({ data }: { data: Data }) {
   const sources = new Map(data.sources.map((source) => [source.id, source]));
-  const link = (id: string) => { const source = sources.get(id)!; return <a href={source.url}>{source.publisher}</a>; };
+  const link = (id: string) => <SourceLink source={sources.get(id)!} />;
   const { balance, minimumYearlyRelease } = data.fund;
   const use = (item: Use) => item.measure === "farmersServed" ? `${full(item.value)} farmers served`
     : `${item.qualifier === "below" ? "Under " : ""}${item.value}% used${item.allocationPhp ? ` of ${pesos(item.allocationPhp)}` : ""}`;
@@ -68,11 +68,11 @@ export function Levy({ data }: { data: Data }) {
             </li>
           ))}
         </ul>
-        <p className="small">{data.budget.note.replace("PHP ", "₱")} State auditors found that {pesos(data.budget.result.spent.value)} was spent and {data.budget.result.facilitiesFinished.value} of {data.budget.result.facilitiesPlanned.value} planned facilities were finished by the end of 2023, as reported by {link(data.budget.result.spent.source)}.</p>
+        <p className="small">{data.budget.note.replaceAll("PHP ", "₱")} State auditors found that {pesos(data.budget.result.spent.value)} was spent and {data.budget.result.facilitiesFinished.value} of {data.budget.result.facilitiesPlanned.value} planned facilities were finished by the end of 2023, as reported by {link(data.budget.result.spent.source)}. By late 2026, {data.budget.latest.facilitiesCompleted.value} of {data.budget.latest.facilitiesAwarded.value} were finished, according to {link(data.budget.latest.facilitiesCompleted.source)}.</p>
       </section>
       <section aria-labelledby="facilities">
         <h2 id="facilities">Facilities the levy paid for</h2>
-        <p className="small">Only the ones we could confirm. There may be more.</p>
+        <p className="small">Only the ones we could place. PhilMech says {data.budget.latest.facilitiesCompleted.value} are finished, but we have not found a full list.</p>
         <FacilityList facilities={data.facilities} sources={sources} />
       </section>
       <section aria-labelledby="programs">

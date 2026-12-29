@@ -11,7 +11,7 @@
       "value": 500000000,
       "unit": "PHP",
       "status": "reported",
-      "source": "pna-processing"
+      "source": "bworld-processing"
     },
     "areas": [
       {
@@ -27,7 +27,7 @@
           "value": 58610000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -43,7 +43,7 @@
           "value": 53840000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -58,7 +58,7 @@
           "value": 52660000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -75,7 +75,7 @@
           "value": 51740000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -92,7 +92,7 @@
           "value": 50150000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -109,7 +109,7 @@
           "value": 43650000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -127,7 +127,7 @@
           "value": 40840000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -142,8 +142,9 @@
           "value": 32510000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
-        }
+          "source": "bworld-processing"
+        },
+        "alsoWritten": "Soccksargen"
       },
       {
         "name": "Caraga",
@@ -158,7 +159,7 @@
           "value": 29740000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -175,7 +176,7 @@
           "value": 27130000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -191,7 +192,7 @@
           "value": 25490000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -206,7 +207,7 @@
           "value": 25010000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       },
       {
@@ -233,7 +234,7 @@
           "value": 8630000,
           "unit": "PHP",
           "status": "reported",
-          "source": "pna-processing"
+          "source": "bworld-processing"
         }
       }
     ],
@@ -258,6 +259,21 @@
         "source": "malaya-coa"
       }
     },
-    "note": "Regions are as they were in 2023, before the Negros Island Region was formed and Sulu moved. PNA gave one figure for the last three regions without saying if it was shared. The total only reaches PHP 500 million if it is."
+    "note": "Regions are as they were in 2023, before the Negros Island Region was formed and Sulu moved. BusinessWorld says the last three regions got PHP 8.63 million each. We show it as shared, because the list only adds up to PHP 500 million that way.",
+    "latest": {
+      "asOf": "2026-12",
+      "facilitiesAwarded": {
+        "value": 70,
+        "unit": "facilities",
+        "status": "official",
+        "source": "philmech-newsletter-2026q4"
+      },
+      "facilitiesCompleted": {
+        "value": 33,
+        "unit": "facilities",
+        "status": "official",
+        "source": "philmech-newsletter-2026q4"
+      }
+    }
   }
 ]

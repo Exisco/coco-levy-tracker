@@ -1,21 +1,21 @@
 {
   "balance": {
     "total": {
-      "value": 84680000000.0,
+      "value": 84680000000,
       "unit": "PHP",
       "status": "reported",
       "source": "irdf-hearing",
       "asOf": "2026-04-15"
     },
     "cash": {
-      "value": 78000000000.0,
+      "value": 78000000000,
       "unit": "PHP",
       "status": "reported",
       "source": "irdf-hearing",
       "asOf": "2026-04-15"
     },
     "otherAssets": {
-      "value": 6680000000.0,
+      "value": 6680000000,
       "unit": "PHP",
       "status": "reported",
       "source": "irdf-hearing",
@@ -23,7 +23,7 @@
     }
   },
   "minimumYearlyRelease": {
-    "value": 5000000000.0,
+    "value": 5000000000,
     "unit": "PHP",
     "status": "official",
     "source": "ra-11524",

@@ -2,7 +2,7 @@ import { breaksFor } from "../lib/notes.ts";
 import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
 
 export interface Curated {
-  sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string }[];
+  sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string; problem?: string }[];
   fund: unknown;
   programs: { id: string; sharePercent: number }[];
   reports: unknown[];
@@ -10,7 +10,7 @@ export interface Curated {
   /** Planned money for one program, split by area. */
   budgets: { id: string; program: string; total: { value: number }; areas: { name: string; places: string[]; amount: { value: number } }[] }[];
   /** Things the levy paid for, in a named place. */
-  facilities: { id: string; program: string; place: string }[];
+  facilities: { id: string; program: string; place: string; cost?: { value: number } }[];
   /** Levy money by year. A missing amount means no figure was found. */
   yearly: { years: { year: number }[] };
   notes: SeriesNote[];

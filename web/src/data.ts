@@ -3,12 +3,12 @@ import type { Measure, Place, SeriesNote, Status } from "../../src/lib/types.ts"
 export type ViewMeasure = Measure | "treesPerKm2";
 export type PlaceInfo = Omit<Place, "psaLabels">;
 export interface Row { place: string; year: number; harvestTonnes: number | null; bearingTrees: number | null; areaHectares: number | null; status: Status }
-export interface Source { id: string; title: string; publisher: string; url: string }
+export interface Source { id: string; title: string; publisher: string; url: string; problem?: string }
 export interface Use { agency: string; measure: "spent" | "farmersServed"; value: number; unit: string; qualifier?: string; allocationPhp?: number; period: string; status: Status; source: string }
 export interface Program { id: string; name: string; sharePercent: number; shareStatus: Status; agencies: string[]; use: Use[]; note?: string }
 export interface Money { value: number; status: Status; source: string }
 export interface Area { name: string; places: string[]; amount: Money }
-export interface Budget { id: string; agency: string; title: string; period: string; total: Money; areas: Area[]; result: { asOf: string; spent: Money; facilitiesPlanned: Money; facilitiesFinished: Money }; note: string }
+export interface Budget { id: string; agency: string; title: string; period: string; total: Money; areas: Area[]; result: { asOf: string; spent: Money; facilitiesPlanned: Money; facilitiesFinished: Money }; latest: { asOf: string; facilitiesAwarded: Money; facilitiesCompleted: Money }; note: string }
 export interface LevyYear { year: number; dueIntoFund: Money; forPrograms?: Money; released?: Money; spent?: Money }
 export interface Yearly { years: LevyYear[]; soFar: { asOf: string; forPrograms: Money; released: Money } }
 export interface Facility { id: string; place: string; where: string; what: string; stage: "handed-over" | "started"; date: string; cost?: Money; status: Status; source: string }

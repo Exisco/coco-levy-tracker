@@ -1,0 +1,51 @@
+name: Capture levy figures
+on:
+  schedule:
+    - cron: "53 1 * * 1" # Mondays, 9:53 am in Manila
+  workflow_dispatch:
+  pull_request: # try changed rules on the real pages, without saving
+    paths: ["src/capture/**"]
+permissions:
+  contents: read
+concurrency: capture-${{ github.ref }}
+jobs:
+  try:
+    if: github.event_name == 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - run: npm run capture -- --dry-run --summary "$GITHUB_STEP_SUMMARY"
+  capture:
+    if: github.event_name != 'pull_request'
+    runs-on: ubuntu-latest
+    timeout-minutes: 20
+    permissions:
+      contents: write
+      pull-requests: write
+      issues: write
+    env:
+      GH_TOKEN: ${{ github.token }}
+      BASE: ${{ github.event.repository.default_branch }}
+      TITLE: Some levy figures or links need a look
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with: { node-version: 22, cache: npm }
+      - run: npm ci
+      - id: capture
+        run: npm run capture -- --summary "$RUNNER_TEMP/summary.md"
+      - run: npm run check
+      - name: Open or update the pull request
+        run: .github/open-pr.sh data/levy-capture "Update levy sources and inbox" "$RUNNER_TEMP/summary.md"
+      - name: Keep one issue open while something is broken
+        env:
+          ATTENTION: ${{ steps.capture.outputs.attention }}
+        run: |
+          number=$(gh issue list --state open --search "in:title \"$TITLE\"" --json number --jq '.[0].number // empty')
+          if [ "$ATTENTION" = true ] && [ -n "$number" ]; then gh issue edit "$number" --body-file "$RUNNER_TEMP/summary.md"
+          elif [ "$ATTENTION" = true ]; then gh issue create --title "$TITLE" --body-file "$RUNNER_TEMP/summary.md"
+          elif [ -n "$number" ]; then gh issue close "$number" --comment "Everything opens and matches again."; fi

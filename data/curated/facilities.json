@@ -8,12 +8,12 @@
     "stage": "handed-over",
     "date": "2024-09-11",
     "status": "reported",
-    "source": "malaya-surigao",
+    "source": "philstar-surigao",
     "cost": {
       "value": 5170000,
       "unit": "PHP",
       "status": "reported",
-      "source": "malaya-surigao"
+      "source": "philstar-surigao"
     }
   },
   {
@@ -60,6 +60,23 @@
     "date": "2026-04-10",
     "status": "official",
     "source": "ati-negros-oriental"
+  },
+  {
+    "id": "corella",
+    "program": "processing",
+    "place": "bohol",
+    "where": "Corella, Bohol",
+    "what": "Virgin coconut oil",
+    "stage": "handed-over",
+    "date": "2026-12-10",
+    "status": "official",
+    "source": "philmech-newsletter-2026q4",
+    "cost": {
+      "value": 30000000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-newsletter-2026q4"
+    }
   },
   {
     "id": "hamtic",

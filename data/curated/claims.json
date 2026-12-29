@@ -5,23 +5,22 @@
     "unit": "farmers",
     "claims": [
       {
-        "value": 2500000.0,
+        "value": 2524267,
         "when": "2018",
         "status": "official",
-        "source": "tesda-lmir"
+        "source": "pco-registry"
       },
       {
-        "value": 3000000.0,
-        "when": "2021",
-        "qualifier": "about",
-        "status": "reported",
-        "source": "philstar-registry"
-      },
-      {
-        "value": 2740000.0,
-        "when": "2024",
+        "value": 3109589,
+        "when": "2021-10",
         "status": "official",
-        "source": "pcaarrd-profile"
+        "source": "pco-registry"
+      },
+      {
+        "value": 2848847,
+        "when": "2024-10",
+        "status": "official",
+        "source": "pcaf-registry"
       }
     ]
   },
@@ -31,13 +30,13 @@
     "unit": "trees",
     "claims": [
       {
-        "value": 25400000.0,
+        "value": 25400000,
         "when": "2026-07",
         "status": "reported",
         "source": "philstar-july"
       },
       {
-        "value": 40000000.0,
+        "value": 40000000,
         "when": "2026-08",
         "status": "reported",
         "source": "philstar-august"

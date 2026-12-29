@@ -81,6 +81,23 @@ The trust fund figures have no machine-readable source, so they are kept by hand
 | `series-notes.json` | Years that cannot be compared directly |
 | `sources.json` | Every source |
 
+## Capture levy data
+
+```
+npm run capture                      # check sources, look for news, save to data/
+npm run capture -- --dry-run         # only report
+npm run capture -- --saved my-pages  # also read pages you saved yourself
+npm run update                       # PSA sync, then this, then rebuild the API
+```
+
+It runs every Monday and does three things:
+
+1. **Checks our figures.** It opens every source and looks for our number near the words it belongs to. New figures are covered without writing code. It never changes a figure, because a wrong match would put a false number on the site.
+2. **Checks every link.** Broken links and missing figures open a GitHub issue, which closes itself once they are fixed.
+3. **Looks for news.** It reads PhilMech's quarterly newsletters and headlines, and saves new coconut facilities to `data/inbox.json` in a pull request. To publish one, check it, copy it into `facilities.json`, and add its source. To hide one, set its `status` to `ignored`.
+
+Some sites refuse scripts, and the script does not work around that. Open the page yourself, save it as `<source id>.html` or `.pdf` in a folder, and use `--saved`.
+
 ## Data credits
 
 Coconut figures: Philippine Statistics Authority, OpenSTAT. Land areas are measured from boundaries by NAMRIA and PSA, through OCHA (CC BY-IGO).
