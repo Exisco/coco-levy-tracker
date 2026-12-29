@@ -62,6 +62,23 @@
     "source": "ati-negros-oriental"
   },
   {
+    "id": "corella",
+    "program": "processing",
+    "place": "bohol",
+    "where": "Corella, Bohol",
+    "what": "Virgin coconut oil",
+    "stage": "handed-over",
+    "date": "2026-12-10",
+    "status": "official",
+    "source": "philmech-newsletter-2026q4",
+    "cost": {
+      "value": 30000000,
+      "unit": "PHP",
+      "status": "official",
+      "source": "philmech-newsletter-2026q4"
+    }
+  },
+  {
     "id": "hamtic",
     "program": "processing",
     "place": "antique",

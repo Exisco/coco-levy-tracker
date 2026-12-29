@@ -22,17 +22,4 @@ jobs:
         env:
           GH_TOKEN: ${{ github.token }}
           BASE: ${{ github.event.repository.default_branch }}
-        run: |
-          if [ -z "$(git status --porcelain data public)" ]; then echo "No changes."; exit 0; fi
-          branch=data/psa-sync
-          git config user.name "github-actions[bot]"
-          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git switch -C "$branch"
-          git add data public
-          git commit -m "Update coconut figures from PSA"
-          git push --force origin "$branch"
-          if [ "$(gh pr list --head "$branch" --state open --json number --jq length)" = "0" ]; then
-            gh pr create --base "$BASE" --head "$branch" --title "Update coconut figures from PSA" --body-file "$RUNNER_TEMP/summary.md"
-          else
-            gh pr edit "$branch" --body-file "$RUNNER_TEMP/summary.md"
-          fi
+        run: .github/open-pr.sh data/psa-sync "Update coconut figures from PSA" "$RUNNER_TEMP/summary.md"

@@ -258,6 +258,21 @@
         "source": "malaya-coa"
       }
     },
-    "note": "Regions are as they were in 2023, before the Negros Island Region was formed and Sulu moved. BusinessWorld says the last three regions got PHP 8.63 million each. We show it as shared, because the list only adds up to PHP 500 million that way."
+    "note": "Regions are as they were in 2023, before the Negros Island Region was formed and Sulu moved. BusinessWorld says the last three regions got PHP 8.63 million each. We show it as shared, because the list only adds up to PHP 500 million that way.",
+    "latest": {
+      "asOf": "2026-12",
+      "facilitiesAwarded": {
+        "value": 70,
+        "unit": "facilities",
+        "status": "official",
+        "source": "philmech-newsletter-2026q4"
+      },
+      "facilitiesCompleted": {
+        "value": 33,
+        "unit": "facilities",
+        "status": "official",
+        "source": "philmech-newsletter-2026q4"
+      }
+    }
   }
 ]

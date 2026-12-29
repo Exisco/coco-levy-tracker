@@ -41,6 +41,7 @@ export function written(value: number, unit: string): RegExp {
   const exact = `${value.toLocaleString("en", { maximumFractionDigits: 2 }).replace(".", "\\.").replaceAll(",", ",\\s?")}(?:\\.00)?`;
   const forms = unit === "percent" ? [`${plain(value)}(?:\\.0+)?\\s?(?:%|percent|per cent)`] : [`${exact}(?![\\d,.]*\\d)`];
   if (unit !== "percent" && value >= 1e6) forms.push(`${plain(value / 1e6)}(?:\\.0+)?[\\s-]*(?:million|m)\\b`);
+  if (unit !== "percent" && value >= 1e6 && !Number.isInteger(value / 1e6)) forms.push(`(?:php|₱|p)\\s?${plain(value / 1e6)}(?![\\d.,]*\\d)`); // in a list, "P40.84 in Caraga" leaves out "million"
   if (unit !== "percent" && value >= 1e9) forms.push(`${plain(value / 1e9)}(?:\\.0+)?[\\s-]*(?:billion|b)\\b`);
   return new RegExp(`(?<![\\d.,])(?:${forms.join("|")})`, "gi");
 }

@@ -68,11 +68,11 @@ export function Levy({ data }: { data: Data }) {
             </li>
           ))}
         </ul>
-        <p className="small">{data.budget.note.replaceAll("PHP ", "₱")} State auditors found that {pesos(data.budget.result.spent.value)} was spent and {data.budget.result.facilitiesFinished.value} of {data.budget.result.facilitiesPlanned.value} planned facilities were finished by the end of 2023, as reported by {link(data.budget.result.spent.source)}.</p>
+        <p className="small">{data.budget.note.replaceAll("PHP ", "₱")} State auditors found that {pesos(data.budget.result.spent.value)} was spent and {data.budget.result.facilitiesFinished.value} of {data.budget.result.facilitiesPlanned.value} planned facilities were finished by the end of 2023, as reported by {link(data.budget.result.spent.source)}. By late 2026, {data.budget.latest.facilitiesCompleted.value} of {data.budget.latest.facilitiesAwarded.value} were finished, according to {link(data.budget.latest.facilitiesCompleted.source)}.</p>
       </section>
       <section aria-labelledby="facilities">
         <h2 id="facilities">Facilities the levy paid for</h2>
-        <p className="small">Only the ones we could confirm. There may be more.</p>
+        <p className="small">Only the ones we could place. PhilMech says {data.budget.latest.facilitiesCompleted.value} are finished, but we have not found a full list.</p>
         <FacilityList facilities={data.facilities} sources={sources} />
       </section>
       <section aria-labelledby="programs">

@@ -13,6 +13,9 @@ export const NEWS_PAGES = [
 const COCONUT = /coco|niyog|copra|cfidp/i;
 const MONEY_OR_BUILDING = /facilit|pasilidad|process|turn(?:s|ed)? ?over|inaugurat|groundbreak|launch|fund|million|php|release|budget/i;
 
+const BUILDING = /facilit|pasilidad|processing|cent(?:er|re)|plant\b/i;
+const OTHER_CROPS = /\b(?:rice|palay|corn|onion|cassava|cacao|coffee|truck|tractor|utility van)s?\b/i;
+
 const slug = (text: string) => text.toLowerCase().normalize("NFKD").replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "").slice(0, 60);
 
 /** Provinces and cities named in a text. The longest name wins, so "Davao del Sur" is not also "Davao". */
@@ -56,10 +59,11 @@ export function fromNewsletter(text: string, issue: { url: string; title: string
   const items = new Map<number, InboxItem>();
   for (const match of text.matchAll(/(?:php|₱)\s?(\d[\d,]*(?:\.\d+)?)[\s-]?(million|m)\b/gi)) {
     const near = text.slice(Math.max(0, match.index - 160), match.index + 200);
-    if (!COCONUT.test(near) || !MONEY_OR_BUILDING.test(near)) continue;
+    const close = text.slice(Math.max(0, match.index - 90), match.index + match[0].length + 90);
+    if (!COCONUT.test(near) || !BUILDING.test(close) || OTHER_CROPS.test(close)) continue;
     const cost = toNumber(match[1]!, match[2]);
     const words = text.slice(Math.max(0, match.index - 70), match.index + match[0].length + 60).trim();
-    const found = { ...item(`${issue.title}: ${match[0]} coconut project`, issue.url, "PhilMech", today, near, places, cost), words };
+    const found = { ...item(`${issue.title}: ${match[0]} coconut facility`, issue.url, "PhilMech", today, near, places, cost), words };
     const old = items.get(cost);
     if (!old || (found.places?.length ?? 0) > (old.places?.length ?? 0)) items.set(cost, found);
   }

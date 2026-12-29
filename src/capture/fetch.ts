@@ -34,7 +34,7 @@ export class PageReader {
       this.#last = Date.now();
       let problem: string;
       try {
-        const response = await this.#fetch(url, { headers: { "user-agent": AGENT }, signal: AbortSignal.timeout(45_000) });
+        const response = await this.#fetch(url, { headers: { "user-agent": AGENT, accept: "text/html,application/xhtml+xml,application/pdf,*/*;q=0.8" }, signal: AbortSignal.timeout(45_000) });
         if (response.ok) return response;
         problem = `HTTP ${response.status}`;
         if (response.status < 500) throw new Unreachable(problem); // the site answered: asking again is not polite

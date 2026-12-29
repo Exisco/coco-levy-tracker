@@ -15,7 +15,7 @@ export type LinkState = "broken" | "refuses-scripts";
 export interface LinkProblem { url: string; state: LinkState; detail: string }
 
 /** Sites often refuse scripts but open for people, so those are kept apart from links that are really broken. */
-export const judge = (detail: string): LinkState => (/HTTP (?:401|403|405|429)|robots\.txt/.test(detail) ? "refuses-scripts" : "broken");
+export const judge = (detail: string): LinkState => (/HTTP (?:401|403|405|406|429)|robots\.txt/.test(detail) ? "refuses-scripts" : "broken");
 
 export async function checkLinks(urls: string[], reader: PageReader): Promise<LinkProblem[]> {
   const problems: LinkProblem[] = [];

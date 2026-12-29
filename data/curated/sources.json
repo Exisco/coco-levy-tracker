@@ -151,5 +151,13 @@
     "type": "news",
     "url": "https://www.philstar.com/business/2024/09/13/2384812/farmers-receive-first-processing-facility-funded-coco-levy",
     "checked": "2026-12-29"
+  },
+  {
+    "id": "philmech-newsletter-2026q4",
+    "title": "PHilMech newsletter, October to December 2026",
+    "publisher": "PhilMech",
+    "type": "agency",
+    "url": "https://www.philmech.gov.ph/resources/newsletter/Newsletter%202026%204th%20Quarter.pdf",
+    "checked": "2026-12-29"
   }
 ]
