@@ -1,3 +1,4 @@
+import { breaksFor } from "../lib/notes.ts";
 import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
 
 export interface Curated {
@@ -25,8 +26,7 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
   const point = (place: Place, year: string) => {
     const figures = psa.values[place.id]?.[year];
     if (!figures) return undefined;
-    const breaks = curated.notes.filter((note) => note.place === place.id && note.breaksComparison && covers(note, year));
-    const notComparable = MEASURES.filter((measure) => figures[measure] !== undefined && breaks.some((note) => (note.measures ?? MEASURES).includes(measure)));
+    const notComparable = MEASURES.filter((measure) => figures[measure] !== undefined && breaksFor(curated.notes, place.id, Number(year), measure).length);
     const density = figures.bearingTrees !== undefined && place.landAreaKm2 && !notComparable.includes("bearingTrees")
       ? { treesPerKm2: round(figures.bearingTrees / place.landAreaKm2) } : {};
     return { ...figures, ...density, status: calculated.has(`${place.id}/${year}`) ? "calculated" : "official", ...(notComparable.length ? { notComparable } : {}) };
@@ -94,5 +94,4 @@ export function buildApi(places: Place[], psa: PsaDataset, curated: Curated): Ma
   return files;
 }
 
-const covers = (note: SeriesNote, year: string): boolean => Number(year) >= note.years[0] && Number(year) <= note.years[1];
 const round = (value: number): number => (value < 10 ? Math.round(value * 100) / 100 : Math.round(value));
