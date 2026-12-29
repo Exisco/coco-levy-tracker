@@ -1,7 +1,7 @@
 import { useMemo, useState } from "react";
 import type { HomeData, Use } from "./data.ts";
 import { forest } from "./forest.ts";
-import { cost, stage } from "./Facilities.tsx";
+import { cost, SourceLink, stage } from "./Facilities.tsx";
 import { areaOf, boxAround, checkFarmer, inGroup, isLow, legend, type MapView, moneyLegend, moneyShade, TREE_COUNT, treePlaces, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
 
 const LEAVES = "M3 -27Q-6.5 -36.5 -16 -20Q-6.5 -27.5 3 -27ZM3 -27Q-5.5 -38 -14 -33Q-5.5 -30 3 -27ZM3 -27Q0 -37.5 -3 -42Q0 -29.5 3 -27ZM3 -27Q7.5 -38 12 -41Q7.5 -30 3 -27ZM3 -27Q12 -37.5 21 -32Q12 -29.5 3 -27ZM3 -27Q12.5 -36 22 -19Q12.5 -27 3 -27ZM3 -27Q-2 -28.5 -7 -14Q-2 -21.5 3 -27ZM3 -27Q8.5 -28 14 -13Q8.5 -21 3 -27Z";
@@ -55,7 +55,7 @@ export function MapPanel({ data }: { data: HomeData }) {
   const facilities = data.facilities.filter((item) => !area || area.places.includes(item.place));
   const options = money ? budget.areas.map((item) => ({ id: item.places[0]!, name: item.name })) : [...byHarvest].sort((a, b) => a.name.localeCompare(b.name));
   const selected = money ? (area?.places[0] ?? "") : chosen;
-  const source = (id: string) => <a href={data.sources.get(id)!.url}>{data.sources.get(id)!.publisher}</a>;
+  const source = (id: string) => <SourceLink source={data.sources.get(id)!} />;
   const pick = (next: MapView | "money") => {
     // A region is not a province, so leaving the money view starts again from the whole country.
     if (next === "money" ? !areaOf(budget.areas, chosen) : money) setChosen("");
@@ -255,15 +255,15 @@ export function Claims({ data }: { data: HomeData }) {
     <>
       <p className="eyebrow">Official figures</p>
       <h3>Where official numbers disagree</h3>
-      <p>We show each figure with its date and source, and do not pick a winner.</p>
+      <p>We show each figure with its date and source. We do not pick a winner.</p>
       {data.questions.map((question) => (
         <div key={question.id} className="claim">
           <h4>{question.question}</h4>
           <ul>
             {question.claims.map((claim) => (
-              <li key={claim.source}>
+              <li key={claim.when}>
                 <b>{claim.qualifier === "about" && "About "}{(claim.value / 1e6).toFixed(2).replace(/\.?0+$/, "")} million</b>
-                <a href={data.sources.get(claim.source)!.url}>{data.sources.get(claim.source)!.publisher}</a>
+                <SourceLink source={data.sources.get(claim.source)!} />
                 <span>{when(claim.when)}</span>
               </li>
             ))}

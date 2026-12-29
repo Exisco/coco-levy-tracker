@@ -4,7 +4,7 @@ export type Outcome = "confirmed" | "missing" | "unreadable" | "by-hand";
 export interface Result { figure: string; source: string; value: number; outcome: Outcome; detail: string }
 
 /** How far from the number its keyword may be, in characters. */
-const REACH = 250;
+const REACH = 500;
 
 /** Is our figure still on the page, near the words it belongs to? This never changes a figure. */
 export function confirm(figure: Figure, text: string): Result {

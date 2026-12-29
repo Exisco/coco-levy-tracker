@@ -2,7 +2,7 @@ import { breaksFor } from "../lib/notes.ts";
 import { MEASURES, type Place, type PsaDataset, type SeriesNote } from "../lib/types.ts";
 
 export interface Curated {
-  sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string }[];
+  sources: { id: string; title: string; publisher: string; type: string; url: string; checked: string; problem?: string }[];
   fund: unknown;
   programs: { id: string; sharePercent: number }[];
   reports: unknown[];

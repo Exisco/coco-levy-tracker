@@ -1,13 +1,14 @@
-import { readdir, readFile } from "node:fs/promises";
+import { appendFile, readdir, readFile } from "node:fs/promises";
 import { join, parse } from "node:path";
 import { parseArgs } from "node:util";
 import { loadAll } from "../build/load.ts";
 import { pretty, readJsonIfExists, writeText } from "../lib/json.ts";
 import { CURATED, INBOX } from "../lib/paths.ts";
 import { confirm, type Result } from "./check.ts";
-import { fromHeadlines, fromNewsletter, type InboxItem, NEWS_PAGES, newsletters, onlyNew } from "./discover.ts";
+import { fromHeadlines, fromNewsletter, headlineCount, type InboxItem, NEWS_PAGES, newsletters, onlyNew } from "./discover.ts";
 import { type Page, PageReader, toPage, Unreachable } from "./fetch.ts";
 import { listFigures } from "./figures.ts";
+import { checkLinks, judge, type LinkProblem, writtenLinks } from "./links.ts";
 import { report } from "./report.ts";
 
 const { values: args } = parseArgs({
@@ -32,7 +33,10 @@ const open = async (source: string): Promise<Page> => (saved.has(source) ? toPag
 // 1. Are the figures we show still in their sources?
 const results: Result[] = [];
 const checked = new Set<string>();
+const links: LinkProblem[] = [];
+const opened = new Set<string>();
 for (const [source, figures] of Map.groupBy(listFigures(curated), (figure) => figure.source)) {
+  opened.add(urls.get(source)!);
   try {
     const { text } = await open(source);
     const found = figures.map((figure) => confirm(figure, text));
@@ -41,15 +45,20 @@ for (const [source, figures] of Map.groupBy(listFigures(curated), (figure) => fi
   } catch (error) {
     if (!(error instanceof Unreachable)) throw error;
     results.push(...figures.map((figure): Result => ({ figure: figure.name, source, value: figure.value, outcome: "unreadable", detail: why(error) })));
+    links.push({ url: urls.get(source)!, state: judge(why(error)), detail: why(error) });
   }
 }
 
-// 2. Is there anything new?
+// 2. Do the other links on the site still open?
+links.push(...(await checkLinks([...new Set([...urls.values(), ...(await writtenLinks())])].filter((url) => !opened.has(url)), reader)));
+
+// 3. Is there anything new?
 const candidates: InboxItem[] = [];
 const problems: string[] = [];
 for (const news of NEWS_PAGES) {
   try {
     const page = await reader.read(news.url);
+    if (headlineCount(page, news.url) < 5) problems.push(`${news.from}: no list of headlines was found, so the page may have changed`);
     candidates.push(...fromHeadlines(page, news, places, today));
   } catch (error) {
     problems.push(`${news.from}: ${why(error)}`);
@@ -66,9 +75,11 @@ const inbox = (await readJsonIfExists<InboxItem[]>(INBOX)) ?? [];
 const costs = new Set(curated.facilities.flatMap((facility) => (facility.cost ? [facility.cost.value] : [])));
 const fresh = onlyNew(candidates, inbox, { urls: new Set(urls.values()), costs });
 
-const text = report(results, fresh, urls, problems);
+const text = report(results, fresh, urls, problems, links);
 console.log(text);
 if (args.summary) await writeText(args.summary, text);
+const attention = results.some((item) => item.outcome === "missing") || links.some((link) => link.state === "broken");
+if (process.env.GITHUB_OUTPUT) await appendFile(process.env.GITHUB_OUTPUT, `attention=${attention}\n`);
 if (results.every((item) => item.outcome === "unreadable")) throw new Error("No source could be read.");
 
 if (!args["dry-run"]) {

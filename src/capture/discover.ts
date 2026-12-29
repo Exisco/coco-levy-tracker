@@ -3,7 +3,7 @@ import type { Page } from "./fetch.ts";
 import { links, toNumber } from "./text.ts";
 
 /** Something new for a person to look at. Nothing here is shown on the site until it is moved into data/curated. */
-export interface InboxItem { id: string; title: string; url: string; from: string; found: string; status: "new" | "ignored"; costPhp?: number; places?: string[] }
+export interface InboxItem { id: string; title: string; url: string; from: string; found: string; status: "new" | "ignored"; costPhp?: number; places?: string[]; /** A few words around the amount, to judge it by. */ words?: string }
 
 /** Pages that list news. */
 export const NEWS_PAGES = [
@@ -25,6 +25,9 @@ export function placesIn(text: string, places: Place[]): string[] {
   }
   return found;
 }
+
+/** Links long enough to be headlines. Very few means we are not looking at a news list. */
+export const headlineCount = (page: Page, base: string): number => links(page.html, base).filter(({ text }) => text.length >= 20).length;
 
 export function fromHeadlines(page: Page, news: { from: string; url: string }, places: Place[], today: string): InboxItem[] {
   const items = new Map<string, InboxItem>();
@@ -55,7 +58,8 @@ export function fromNewsletter(text: string, issue: { url: string; title: string
     const near = text.slice(Math.max(0, match.index - 160), match.index + 200);
     if (!COCONUT.test(near) || !MONEY_OR_BUILDING.test(near)) continue;
     const cost = toNumber(match[1]!, match[2]);
-    const found = item(`${issue.title}: ${match[0]} coconut project`, issue.url, "PhilMech", today, near, places, cost);
+    const words = text.slice(Math.max(0, match.index - 70), match.index + match[0].length + 60).trim();
+    const found = { ...item(`${issue.title}: ${match[0]} coconut project`, issue.url, "PhilMech", today, near, places, cost), words };
     const old = items.get(cost);
     if (!old || (found.places?.length ?? 0) > (old.places?.length ?? 0)) items.set(cost, found);
   }

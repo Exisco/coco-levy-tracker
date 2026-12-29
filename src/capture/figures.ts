@@ -38,7 +38,7 @@ export function listFigures(data: Curated): Figure[] {
 /** The usual ways a number is written: 84.68 billion, 84.68B, 84,680,000,000, 28%, 28 percent. */
 export function written(value: number, unit: string): RegExp {
   const plain = (number: number) => String(Number(number.toPrecision(12))).replace(".", "\\.");
-  const exact = `${value.toLocaleString("en", { maximumFractionDigits: 2 }).replace(".", "\\.")}(?:\\.00)?`;
+  const exact = `${value.toLocaleString("en", { maximumFractionDigits: 2 }).replace(".", "\\.").replaceAll(",", ",\\s?")}(?:\\.00)?`;
   const forms = unit === "percent" ? [`${plain(value)}(?:\\.0+)?\\s?(?:%|percent|per cent)`] : [`${exact}(?![\\d,.]*\\d)`];
   if (unit !== "percent" && value >= 1e6) forms.push(`${plain(value / 1e6)}(?:\\.0+)?[\\s-]*(?:million|m)\\b`);
   if (unit !== "percent" && value >= 1e9) forms.push(`${plain(value / 1e9)}(?:\\.0+)?[\\s-]*(?:billion|b)\\b`);

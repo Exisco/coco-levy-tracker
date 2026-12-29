@@ -8,12 +8,12 @@
     "stage": "handed-over",
     "date": "2024-09-11",
     "status": "reported",
-    "source": "malaya-surigao",
+    "source": "philstar-surigao",
     "cost": {
       "value": 5170000,
       "unit": "PHP",
       "status": "reported",
-      "source": "malaya-surigao"
+      "source": "philstar-surigao"
     }
   },
   {
