@@ -35,7 +35,7 @@ export async function loadData(): Promise<Data> {
   };
 }
 
-export interface Shape { id: string; name: string; d: string; box: [number, number, number, number]; /** Widest part of the largest piece of land, so a pin never sits in the sea. */ pin: [number, number] }
+export interface Shape { id: string; name: string; d: string; box: [number, number, number, number]; /** Widest part of the largest piece of land, so a tree never stands in the sea. */ treeAt: [number, number] }
 export interface LatestPlace { id: string; name: string; kind: Place["kind"]; harvestTonnes: number | null; bearingTrees: number | null; treesPerKm2?: number; status: Status }
 export interface Report { id: string; duty: string; due: string; finding: string; source?: string }
 export interface Question { id: string; question: string; unit: string; claims: { value: number; when: string; qualifier?: string; status: Status; source: string }[] }

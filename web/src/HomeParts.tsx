@@ -1,15 +1,17 @@
 import { useState } from "react";
 import type { HomeData, Use } from "./data.ts";
-import { checkFarmer, inGroup, isLow, legend, type MapView, PIN_COUNT, pinned, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
+import { checkFarmer, inGroup, isLow, legend, type MapView, TREE_COUNT, treePlaces, plain, rank, type Role, shade, show, type Size, treeNote, type UseGroup, zoomScale, zoomTo } from "./home-logic.ts";
 
-/** A map pin with a coconut palm. The tip is at 0,0. */
-function PalmPin() {
+const LEAVES = "M3 -27Q-6.5 -36.5 -16 -20Q-6.5 -27.5 3 -27ZM3 -27Q-5.5 -38 -14 -33Q-5.5 -30 3 -27ZM3 -27Q0 -37.5 -3 -42Q0 -29.5 3 -27ZM3 -27Q7.5 -38 12 -41Q7.5 -30 3 -27ZM3 -27Q12 -37.5 21 -32Q12 -29.5 3 -27ZM3 -27Q12.5 -36 22 -19Q12.5 -27 3 -27ZM3 -27Q-2 -28.5 -7 -14Q-2 -21.5 3 -27ZM3 -27Q8.5 -28 14 -13Q8.5 -21 3 -27Z";
+const TRUNK = "M-3.5 0C-1.5-9 1-17 1.5-27H4.5C4.5-17 3-8 3 0Z";
+/** A coconut tree standing on 0,0. The white edge behind it keeps it clear on dark provinces. */
+function CoconutTree() {
   return (
     <>
-      <path className="pin-body" d="M0 0C-4-9-15-15-15-28a15 15 0 0 1 30 0C15-15 4-9 0 0Z" />
-      <path className="pin-trunk" d="M-1.5-17.500C-.2-22 .2-26 0-31" />
-      <path className="pin-leaf" d="M0-31C-3-35.500-8-35-10-30.500-7-32-3.500-32 0-31ZM0-31C3-35.500 8-35 10-30.500 7-32 3.500-32 0-31ZM0-31C-4.500-31.500-8-28.500-7.500-24-5.500-27.500-3-29.500 0-31ZM0-31C4.500-31.500 8-28.500 7.500-24 5.500-27.500 3-29.500 0-31ZM0-31C-2.500-34-2-37.500 1-39.500 .5-36.500 1-33.500 0-31Z" />
-      <circle className="pin-leaf" cx="-1.800" cy="-29.200" r="1.600" /><circle className="pin-leaf" cx="1.800" cy="-29.200" r="1.600" />
+      <path className="tree-edge" d={TRUNK + LEAVES} />
+      <path className="tree-trunk" d={TRUNK} />
+      <path className="tree-leaves" d={LEAVES} />
+      <circle className="tree-trunk" cx="0.6" cy="-24.6" r="2" /><circle className="tree-trunk" cx="5.2" cy="-24.4" r="2" />
     </>
   );
 }
@@ -70,7 +72,7 @@ export function MapPanel({ data }: { data: HomeData }) {
           </div>
           {chosen && <button type="button" className="toggle" onClick={() => setChosen("")}>Show whole country</button>}
         </div>
-        <svg className="map" viewBox="-4 -4 545 908" role="img" aria-label={`Map of the Philippines shaded by ${density ? "coconut trees per square kilometre" : "coconut harvest"}, ${year}`}>
+        <svg className="map" viewBox="-14 -4 565 908" role="img" aria-label={`Map of the Philippines shaded by ${density ? "coconut trees per square kilometre" : "coconut harvest"}, ${year}`}>
           <g className="zoom" style={{ transform: zoomTo(shape?.box) }}>
             {data.shapes.map((item) => {
               const figures = places.get(item.id);
@@ -83,16 +85,16 @@ export function MapPanel({ data }: { data: HomeData }) {
               );
             })}
             {shape && <path d={shape.d} className="outline" />}
-            {pinned(data.places, data.shapes, view, chosen).map((item) => (
-              <g key={item.id} className={item.id === chosen ? "pin chosen" : "pin"} onClick={() => setChosen(item.id)}
-                style={{ transform: `translate(${item.pin[0]}px, ${item.pin[1]}px) scale(${1 / zoomScale(shape?.box)})` }}>
-                <title>{item.name}</title><PalmPin />
+            {treePlaces(data.places, data.shapes, view, chosen).map((item) => (
+              <g key={item.id} className="tree" onClick={() => setChosen(item.id)}
+                style={{ transform: `translate(${item.treeAt[0]}px, ${item.treeAt[1]}px) scale(${(item.id === chosen ? 1.5 : 1) / zoomScale(shape?.box)})` }}>
+                <title>{item.name}</title><rect x="-16" y="-44" width="38" height="46" fill="transparent" /><CoconutTree />
               </g>
             ))}
           </g>
         </svg>
         <p className="key-title">{density ? "Bearing trees per square kilometre" : `Tonnes harvested, ${year}`}</p>
-        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}<li><svg className="pin" width="16" height="22" viewBox="-16 -44 32 45" aria-hidden="true"><PalmPin /></svg>{density ? `${PIN_COUNT} most thickly planted places` : `${PIN_COUNT} biggest harvests`}</li></ul>
+        <ul className="legend">{legend(view).map((item) => <li key={item.text}><i style={{ background: item.colour }} />{item.text}</li>)}<li><svg width="22" height="25" viewBox="-18 -45 42 47" aria-hidden="true"><CoconutTree /></svg>{density ? `${TREE_COUNT} most thickly planted places` : `${TREE_COUNT} biggest harvests`}</li></ul>
       </div>
     </>
   );

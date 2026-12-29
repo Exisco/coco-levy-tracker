@@ -2,7 +2,7 @@ import assert from "node:assert/strict";
 import { readFile } from "node:fs/promises";
 import { test } from "node:test";
 import type { LatestPlace, Program, Shape } from "../web/src/data.ts";
-import { checkFarmer, inGroup, isLow, legend, PIN_COUNT, pinned, rank, RAMP, shade, zoomTo } from "../web/src/home-logic.ts";
+import { checkFarmer, inGroup, isLow, legend, TREE_COUNT, treePlaces, rank, RAMP, shade, zoomTo } from "../web/src/home-logic.ts";
 
 const json = async <T>(file: string): Promise<T> => JSON.parse(await readFile(new URL(`../${file}`, import.meta.url), "utf8")) as T;
 
@@ -47,12 +47,12 @@ test("the farmer check follows Section 3 of RA 11524", () => {
   assert.equal(checkFarmer("worker", "big").fits, true);
 });
 
-test("pins mark the biggest places, and the chosen one is drawn on top", async () => {
+test("trees mark the biggest places, and the chosen one is drawn on top", async () => {
   const shapes = await json<Shape[]>("public/map.json");
   const { data } = await json<{ data: { places: LatestPlace[] } }>("public/v1/coconut/latest.json");
-  const top = rank(data.places, "harvestTonnes").slice(0, PIN_COUNT).map((place) => place.id);
-  assert.deepEqual(new Set(pinned(data.places, shapes, "harvestTonnes", "").map((shape) => shape.id)), new Set(top));
-  assert.equal(pinned(data.places, shapes, "harvestTonnes", top[0]!).at(-1)!.id, top[0]);
-  assert.equal(pinned(data.places, shapes, "harvestTonnes", "benguet").length, PIN_COUNT + 1);
-  for (const shape of shapes) assert.ok(shape.pin[0] >= shape.box[0] && shape.pin[0] <= shape.box[2] && shape.pin[1] >= shape.box[1] && shape.pin[1] <= shape.box[3], shape.name);
+  const top = rank(data.places, "harvestTonnes").slice(0, TREE_COUNT).map((place) => place.id);
+  assert.deepEqual(new Set(treePlaces(data.places, shapes, "harvestTonnes", "").map((shape) => shape.id)), new Set(top));
+  assert.equal(treePlaces(data.places, shapes, "harvestTonnes", top[0]!).at(-1)!.id, top[0]);
+  assert.equal(treePlaces(data.places, shapes, "harvestTonnes", "benguet").length, TREE_COUNT + 1);
+  for (const shape of shapes) assert.ok(shape.treeAt[0] >= shape.box[0] && shape.treeAt[0] <= shape.box[2] && shape.treeAt[1] >= shape.box[1] && shape.treeAt[1] <= shape.box[3], shape.name);
 });

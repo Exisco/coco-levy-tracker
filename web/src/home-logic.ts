@@ -59,10 +59,10 @@ export function checkFarmer(role: Role, size: Size): { fits: boolean | null; ans
   return { fits: false, answer: "You may not fit as an owner or tenant.", next: "The limit for owners and tenants is 5 hectares. If harvesting or making copra is also a main part of your living, choose the third answer above." };
 }
 
-export const PIN_COUNT = 10;
-/** The places that get a coconut tree pin: the biggest ones, and the chosen one. Drawn north to south, chosen last, so tips stay visible. */
-export function pinned(places: LatestPlace[], shapes: Shape[], view: MapView, chosen: string): Shape[] {
-  const ids = new Set(rank(places, view).slice(0, PIN_COUNT).map((place) => place.id));
+export const TREE_COUNT = 10;
+/** The places that get a coconut tree: the biggest ones, and the chosen one. Drawn north to south, chosen last, so trunks stay visible. */
+export function treePlaces(places: LatestPlace[], shapes: Shape[], view: MapView, chosen: string): Shape[] {
+  const ids = new Set(rank(places, view).slice(0, TREE_COUNT).map((place) => place.id));
   return shapes.filter((shape) => ids.has(shape.id) || shape.id === chosen)
-    .sort((a, b) => Number(a.id === chosen) - Number(b.id === chosen) || a.pin[1] - b.pin[1]);
+    .sort((a, b) => Number(a.id === chosen) - Number(b.id === chosen) || a.treeAt[1] - b.treeAt[1]);
 }

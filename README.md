@@ -42,7 +42,7 @@ We publish PSA's figures exactly as they are, even when we doubt them, and say s
 
 ## Landing page
 
-The site's home page is `web/index.html`. Its text is plain HTML. The map, tables and farmer check are drawn from the JSON files, so new PSA figures show up without editing the page. The fund figures are written in the text, and a test fails if they stop matching `data/curated/fund.json`. `public/map.json` holds the simplified province shapes. Each has a `pin` position inside it, used for the coconut tree pins on the 10 biggest places. A few pins are moved apart by hand where provinces are close together.
+The site's home page is `web/index.html`. Its text is plain HTML. The map, tables and farmer check are drawn from the JSON files, so new PSA figures show up without editing the page. The fund figures are written in the text, and a test fails if they stop matching `data/curated/fund.json`. `public/map.json` holds the simplified province shapes. Each has a `treeAt` position inside it, used for the coconut trees on the 10 biggest places. A few are moved apart by hand where provinces are close together.
 
 ## Data explorer
 
