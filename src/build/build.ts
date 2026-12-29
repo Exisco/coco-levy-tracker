@@ -10,7 +10,7 @@ export interface Curated {
   /** Planned money for one program, split by area. */
   budgets: { id: string; program: string; total: { value: number }; areas: { name: string; places: string[]; amount: { value: number } }[] }[];
   /** Things the levy paid for, in a named place. */
-  facilities: { id: string; program: string; place: string }[];
+  facilities: { id: string; program: string; place: string; cost?: { value: number } }[];
   /** Levy money by year. A missing amount means no figure was found. */
   yearly: { years: { year: number }[] };
   notes: SeriesNote[];

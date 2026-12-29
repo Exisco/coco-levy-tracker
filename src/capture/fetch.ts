@@ -25,10 +25,7 @@ export class PageReader {
     if (!rules) this.#robots.set(origin, (rules = this.#blockedPaths(origin)));
     if ((await rules).some((path) => (pathname + search).startsWith(path))) throw new Unreachable("the site asks scripts not to read this page (robots.txt)");
     const response = await this.#get(url);
-    const body = Buffer.from(await response.arrayBuffer());
-    if (body.subarray(0, 5).toString() === "%PDF-") return { html: "", text: await pdfToText(body) };
-    const html = body.toString("utf8");
-    return { html, text: htmlToText(html) };
+    return toPage(Buffer.from(await response.arrayBuffer()));
   }
 
   async #get(url: string): Promise<Response> {
@@ -85,4 +82,10 @@ async function pdfToText(body: Buffer): Promise<string> {
   const { extractText, getDocumentProxy } = await import("unpdf");
   const { text } = await extractText(await getDocumentProxy(new Uint8Array(body)), { mergePages: true });
   return text.replace(/\s+/g, " ").trim();
+}
+
+export async function toPage(body: Buffer): Promise<Page> {
+  if (body.subarray(0, 5).toString() === "%PDF-") return { html: "", text: await pdfToText(body) };
+  const html = body.toString("utf8");
+  return { html, text: htmlToText(html) };
 }
